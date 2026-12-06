@@ -1,0 +1,93 @@
+# Zinapoya: har safar kod yangilanganda
+#  1) Android uchun APK yig'iladi (Actions → oxirgi ishga tushirish → Artifacts → zinapoya-apk)
+#  2) iPhone uchun veb-versiya GitHub Pages'ga joylanadi
+name: Zinapoya build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['.github/**', 'bundle.b64']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: zinapoya
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Paketlarni o'rnatish
+        run: npm install
+
+      - name: Ikonkalarni yaratish
+        run: |
+          mkdir -p www/icons
+          node -e '
+          const sharp=require("sharp");
+          (async()=>{for(const [s,f] of [[180,"www/icons/icon-180.png"],[192,"www/icons/icon-192.png"],[512,"www/icons/icon-512.png"],[1024,"resources/icon.png"]])
+            await sharp("resources/icon.svg").resize(s,s).png().toFile(f);})()'
+
+      - name: Firebase va Capacitor fayllarini ilova ichiga joylash (offlayn ishlashi uchun)
+        run: |
+          mkdir -p www/vendor/firebase
+          for m in app auth firestore; do
+            curl -sSfL "https://www.gstatic.com/firebasejs/10.12.2/firebase-$m.js" -o "www/vendor/firebase/firebase-$m.js"
+          done
+          sed -i 's#https://www.gstatic.com/firebasejs/10.12.2/#./#g' www/vendor/firebase/*.js
+          cp node_modules/@capacitor/core/dist/capacitor.js www/vendor/capacitor.js
+          sed -i 's/"zinapoya-v1"/"zinapoya-'"${GITHUB_RUN_NUMBER}"'"/' www/sw.js
+
+      - name: iPhone veb-versiyasini tayyorlash
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+      - name: Android loyihasini yaratish
+        run: |
+          npx cap add android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#0f1117' --splashBackgroundColor '#0f1117' || echo "ikonka yaratilmadi"
+          perl -0pi -e 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>\n    </queries>\n</manifest>#' android/app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode 1$/versionCode ${GITHUB_RUN_NUMBER}/" android/app/build.gradle
+          npx cap sync android
+
+      - name: APK yig'ish
+        run: |
+          mkdir -p ~/.android
+          base64 -d build/debug.keystore.b64 > ~/.android/debug.keystore
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Zinapoya.apk
+
+      - name: APK faylini saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: zinapoya-apk
+          path: Zinapoya.apk
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
