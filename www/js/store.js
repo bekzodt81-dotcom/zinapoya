@@ -1,0 +1,116 @@
+// Ma'lumot qatlami: Firebase (onlayn) yoki Demo (faqat shu qurilmada).
+import { FIREBASE_CONFIG, ADMIN_EMAILS } from "./firebase-config.js";
+import { DEFAULT_CONTENT } from "./content.js";
+
+const FB_VER = "10.12.2";
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+async function loadFirebase() {
+  const mods = ["app", "auth", "firestore"];
+  const tryLoad = async base => Promise.all(mods.map(m => import(`${base}/firebase-${m}.js`)));
+  try { return await tryLoad("../vendor/firebase"); }
+  catch (e) { return await tryLoad(`https://www.gstatic.com/firebasejs/${FB_VER}`); }
+}
+
+// ================= DEMO (lokal) =================
+class LocalBackend {
+  constructor() { this.mode = "demo"; this.cb = null; }
+  async init() {
+    if (!LS.get("zp_pub", null)) {
+      // Reyting ko'rinishi uchun namunaviy ishtirokchilar
+      const wk = (await import("./util.js")).weekKey();
+      const mk = new Date().toISOString().slice(0, 7);
+      const demo = [["Dilnoza", 820, 310, "beginner"], ["Sardor", 640, 260, "beginner"], ["Malika", 450, 190, "starter"],
+        ["Jasur", 390, 120, "starter"], ["Kamola", 300, 95, "beginner"], ["Otabek", 210, 60, "starter"]];
+      const pub = {};
+      demo.forEach(([name, xp, w, level], i) => pub["demo" + i] = { name, xp, weekXp: w, weekKey: wk, monthXp: w + 100, monthKey: mk, level, streak: i + 1, demo: true });
+      LS.set("zp_pub", pub);
+    }
+    return this;
+  }
+  onAuth(cb) { this.cb = cb; const uid = LS.get("zp_session", null); const u = uid ? LS.get("zp_users", {})[uid] : null; cb(u ? { uid, name: u.name, email: u.email } : null); }
+  async register(name, email, pass) {
+    const users = LS.get("zp_users", {});
+    if (Object.values(users).some(u => u.email === email)) throw new Error("Bu email band");
+    const uid = "u" + Date.now();
+    users[uid] = { name, email, pass };
+    LS.set("zp_users", users); LS.set("zp_session", uid);
+    const user = { uid, name, email }; this.cb && this.cb(user); return user;
+  }
+  async login(email, pass) {
+    const users = LS.get("zp_users", {});
+    const uid = Object.keys(users).find(k => users[k].email === email && users[k].pass === pass);
+    if (!uid) throw new Error("Email yoki parol noto'g'ri");
+    LS.set("zp_session", uid); const user = { uid, name: users[uid].name, email }; this.cb && this.cb(user); return user;
+  }
+  async resetPassword() { throw new Error("Demo rejimda parol tiklanmaydi"); }
+  async logout() { LS.set("zp_session", null); this.cb && this.cb(null); }
+  async loadState(uid) { return LS.get("zp_state_" + uid, null); }
+  async saveState(uid, s) { LS.set("zp_state_" + uid, s); }
+  async savePublic(uid, p) { const pub = LS.get("zp_pub", {}); pub[uid] = p; LS.set("zp_pub", pub); }
+  async listPublic() { const pub = LS.get("zp_pub", {}); return Object.entries(pub).map(([uid, p]) => ({ uid, ...p })); }
+  async loadContent() { return LS.get("zp_content", null) || DEFAULT_CONTENT; }
+  async saveContent(c) { LS.set("zp_content", c); }
+  async loadSettings() { return LS.get("zp_settings", { geminiKey: "", geminiModel: "gemini-2.5-flash", announcement: "" }); }
+  async saveSettings(s) { LS.set("zp_settings", s); }
+  isAdmin() { return true; } // demo rejimda sinab ko'rish uchun hamma admin
+}
+
+// ================= FIREBASE =================
+class FirebaseBackend {
+  constructor() { this.mode = "firebase"; }
+  async init() {
+    const [A, U, F] = await loadFirebase();
+    this.A = A; this.U = U; this.F = F;
+    this.app = A.initializeApp(FIREBASE_CONFIG);
+    this.auth = U.getAuth(this.app);
+    try {
+      this.db = F.initializeFirestore(this.app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
+    } catch (e) { this.db = F.getFirestore(this.app); }
+    return this;
+  }
+  onAuth(cb) {
+    this.U.onAuthStateChanged(this.auth, u => cb(u ? { uid: u.uid, name: u.displayName || (u.email || "").split("@")[0], email: u.email } : null));
+  }
+  async register(name, email, pass) {
+    const c = await this.U.createUserWithEmailAndPassword(this.auth, email, pass);
+    await this.U.updateProfile(c.user, { displayName: name });
+    return { uid: c.user.uid, name, email };
+  }
+  async login(email, pass) { const c = await this.U.signInWithEmailAndPassword(this.auth, email, pass); return { uid: c.user.uid, email }; }
+  async resetPassword(email) { await this.U.sendPasswordResetEmail(this.auth, email); }
+  async logout() { await this.U.signOut(this.auth); }
+  doc(...p) { return this.F.doc(this.db, ...p); }
+  async loadState(uid) { const s = await this.F.getDoc(this.doc("users", uid)); return s.exists() ? s.data() : null; }
+  async saveState(uid, s) { await this.F.setDoc(this.doc("users", uid), JSON.parse(JSON.stringify(s))); }
+  async savePublic(uid, p) { await this.F.setDoc(this.doc("profiles", uid), p); }
+  async listPublic() {
+    const q = this.F.query(this.F.collection(this.db, "profiles"), this.F.orderBy("xp", "desc"), this.F.limit(500));
+    const snap = await this.F.getDocs(q);
+    return snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+  }
+  async loadContent() {
+    try { const s = await this.F.getDoc(this.doc("content", "main")); if (s.exists() && s.data().json) return JSON.parse(s.data().json); } catch (e) {}
+    return DEFAULT_CONTENT;
+  }
+  async saveContent(c) { await this.F.setDoc(this.doc("content", "main"), { json: JSON.stringify(c), updated: Date.now() }); }
+  async loadSettings() {
+    const d = { geminiKey: "", geminiModel: "gemini-2.5-flash", announcement: "" };
+    try { const s = await this.F.getDoc(this.doc("settings", "app")); return s.exists() ? { ...d, ...s.data() } : d; } catch (e) { return d; }
+  }
+  async saveSettings(s) { await this.F.setDoc(this.doc("settings", "app"), s); }
+  isAdmin(user) { return !!user && ADMIN_EMAILS.map(e => e.toLowerCase()).includes((user.email || "").toLowerCase()); }
+}
+
+export async function createBackend() {
+  if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
+    try { return await new FirebaseBackend().init(); }
+    catch (e) { console.error("Firebase yuklanmadi, demo rejim", e); }
+  }
+  return await new LocalBackend().init();
+}
+
+export { LS };

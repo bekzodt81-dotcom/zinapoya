@@ -1,0 +1,30 @@
+rules_version = '2';
+// Zinapoya — Firestore xavfsizlik qoidalari.
+// MUHIM: quyidagi 'admin@example.com' o'rniga o'zingizning admin emailingizni yozing
+// (www/js/firebase-config.js dagi ADMIN_EMAILS bilan bir xil bo'lsin).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.email in ['admin@example.com']; }
+
+    // Har bir foydalanuvchining shaxsiy ma'lumoti (darslar, so'zlar, statistika) — faqat o'ziga
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    // Reyting uchun ochiq profil (ism, ball, daraja)
+    match /profiles/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+    // Dars mazmuni — hamma o'qiydi, faqat admin o'zgartiradi
+    match /content/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // Sozlamalar (Gemini kaliti, e'lon) — faqat admin o'zgartiradi
+    match /settings/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

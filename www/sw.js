@@ -1,0 +1,30 @@
+// Offlayn rejim: ilova fayllari keshda saqlanadi
+const CACHE = "zinapoya-v1";
+const CORE = ["./", "index.html", "css/app.css", "js/app.js", "js/util.js", "js/store.js", "js/content.js", "js/firebase-config.js",
+  "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET") return;
+  // Firebase/Gemini so'rovlari keshlanmaydi
+  if (/googleapis\.com|firebaseio|identitytoolkit|securetoken/.test(u.host)) return;
+  const isCode = u.origin === location.origin || u.host === "www.gstatic.com";
+  if (!isCode) return;
+  // Avval tarmoq (yangilanishlar uchun), bo'lmasa kesh
+  e.respondWith(
+    fetch(e.request).then(r => {
+      if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); }
+      return r;
+    }).catch(() => caches.match(e.request).then(r => r || caches.match("index.html")))
+  );
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then(cs => cs.length ? cs[0].focus() : self.clients.openWindow("./")));
+});

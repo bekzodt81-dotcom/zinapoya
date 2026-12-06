@@ -1,0 +1,23 @@
+{
+  "name": "zinapoya",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zinapoya — ingliz tilini bosqichma-bosqich o'rganish ilovasi",
+  "scripts": {
+    "serve": "npx http-server www -p 8080"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/filesystem": "^6.0.1",
+    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/share": "^6.0.2",
+    "@capacitor-community/speech-recognition": "^6.0.1",
+    "@capacitor-community/text-to-speech": "^4.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2",
+    "sharp": "^0.33.5"
+  }
+}

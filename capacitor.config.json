@@ -1,0 +1,9 @@
+{
+  "appId": "uz.zinapoya.app",
+  "appName": "Zinapoya",
+  "webDir": "www",
+  "backgroundColor": "#0f1117",
+  "android": {
+    "allowMixedContent": false
+  }
+}
