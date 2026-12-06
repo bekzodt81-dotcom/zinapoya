@@ -136,6 +136,24 @@ export async function speak(text) {
   }
 }
 
+// Gap tugaguncha kutadi (suhbatni ketma-ket tinglash uchun)
+export function speakWait(text) {
+  const tts = plugin("TextToSpeech");
+  if (tts) return tts.speak({ text, lang: "en-US", rate: RATE, pitch: 1.0, volume: 1.0 }).catch(() => {});
+  return new Promise(res => {
+    if (!("speechSynthesis" in window)) return res();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = RATE;
+    const v = speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
+    if (v) u.voice = v;
+    const done = () => { clearTimeout(tm); res(); };
+    const tm = setTimeout(done, 1500 + text.length * 120);
+    u.onend = done; u.onerror = done;
+    speechSynthesis.speak(u);
+  });
+}
+export function stopSpeak() { try { const tts = plugin("TextToSpeech"); if (tts) tts.stop(); else speechSynthesis.cancel(); } catch (e) {} }
+
 // ---------- Ovoz: talaffuzni tekshirish ----------
 export function canListen() {
   return !!plugin("SpeechRecognition") || !!(window.SpeechRecognition || window.webkitSpeechRecognition);

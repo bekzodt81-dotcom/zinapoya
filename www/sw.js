@@ -1,6 +1,8 @@
 // Offlayn rejim: ilova fayllari keshda saqlanadi
-const CACHE = "zinapoya-v1";
+const CACHE = "zinapoya-v2";
 const CORE = ["./", "index.html", "css/app.css", "js/app.js", "js/util.js", "js/store.js", "js/content.js", "js/firebase-config.js",
+  "js/levels/a0.js", "js/levels/a1.js", "js/levels/a2.js", "js/levels/b1.js", "js/levels/b2.js", "js/levels/c1.js",
+  ...["board", "calendar", "cards", "diploma", "headphones", "mascot-jump", "mascot-think", "mascot-wave", "mic", "notebook", "stairs", "trophy"].map(n => `img/${n}.webp`),
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
 
 self.addEventListener("install", e => {

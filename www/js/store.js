@@ -23,8 +23,8 @@ class LocalBackend {
       // Reyting ko'rinishi uchun namunaviy ishtirokchilar
       const wk = (await import("./util.js")).weekKey();
       const mk = new Date().toISOString().slice(0, 7);
-      const demo = [["Dilnoza", 820, 310, "beginner"], ["Sardor", 640, 260, "beginner"], ["Malika", 450, 190, "starter"],
-        ["Jasur", 390, 120, "starter"], ["Kamola", 300, 95, "beginner"], ["Otabek", 210, 60, "starter"]];
+      const demo = [["Dilnoza", 820, 310, "a2"], ["Sardor", 640, 260, "a1"], ["Malika", 450, 190, "a1"],
+        ["Jasur", 390, 120, "a0"], ["Kamola", 300, 95, "b1"], ["Otabek", 210, 60, "a0"]];
       const pub = {};
       demo.forEach(([name, xp, w, level], i) => pub["demo" + i] = { name, xp, weekXp: w, weekKey: wk, monthXp: w + 100, monthKey: mk, level, streak: i + 1, demo: true });
       LS.set("zp_pub", pub);
@@ -54,7 +54,7 @@ class LocalBackend {
   async listPublic() { const pub = LS.get("zp_pub", {}); return Object.entries(pub).map(([uid, p]) => ({ uid, ...p })); }
   async loadContent() { return LS.get("zp_content", null) || DEFAULT_CONTENT; }
   async saveContent(c) { LS.set("zp_content", c); }
-  async loadSettings() { return LS.get("zp_settings", { geminiKey: "", geminiModel: "gemini-2.5-flash", announcement: "" }); }
+  async loadSettings() { return LS.get("zp_settings", { geminiKey: "", geminiModel: "gemini-3.5-flash-lite", announcement: "" }); }
   async saveSettings(s) { LS.set("zp_settings", s); }
   isAdmin() { return true; } // demo rejimda sinab ko'rish uchun hamma admin
 }
@@ -98,7 +98,7 @@ class FirebaseBackend {
   }
   async saveContent(c) { await this.F.setDoc(this.doc("content", "main"), { json: JSON.stringify(c), updated: Date.now() }); }
   async loadSettings() {
-    const d = { geminiKey: "", geminiModel: "gemini-2.5-flash", announcement: "" };
+    const d = { geminiKey: "", geminiModel: "gemini-3.5-flash-lite", announcement: "" };
     try { const s = await this.F.getDoc(this.doc("settings", "app")); return s.exists() ? { ...d, ...s.data() } : d; } catch (e) { return d; }
   }
   async saveSettings(s) { await this.F.setDoc(this.doc("settings", "app"), s); }

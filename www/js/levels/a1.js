@@ -1,0 +1,175 @@
+// A1 — Beginner
+export default {
+  id: "a1", code: "A1", title: "Beginner", name: "Boshlang'ich", color: "#4c8dff",
+  desc: "Asosiy grammatika va kundalik mavzular: o'zingiz, oila, uy, kun tartibi",
+  units: [
+    {
+      id: "a1-1", t: "`to be: am / is / are`", goal: "\"Men talabaman\", \"U uyda\" kabi gaplarni to'g'ri tuzishni o'rganasiz.",
+      w: [["happy", "xursand", "😊", "I am happy."], ["tired", "charchagan", "😩", "She is tired."], ["busy", "band", "📅", "Are you busy?"], ["hungry", "och", "🍽️", "We are hungry."],
+        ["late", "kech qolgan", "⏰", "Sorry, I'm late."], ["ready", "tayyor", "✅", "They are ready."], ["at home", "uyda", "🏠", "He is at home."], ["at work", "ishda", "🏢", "My father is at work."]],
+      g: { t: "`to be` — \"bo'lmoq\"", x: "O'zbek tilida \"Men talaba**man**\" — qo'shimcha bilan aytiladi. Ingliz tilida esa alohida so'z kerak: `am`, `is`, `are`.\n\n`I` → `am`\n`he / she / it` → `is`\n`you / we / they` → `are`\n\nQisqa shakllar: `I'm`, `he's`, `she's`, `it's`, `you're`, `we're`, `they're`.\n\n**Inkor:** `not` qo'shiladi: `I'm not tired.` `She isn't busy.` `They aren't ready.`\n**Savol:** fe'l oldinga chiqadi: `Are you busy?` → `Yes, I am.` / `No, I'm not.`",
+        tb: [["Shaxs", "+", "−", "?"], ["I", "I am", "I'm not", "Am I?"], ["he/she/it", "is", "isn't", "Is she?"], ["you/we/they", "are", "aren't", "Are they?"]],
+        e: [["I'm a student.", "Men talabaman."], ["She isn't at home.", "U uyda emas."], ["Are they ready? — Yes, they are.", "Ular tayyormi? — Ha."]] },
+      d: [["Mom", "Are you hungry?", "Ochmisan?"], ["Son", "Yes, I am! Is dinner ready?", "Ha! Kechki ovqat tayyormi?"], ["Mom", "Not yet. Dad is late.", "Hali emas. Dadang kechikyapti."], ["Son", "Is he at work?", "U ishdami?"], ["Mom", "Yes, he's very busy today.", "Ha, bugun juda band."]],
+      q: [["They ___ my friends.", "is|am|are|be", 2], ["My father ___ at work.", "are|is|am|be", 1], ["___ you tired?", "Is|Am|Are|Do", 2], ["She ___ not hungry.", "are|is|am|do", 1], ["Is it cold? — No, it ___.", "isn't|aren't|not|doesn't", 0]],
+      o: [["Are you busy today?", "Bugun bandmisiz?"], ["She isn't at home.", "U uyda emas."], ["We are very hungry.", "Biz juda ochmiz."]],
+      f: [["I ___ a student.", "am/'m", "Men talabaman."], ["They ___ ready.", "are/'re", "Ular tayyor."], ["___ he at work?", "Is", "U ishdami?"]]
+    },
+    {
+      id: "a1-2", t: "Kishilik olmoshlari va `this / that`", goal: "`he, she, it, they` va `this / that / these / those` so'zlarini to'g'ri ishlatasiz.",
+      w: [["phone", "telefon", "📱", "This is my phone."], ["key", "kalit", "🔑", "These are my keys."], ["bag", "sumka", "👜", "That bag is new."], ["house", "uy", "🏡", "Those houses are old."],
+        ["car", "mashina", "🚗", "That car is fast."], ["shoes", "oyoq kiyim", "👟", "These shoes are cheap."], ["new", "yangi", "✨", "It's new."], ["old", "eski, qari", "🏚️", "It's old."]],
+      g: { t: "Yaqin–uzoq, bitta–ko'p", x: "**Kishilik olmoshlari:** `I` (men), `you` (sen/siz), `he` (u — erkak), `she` (u — ayol), `it` (u — narsa, hayvon), `we` (biz), `they` (ular).\nO'zbek tilida \"u\" bitta, ingliz tilida esa uchta: `he`, `she`, `it`!\n\n**Ko'rsatish olmoshlari:**\nyaqin + bitta → `this` (`this phone`)\nyaqin + ko'p → `these` (`these keys`)\nuzoq + bitta → `that` (`that car`)\nuzoq + ko'p → `those` (`those houses`)\n\n`this/that` + `is`, `these/those` + `are`.",
+        tb: [["", "bitta", "ko'p"], ["yaqin", "this", "these"], ["uzoq", "that", "those"]],
+        e: [["This is my phone.", "Bu mening telefonim."], ["Those are my shoes.", "Anavilar mening oyoq kiyimlarim."], ["Is that your car? — Yes, it is.", "Anavi sizning mashinangizmi? — Ha."]] },
+      d: [["Ali", "Is this your bag?", "Bu sening sumkangmi?"], ["Vali", "No, it isn't. That's my bag.", "Yo'q. Anavi meniki."], ["Ali", "And are these your keys?", "Bular sening kalitlaringmi?"], ["Vali", "Yes, they are. Thanks!", "Ha. Rahmat!"]],
+      q: [["___ are my keys. (qo'limda)", "This|That|These|Those", 2], ["Look at ___ house! (uzoqda)", "this|that|these|those", 1], ["My sister is a doctor. ___ is nice.", "He|She|It|They", 1], ["The car is red. ___ is new.", "He|She|It|They", 2], ["These ___ my shoes.", "is|are|am|be", 1]],
+      o: [["Is that your car?", "Anavi sizning mashinangizmi?"], ["These shoes are new.", "Bu oyoq kiyimlar yangi."], ["This is my phone.", "Bu mening telefonim."]],
+      f: [["___ is my bag. (yaqin, bitta)", "This", "Bu mening sumkam."], ["Those houses ___ old.", "are", "Anavi uylar eski."], ["My brother is ten. ___ is a student.", "He", "Akam o'n yoshda. U o'quvchi."]]
+    },
+    {
+      id: "a1-3", t: "Ko'plik va `there is / there are`", goal: "Otlarning ko'pligini va biror joyda nima borligini aytishni o'rganasiz.",
+      w: [["room", "xona", "🛏️", "There are three rooms."], ["table", "stol", "🪵", "There is a table."], ["child / children", "bola / bolalar", "🧒", "There are two children."], ["man / men", "erkak / erkaklar", "👨", "Two men are here."],
+        ["woman / women", "ayol / ayollar", "👩", "The women are teachers."], ["box / boxes", "quti / qutilar", "📦", "Put the boxes here."], ["shop", "do'kon", "🏪", "There is a shop near here."], ["park", "bog', park", "🌳", "Is there a park?"]],
+      g: { t: "Ko'plik qoidalari va \"bor\"", x: "Ko'plik odatda `-s`: `book → books`.\n`s, x, sh, ch` dan keyin `-es`: `box → boxes`, `bus → buses`.\nUndosh + `y` → `-ies`: `city → cities`.\n**Noto'g'ri shakllar** (yodlanadi): `man → men`, `woman → women`, `child → children`, `person → people`, `foot → feet`, `tooth → teeth`.\n\n**Biror joyda nimadir bor:**\n`There is` + bitta: `There is a shop near here.`\n`There are` + ko'p: `There are two parks.`\nSavol: `Is there a bank?` `Are there any shops?`\nInkor: `There isn't a bank.` `There aren't any shops.`",
+        tb: [["Birlik", "Ko'plik"], ["box", "boxes"], ["city", "cities"], ["child", "children"], ["person", "people"]],
+        e: [["There is a table in the room.", "Xonada stol bor."], ["There are three children.", "Uchta bola bor."], ["Is there a pharmacy near here?", "Yaqin atrofda dorixona bormi?"]] },
+      d: [["Tourist", "Excuse me, is there a bank near here?", "Kechirasiz, yaqin atrofda bank bormi?"], ["Man", "Yes, there is. It's next to the park.", "Ha, bor. Bog'ning yonida."], ["Tourist", "Are there any shops too?", "Do'konlar ham bormi?"], ["Man", "Yes, there are two shops there.", "Ha, u yerda ikkita do'kon bor."]],
+      q: [["box → ?", "boxs|boxes|boxies|box", 1], ["child → ?", "childs|childes|children|childrens", 2], ["There ___ a shop near my house.", "is|are|am|be", 0], ["There ___ two windows.", "is|are|has|have", 1], ["___ there a bank here?", "Are|Is|Do|Has", 1]],
+      o: [["There are two parks in our city.", "Shahrimizda ikkita bog' bor."], ["Is there a bank near here?", "Yaqin atrofda bank bormi?"], ["There isn't a shop here.", "Bu yerda do'kon yo'q."]],
+      f: [["There ___ three rooms in my flat.", "are", "Kvartiramda uchta xona bor."], ["woman → ___", "women", "ayollar"], ["___ there any shops?", "Are", "Do'konlar bormi?"]]
+    },
+    {
+      id: "a1-4", t: "`have got` va egalik `'s`", goal: "\"Menda ... bor\" va \"Alining kitobi\" kabi gaplarni tuzasiz.",
+      w: [["brother", "aka, uka", "👦", "I've got two brothers."], ["cousin", "amakivachcha", "🧑", "My cousin's name is Jasur."], ["pet", "uy hayvoni", "🐾", "Have you got a pet?"], ["hair", "soch", "💇", "She's got long hair."],
+        ["eyes", "ko'zlar", "👀", "He's got brown eyes."], ["glasses", "ko'zoynak", "👓", "My teacher has got glasses."], ["tall", "baland bo'yli", "📏", "My uncle is tall."], ["short", "past, qisqa", "📐", "She is short."]],
+      g: { t: "`have got / has got` va `'s`", x: "**\"Menda bor\"** ingliz tilida `I have got` (`I've got`) deyiladi.\n`I / you / we / they` → `have got` (`'ve got`)\n`he / she / it` → `has got` (`'s got`)\n\nInkor: `I haven't got a car.` `She hasn't got a pet.`\nSavol: `Have you got a pet?` → `Yes, I have.` / `No, I haven't.`\n\n**Egalik `'s`:** kishi nomiga `'s` qo'shiladi: `Ali's book` — Alining kitobi, `my mother's car` — onamning mashinasi.\nKo'plikdagi `s` dan keyin faqat `'`: `my parents' house`.",
+        tb: [["", "+", "−", "?"], ["I/you/we/they", "have got", "haven't got", "Have you got?"], ["he/she/it", "has got", "hasn't got", "Has she got?"]],
+        e: [["I've got a sister.", "Mening singlim bor."], ["Has he got a car? — No, he hasn't.", "Uning mashinasi bormi? — Yo'q."], ["This is Lola's phone.", "Bu Lolaning telefoni."]] },
+      d: [["Kamola", "Have you got any brothers or sisters?", "Aka-uka yoki opa-singlingiz bormi?"], ["Sardor", "Yes, I've got one sister. Her name is Nodira.", "Ha, bitta singlim bor. Ismi Nodira."], ["Kamola", "Has she got a pet?", "Uning uy hayvoni bormi?"], ["Sardor", "Yes, she's got a cat. The cat's name is Momo.", "Ha, mushugi bor. Mushukning ismi Momo."]],
+      q: [["She ___ long hair.", "have got|has got|is got|got has", 1], ["___ you got a pet?", "Has|Have|Are|Do", 1], ["I ___ a car. (yo'q)", "haven't got|hasn't got|not have got|don't got", 0], ["~\"Alining kitobi\" =", "Ali book|Ali's book|book's Ali|Alis book", 1], ["Has he got a bike? — No, he ___.", "haven't|hasn't|isn't|doesn't", 1]],
+      o: [["Have you got any brothers?", "Aka-ukangiz bormi?"], ["She's got brown eyes.", "Uning ko'zlari jigarrang."], ["This is my mother's car.", "Bu onamning mashinasi."]],
+      f: [["He ___ got a new phone.", "has/'s", "Uning yangi telefoni bor."], ["___ you got a pet?", "Have", "Uy hayvoningiz bormi?"], ["This is Lola___ bag.", "'s", "Bu Lolaning sumkasi."]]
+    },
+    {
+      id: "a1-5", t: "`Present Simple`: kundalik ishlar", goal: "Har kuni nima qilishingiz haqida gapirishni o'rganasiz.",
+      w: [["get up", "uyqudan turmoq", "⏰", "I get up at six."], ["work", "ishlamoq", "💼", "She works in a bank."], ["live", "yashamoq", "🏘️", "We live in Bekabad."], ["go", "bormoq", "🚶", "He goes to school."],
+        ["have breakfast", "nonushta qilmoq", "🍳", "I have breakfast at seven."], ["watch TV", "televizor ko'rmoq", "📺", "They watch TV."], ["study", "o'qimoq", "📚", "She studies English."], ["every day", "har kuni", "📆", "I read every day."]],
+      g: { t: "Oddiy hozirgi zamon", x: "Doimiy, odatiy ishlar uchun: \"men har kuni ishlayman\", \"u Toshkentda yashaydi\".\n\n`I / you / we / they` + fe'l: `I work.` `They live here.`\n`he / she / it` + fe'l + **-s**: `He works.` `She lives here.`\n\n**-es:** `go → goes`, `do → does`, `watch → watches`, `wash → washes`\n**-ies:** `study → studies`\n**Maxsus:** `have → has`\n\nVaqt so'zlari: `every day`, `in the morning`, `at 7 o'clock`, `on Mondays`.",
+        tb: [["Shaxs", "Fe'l"], ["I/you/we/they", "work, live, go"], ["he/she/it", "works, lives, goes"], ["he/she/it", "studies, has, watches"]],
+        e: [["I get up at six o'clock.", "Men soat oltida turaman."], ["My sister studies English.", "Singlim ingliz tilini o'qiydi."], ["He goes to work by bus.", "U ishga avtobusda boradi."]] },
+      d: [["Reporter", "What do you do every morning?", "Har kuni ertalab nima qilasiz?"], ["Nodir", "I get up at six and I have breakfast.", "Oltida turaman va nonushta qilaman."], ["Reporter", "And your wife?", "Rafiqangiz-chi?"], ["Nodir", "She gets up at seven. She works in a hospital.", "U yettida turadi. U kasalxonada ishlaydi."]],
+      q: [["She ___ in a bank.", "work|works|working|is work", 1], ["They ___ in Tashkent.", "lives|live|living|is live", 1], ["He ___ to school by bus.", "go|gos|goes|going", 2], ["My brother ___ English.", "study|studys|studies|studyes", 2], ["She ___ two children.", "have|has|haves|is have", 1]],
+      o: [["I get up at six o'clock.", "Men soat oltida turaman."], ["She works in a hospital.", "U kasalxonada ishlaydi."], ["We watch TV in the evening.", "Biz kechqurun televizor ko'ramiz."]],
+      f: [["He ___ (watch) TV every evening.", "watches", "U har kech televizor ko'radi."], ["My mother ___ (work) at home.", "works", "Onam uyda ishlaydi."], ["I ___ (live) in Bekabad.", "live", "Men Bekobodda yashayman."]]
+    },
+    {
+      id: "a1-6", t: "`Present Simple`: inkor va savol (`do / does`)", goal: "\"Men qahva ichmayman\", \"U qayerda ishlaydi?\" kabi gaplarni tuzasiz.",
+      w: [["speak", "gapirmoq", "🗣️", "Do you speak English?"], ["understand", "tushunmoq", "💡", "I don't understand."], ["know", "bilmoq", "🧠", "Does he know you?"], ["want", "xohlamoq", "🙏", "She doesn't want tea."],
+        ["need", "kerak bo'lmoq", "🆘", "I need help."], ["drive", "haydamoq", "🚙", "Does your wife drive?"], ["coffee", "qahva", "☕", "I don't drink coffee."], ["where", "qayerda", "📍", "Where do you live?"]],
+      g: { t: "`do / does` yordamchi fe'llari", x: "**Inkor:**\n`I / you / we / they` + `don't` + fe'l: `I don't drink coffee.`\n`he / she / it` + `doesn't` + fe'l: `She doesn't drive.`\n⚠️ `doesn't` dan keyin fe'lga **-s qo'shilmaydi**: `He doesn't works` — xato!\n\n**Savol:**\n`Do` + `I/you/we/they` + fe'l: `Do you speak English?`\n`Does` + `he/she/it` + fe'l: `Does she drive?`\nQisqa javob: `Yes, I do. / No, I don't.` `Yes, she does. / No, she doesn't.`\n\nSavol so'zi bilan: `Where do you live?` `What does he do?` (U kim bo'lib ishlaydi?)",
+        tb: [["", "Inkor", "Savol"], ["I/you/we/they", "don't work", "Do you work?"], ["he/she/it", "doesn't work", "Does she work?"]],
+        e: [["Do you speak English? — A little.", "Inglizcha gapirasizmi? — Ozgina."], ["He doesn't know the answer.", "U javobni bilmaydi."], ["Where does your brother work?", "Akangiz qayerda ishlaydi?"]] },
+      d: [["Lola", "Do you drink coffee?", "Qahva ichasizmi?"], ["Jasur", "No, I don't. I drink tea.", "Yo'q. Men choy ichaman."], ["Lola", "Does your wife drink coffee?", "Rafiqangiz qahva ichadimi?"], ["Jasur", "Yes, she does. Every morning!", "Ha, ichadi. Har kuni ertalab!"]],
+      q: [["___ you speak English?", "Does|Do|Are|Is", 1], ["She ___ like coffee.", "don't|doesn't|not|isn't", 1], ["He doesn't ___ a car.", "drives|drive|driving|drove", 1], ["Does she know you? — Yes, she ___.", "do|does|is|know", 1], ["Where ___ your brother live?", "do|does|is|are", 1]],
+      o: [["Do you speak English?", "Inglizcha gapirasizmi?"], ["She doesn't drink coffee.", "U qahva ichmaydi."], ["Where do you work?", "Qayerda ishlaysiz?"]],
+      f: [["I ___ understand. (inkor)", "don't/do not", "Tushunmayman."], ["___ he drive?", "Does", "U mashina haydaydimi?"], ["What ___ you want?", "do", "Nima xohlaysiz?"]]
+    },
+    {
+      id: "a1-7", t: "Vaqt, kunlar va `at / on / in`", goal: "Soatni aytish, hafta kunlari va vaqt predloglarini o'rganasiz.",
+      w: [["Monday", "dushanba", "1️⃣", "I work on Monday."], ["Friday", "juma", "5️⃣", "See you on Friday."], ["weekend", "dam olish kunlari", "🏖️", "What do you do at the weekend?"], ["morning", "ertalab", "🌅", "in the morning"],
+        ["afternoon", "kunduzi", "🌤️", "in the afternoon"], ["evening", "kechqurun", "🌆", "in the evening"], ["o'clock", "soat (aniq)", "🕗", "It's eight o'clock."], ["half past", "yarim", "🕧", "half past seven"]],
+      g: { t: "Vaqt predloglari", x: "`What time is it?` — Soat necha?\n`It's 8 o'clock.` — Soat 8.  `It's half past 8.` — 8:30.  `It's quarter past 8.` — 8:15.  `It's quarter to 9.` — 8:45.\n\n**at** — aniq vaqt: `at 7 o'clock`, `at night`, `at the weekend`\n**on** — kunlar va sanalar: `on Monday`, `on 5 May`, `on my birthday`\n**in** — kun qismlari, oylar, yillar: `in the morning`, `in May`, `in 2026`\n\nHafta kunlari har doim **katta harf** bilan: `Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday`.",
+        tb: [["at", "on", "in"], ["at 9 o'clock", "on Sunday", "in the evening"], ["at night", "on 1 June", "in July"], ["at the weekend", "on my birthday", "in 2027"]],
+        e: [["What time is it? — It's quarter past ten.", "Soat necha? — O'ndan o'n besh o'tdi."], ["I go to the gym on Mondays.", "Dushanba kunlari sport zaliga boraman."], ["My birthday is in June.", "Tug'ilgan kunim iyunda."]] },
+      d: [["Anvar", "What time does the film start?", "Film soat nechada boshlanadi?"], ["Dina", "At half past seven.", "Yetti yarimda."], ["Anvar", "On Saturday?", "Shanbadami?"], ["Dina", "No, on Friday. In the evening.", "Yo'q, jumada. Kechqurun."]],
+      q: [["I get up ___ 7 o'clock.", "in|on|at|to", 2], ["See you ___ Monday!", "in|on|at|by", 1], ["We rest ___ the evening.", "at|on|in|to", 2], ["~7:30 =", "half past seven|half to seven|seven half|thirty seven", 0], ["My birthday is ___ June.", "at|on|in|by", 2]],
+      o: [["What time is it?", "Soat necha?"], ["I go to work at eight o'clock.", "Ishga soat sakkizda boraman."], ["See you on Friday evening.", "Juma kuni kechqurun ko'rishamiz."]],
+      f: [["It's quarter ___ ten. (9:45)", "to", "O'nga o'n besh daqiqa bor."], ["I sleep ___ night.", "at", "Kechasi uxlayman."], ["We meet ___ Sunday.", "on", "Yakshanbada uchrashamiz."]]
+    },
+    {
+      id: "a1-8", t: "Takrorlanish: `always, usually, never`", goal: "Biror ishni qanchalik tez-tez qilishingizni aytasiz.",
+      w: [["always", "doim", "💯", "I always drink tea."], ["usually", "odatda", "🔁", "She usually walks."], ["often", "tez-tez", "🔂", "We often go to the park."], ["sometimes", "ba'zan", "🌗", "I sometimes cook."],
+        ["rarely", "kamdan-kam", "🌑", "He rarely calls."], ["never", "hech qachon", "🚫", "I never smoke."], ["cook", "ovqat pishirmoq", "🍲", "My father cooks plov."], ["clean", "tozalamoq", "🧹", "I clean my room."]],
+      g: { t: "Takrorlanish ravishlari", x: "100% → `always` (doim)\n80% → `usually` (odatda)\n60% → `often` (tez-tez)\n40% → `sometimes` (ba'zan)\n10% → `rarely` (kamdan-kam)\n0% → `never` (hech qachon)\n\n**Joylashuvi:** asosiy fe'ldan **oldin**: `I always get up early.`\nLekin `to be` dan **keyin**: `She is always happy.`\n\nSavol: `How often do you ...?` — \"Qanchalik tez-tez ...?\" → `Once a week.` (haftada bir marta), `Twice a day.` (kuniga ikki marta), `Every day.`",
+        tb: [["To'g'ri", "Xato"], ["I always get up early.", "I get up always early."], ["He is never late.", "He never is late."]],
+        e: [["I usually have tea for breakfast.", "Odatda nonushtada choy ichaman."], ["She is never late.", "U hech qachon kechikmaydi."], ["How often do you go to the gym? — Twice a week.", "Sport zaliga qanchalik tez-tez borasiz? — Haftada ikki marta."]] },
+      d: [["Coach", "How often do you do sport?", "Qanchalik tez-tez sport bilan shug'ullanasiz?"], ["Bobur", "I usually run three times a week.", "Odatda haftasiga uch marta yuguraman."], ["Coach", "Do you eat fast food?", "Fast-fud yeysizmi?"], ["Bobur", "Rarely. And I never drink cola.", "Kamdan-kam. Kolani esa hech qachon ichmayman."]],
+      q: [["~To'g'ri tartib:", "I get always up early.|I always get up early.|Always I get up early.|I get up early always.", 1], ["She is ___ happy.", "always|alway|all ways|allways", 0], ["~\"Hech qachon\" =", "rarely|never|sometimes|often", 1], ["How ___ do you cook?", "much|many|often|long", 2], ["~To'g'ri tartib:", "He never is late.|He is never late.|Never he is late.|He is late never.", 1]],
+      o: [["I usually walk to work.", "Odatda ishga piyoda boraman."], ["How often do you clean your room?", "Xonangizni qanchalik tez-tez tozalaysiz?"], ["She is always busy.", "U doim band."]],
+      f: [["I ___ smoke. (0%)", "never", "Men hech qachon chekmayman."], ["How ___ do you call your mother?", "often", "Onangizga qanchalik tez-tez qo'ng'iroq qilasiz?"], ["I go to the gym twice a ___.", "week", "Haftada ikki marta sport zaliga boraman."]]
+    },
+    {
+      id: "a1-9", t: "`can / can't`: qobiliyat va iltimos", goal: "Nima qila olishingizni aytish va muloyim iltimos qilishni o'rganasiz.",
+      w: [["swim", "suzmoq", "🏊", "I can swim."], ["sing", "qo'shiq aytmoq", "🎤", "She can sing well."], ["play chess", "shaxmat o'ynamoq", "♟️", "Can you play chess?"], ["ride a bike", "velosiped haydamoq", "🚴", "He can ride a bike."],
+        ["help", "yordam bermoq", "🤝", "Can you help me?"], ["open", "ochmoq", "🔓", "Can I open the window?"], ["well", "yaxshi (ravish)", "👍", "He speaks English well."], ["a little", "ozgina", "🤏", "I can speak a little English."]],
+      g: { t: "`can` — \"... a olmoq\"", x: "`can` hamma shaxslar uchun bir xil, **-s qo'shilmaydi**: `I can`, `she can` (`she cans` — xato).\n`can` dan keyin fe'l `to` siz: `I can swim` (`I can to swim` — xato).\n\nInkor: `cannot` = `can't`: `I can't drive.`\nSavol: `Can you swim?` → `Yes, I can.` / `No, I can't.`\n\n**Iltimos va ruxsat:** `Can you help me?` — Yordam bera olasizmi?  `Can I come in?` — Kirsam maylimi?\nYanada muloyim: `Could you help me, please?`",
+        tb: [["+", "−", "?"], ["I can swim.", "I can't swim.", "Can you swim?"], ["She can sing.", "She can't sing.", "Can she sing?"]],
+        e: [["I can speak a little English.", "Ozgina inglizcha gapira olaman."], ["Can you repeat, please?", "Takrorlay olasizmi, iltimos?"], ["Can I sit here?", "Shu yerga o'tirsam maylimi?"]] },
+      d: [["Manager", "Can you use a computer?", "Kompyuterdan foydalana olasizmi?"], ["Malika", "Yes, I can. I can type fast.", "Ha. Tez yoza olaman."], ["Manager", "Can you speak English?", "Inglizcha gapira olasizmi?"], ["Malika", "Yes, a little. But I can't speak French.", "Ha, ozgina. Lekin fransuzcha gapira olmayman."]],
+      q: [["She ___ sing very well.", "cans|can|can to|is can", 1], ["I can ___ English.", "to speak|speaks|speak|speaking", 2], ["___ you help me?", "Do|Can|Are|Does", 1], ["Can he drive? — No, he ___.", "doesn't|isn't|can't|not", 2], ["~\"Kirsam maylimi?\" =", "Can I come in?|Do I come in?|Am I come in?|I can come in?", 0]],
+      o: [["Can you help me, please?", "Yordam bera olasizmi, iltimos?"], ["I can't ride a bike.", "Men velosiped hayday olmayman."], ["She can speak English well.", "U inglizchani yaxshi gapira oladi."]],
+      f: [["I ___ swim. (inkor)", "can't/cannot", "Men suza olmayman."], ["___ I open the window?", "Can", "Derazani ochsam maylimi?"], ["He can play chess ___. (yaxshi)", "well", "U shaxmatni yaxshi o'ynaydi."]]
+    },
+    {
+      id: "a1-10", t: "Uy va joy predloglari", goal: "Uy xonalari, jihozlar va narsalarning qayerdaligini aytishni o'rganasiz.",
+      w: [["kitchen", "oshxona", "🍳", "Mom is in the kitchen."], ["bedroom", "yotoqxona", "🛏️", "My bedroom is small."], ["bathroom", "hammom", "🛁", "The bathroom is upstairs."], ["sofa", "divan", "🛋️", "The cat is on the sofa."],
+        ["fridge", "muzlatkich", "🧊", "The milk is in the fridge."], ["lamp", "chiroq", "💡", "The lamp is next to the bed."], ["under", "ostida", "⬇️", "The ball is under the table."], ["between", "o'rtasida", "↔️", "The bank is between the shops."]],
+      g: { t: "Joy predloglari", x: "`in` — ichida: `in the box`, `in the kitchen`\n`on` — ustida: `on the table`, `on the wall`\n`under` — ostida: `under the bed`\n`next to` — yonida: `next to the window`\n`between` — o'rtasida: `between the sofa and the lamp`\n`behind` — orqasida: `behind the door`\n`in front of` — oldida: `in front of the house`\n\nSavol: `Where is my phone?` → `It's on the sofa.`\n`Where are my keys?` → `They're in your bag.`",
+        tb: [["Predlog", "Ma'nosi", "Misol"], ["in", "ichida", "in the fridge"], ["on", "ustida", "on the table"], ["under", "ostida", "under the bed"], ["next to", "yonida", "next to the door"], ["behind", "orqasida", "behind the sofa"]],
+        e: [["Where's my phone? — It's on the sofa.", "Telefonim qayerda? — Divanda."], ["The cat is under the bed.", "Mushuk karavot ostida."], ["There is a lamp next to the bed.", "Karavot yonida chiroq bor."]] },
+      d: [["Son", "Mom, where are my keys?", "Oyi, kalitlarim qayerda?"], ["Mom", "Are they in your bag?", "Sumkangdami?"], ["Son", "No, they aren't.", "Yo'q."], ["Mom", "Look! They're on the table, next to the lamp.", "Qara! Stolda, chiroqning yonida."]],
+      q: [["The milk is ___ the fridge.", "on|in|under|at", 1], ["The picture is ___ the wall.", "in|on|under|between", 1], ["The ball is ___ the bed. (ostida)", "on|under|behind|in front of", 1], ["Where ___ my keys?", "is|are|am|be", 1], ["~\"Uyning oldida\" =", "behind the house|in front of the house|next the house|on the house", 1]],
+      o: [["Where is my phone?", "Telefonim qayerda?"], ["The cat is under the bed.", "Mushuk karavot ostida."], ["The lamp is next to the sofa.", "Chiroq divanning yonida."]],
+      f: [["My keys are ___ my bag. (ichida)", "in", "Kalitlarim sumkamda."], ["The car is ___ the house. (orqasida)", "behind", "Mashina uyning orqasida."], ["The bank is ___ the café and the shop.", "between", "Bank kafe va do'kon o'rtasida."]]
+    },
+    {
+      id: "a1-11", t: "Ovqat: `some / any`, sanaladigan otlar", goal: "Ovqat buyurtma qilish va `some / any` ni ishlatishni o'rganasiz.",
+      w: [["bread", "non", "🍞", "Some bread, please."], ["water", "suv", "💧", "Is there any water?"], ["rice", "guruch", "🍚", "I need some rice."], ["egg", "tuxum", "🥚", "Two eggs, please."],
+        ["apple", "olma", "🍎", "An apple a day."], ["milk", "sut", "🥛", "There isn't any milk."], ["sugar", "shakar", "🍬", "No sugar, please."], ["menu", "menyu", "📋", "Can I see the menu?"]],
+      g: { t: "Sanaladigan va sanalmaydigan otlar", x: "**Sanaladigan:** `an apple`, `two eggs` — bittalab sanaladi, ko'plik bor.\n**Sanalmaydigan:** `water`, `bread`, `rice`, `milk`, `sugar` — ko'plik `-s` olmaydi, oldidan `a/an` qo'yilmaydi.\n\n`some` — darak gapda (\"bir oz\", \"bir nechta\"): `There is some milk.` `I've got some apples.`\n`any` — inkor va savolda: `Is there any water?` `There aren't any eggs.`\nTaklif va iltimosda ham `some`: `Would you like some tea?` `Can I have some water?`\n\nRestoranda: `I'd like ...` (`I would like`) — \"... istardim\".",
+        tb: [["", "Sanaladigan", "Sanalmaydigan"], ["+", "some apples", "some water"], ["−", "any apples", "any water"], ["?", "any apples?", "any water?"]],
+        e: [["I'd like some soup, please.", "Iltimos, menga sho'rva."], ["Are there any eggs? — Yes, there are some.", "Tuxum bormi? — Ha, bir nechta bor."], ["There isn't any sugar.", "Umuman shakar yo'q."]] },
+      d: [["Waiter", "Good afternoon! Can I help you?", "Xayrli kun! Yordam bera olamanmi?"], ["Guest", "Yes, I'd like some plov and a salad, please.", "Ha, menga palov va salat, iltimos."], ["Waiter", "Would you like something to drink?", "Ichimlik istaysizmi?"], ["Guest", "Some green tea. No sugar, please.", "Ko'k choy. Shakarsiz, iltimos."]],
+      q: [["Is there ___ milk?", "some|any|a|an", 1], ["I've got ___ apples.", "any|some|a|an", 1], ["~Qaysi biri sanalmaydi?", "apple|egg|water|banana", 2], ["There aren't ___ eggs.", "some|any|a|no", 1], ["Would you like ___ tea?", "any|some|a|many", 1]],
+      o: [["I'd like some tea, please.", "Menga choy, iltimos."], ["Is there any bread?", "Non bormi?"], ["There isn't any sugar.", "Shakar yo'q."]],
+      f: [["Can I have ___ water, please?", "some", "Iltimos, bir oz suv bera olasizmi?"], ["Are there ___ apples?", "any", "Olma bormi?"], ["I'd ___ a salad, please.", "like", "Menga salat, iltimos."]]
+    },
+    {
+      id: "a1-12", t: "Shahar va yo'l so'rash", goal: "Shahardagi joylar nomini va yo'l so'rash/ko'rsatishni o'rganasiz.",
+      w: [["bank", "bank", "🏦", "The bank is open."], ["hospital", "kasalxona", "🏥", "Where is the hospital?"], ["pharmacy", "dorixona", "💊", "Is there a pharmacy?"], ["bus stop", "bekat", "🚏", "The bus stop is near."],
+        ["turn left", "chapga buriling", "⬅️", "Turn left here."], ["turn right", "o'ngga buriling", "➡️", "Turn right at the bank."], ["go straight", "to'g'riga yuring", "⬆️", "Go straight on."], ["corner", "burchak", "📐", "It's on the corner."]],
+      g: { t: "Yo'l so'rash va ko'rsatish", x: "**So'rash:**\n`Excuse me, where is the hospital?`\n`How can I get to the station?` — Vokzalga qanday borsam bo'ladi?\n`Is it far?` — Uzoqmi?\n\n**Ko'rsatish** (buyruq gaplar bilan):\n`Go straight on.` — To'g'riga yuring.\n`Turn left / right.` — Chapga / o'ngga buriling.\n`Take the second street on the left.` — Chapdagi ikkinchi ko'chaga kiring.\n`It's on the corner.` — Burchakda.\n`It's opposite the park.` — Bog'ning qarshisida.",
+        tb: [["Ibora", "Ma'nosi"], ["Go straight on.", "To'g'riga yuring."], ["Turn left at the bank.", "Bankdan chapga buriling."], ["It's opposite the park.", "Bog'ning qarshisida."], ["It's a 5-minute walk.", "Piyoda 5 daqiqa."]],
+        e: [["Excuse me, how can I get to the hospital?", "Kechirasiz, kasalxonaga qanday borsam bo'ladi?"], ["Turn right and go straight on.", "O'ngga buriling va to'g'riga yuring."], ["It's next to the pharmacy.", "U dorixonaning yonida."]] },
+      d: [["Tourist", "Excuse me, is there a pharmacy near here?", "Kechirasiz, yaqin atrofda dorixona bormi?"], ["Woman", "Yes. Go straight on and turn left at the bank.", "Ha. To'g'riga yuring va bankdan chapga buriling."], ["Tourist", "Is it far?", "Uzoqmi?"], ["Woman", "No, it's a five-minute walk. It's on the corner.", "Yo'q, piyoda besh daqiqa. Burchakda."]],
+      q: [["~\"Chapga buriling\" =", "Turn right|Turn left|Go left|Take left", 1], ["How can I ___ to the station?", "go|get|arrive|come", 1], ["~`opposite` =", "yonida|qarshisida|orqasida|ichida", 1], ["Go ___ on.", "straight|strait|right|direct", 0], ["Is it ___? — No, it's near.", "far|long|big|near", 0]],
+      o: [["How can I get to the hospital?", "Kasalxonaga qanday borsam bo'ladi?"], ["Turn left at the bank.", "Bankdan chapga buriling."], ["It's a five-minute walk.", "Piyoda besh daqiqa."]],
+      f: [["Turn ___ at the corner. (o'ng)", "right", "Burchakdan o'ngga buriling."], ["Excuse me, ___ is the bus stop?", "where", "Kechirasiz, bekat qayerda?"], ["It's ___ the park. (qarshisida)", "opposite", "Bog'ning qarshisida."]]
+    },
+    {
+      id: "a1-13", t: "`Present Continuous`: hozir nima qilyapsiz?", goal: "Ayni paytda bo'layotgan ishlar haqida gapirishni o'rganasiz.",
+      w: [["now", "hozir", "⏱️", "I'm working now."], ["read", "o'qimoq", "📖", "She's reading a book."], ["write", "yozmoq", "✍️", "He's writing a letter."], ["cook", "pishirmoq", "🍳", "Mom is cooking."],
+        ["sleep", "uxlamoq", "😴", "The baby is sleeping."], ["wait", "kutmoq", "⌛", "I'm waiting for the bus."], ["rain", "yomg'ir yog'moq", "🌧️", "It's raining."], ["at the moment", "ayni paytda", "⏳", "He's busy at the moment."]],
+      g: { t: "Hozirgi davomli zamon", x: "Ayni gapirayotgan paytda bo'layotgan ish uchun: \"Men hozir o'qiyapman.\"\n\n**Tuzilishi:** `am / is / are` + fe'l + **-ing**\n`I'm reading.` `She's cooking.` `They're sleeping.`\n\n**-ing qoidalari:**\n`write → writing` (oxirgi `e` tushadi)\n`swim → swimming`, `run → running` (qisqa so'zda oxirgi undosh ikkilanadi)\n\nInkor: `I'm not working.` Savol: `Are you working?` `What are you doing?`\n\n**Farqi:** `I work in a bank.` (doimiy) — `I'm working now.` (hozir)",
+        tb: [["", "+", "−", "?"], ["I", "I'm working", "I'm not working", "Am I working?"], ["he/she/it", "is working", "isn't working", "Is she working?"], ["you/we/they", "are working", "aren't working", "Are they working?"]],
+        e: [["What are you doing? — I'm cooking dinner.", "Nima qilyapsan? — Kechki ovqat pishiryapman."], ["It's raining now.", "Hozir yomg'ir yog'yapti."], ["She isn't sleeping, she's reading.", "U uxlayotgani yo'q, kitob o'qiyapti."]] },
+      d: [["Dad", "Hello! What are you doing?", "Salom! Nima qilyapsan?"], ["Daughter", "I'm doing my homework.", "Uy vazifamni qilyapman."], ["Dad", "Is Mom at home?", "Oying uydami?"], ["Daughter", "Yes, she's cooking. And Xalid is sleeping.", "Ha, ovqat pishiryapti. Xolid esa uxlayapti."]],
+      q: [["She ___ a book now.", "reads|is reading|read|reading", 1], ["What ___ you doing?", "do|are|is|does", 1], ["write + ing =", "writeing|writing|writting|wrting", 1], ["It ___ at the moment.", "rains|is raining|rain|raining", 1], ["~Qaysi gap \"hozir\" haqida?", "I work in a bank.|I'm working now.|I always work.|I work every day.", 1]],
+      o: [["What are you doing now?", "Hozir nima qilyapsiz?"], ["The baby is sleeping.", "Chaqaloq uxlayapti."], ["I'm waiting for the bus.", "Men avtobus kutyapman."]],
+      f: [["Mom ___ cooking. ", "is/'s", "Oyim ovqat pishiryapti."], ["They are ___ (swim) in the sea.", "swimming", "Ular dengizda suzishyapti."], ["I'm ___ (not) working now.", "not", "Men hozir ishlamayapman."]]
+    },
+    {
+      id: "a1-14", t: "Kiyim va do'kon: narxlar", goal: "Do'konda narx so'rash, kiyim tanlash va xarid qilishni o'rganasiz.",
+      w: [["shirt", "ko'ylak", "👔", "This shirt is nice."], ["dress", "ko'ylak (ayollar)", "👗", "A red dress."], ["jacket", "kurtka", "🧥", "I need a jacket."], ["trousers", "shim", "👖", "These trousers are long."],
+        ["size", "o'lcham", "📏", "What size are you?"], ["price", "narx", "🏷️", "What's the price?"], ["cheap", "arzon", "💸", "It's cheap."], ["expensive", "qimmat", "💎", "It's too expensive."]],
+      g: { t: "`How much...?` va xarid iboralari", x: "Narx so'rash:\n`How much is this shirt?` — bitta narsa\n`How much are these trousers?` — ko'plik (shim, oyoq kiyim doim ko'plikda!)\n\nJavob: `It's 150,000 sum.` `They're 30 dollars.`\n\n**Do'konda:**\n`Can I try it on?` — Kiyib ko'rsam bo'ladimi?\n`Have you got a bigger size?` — Kattaroq o'lcham bormi?\n`It's too small / big.` — Juda kichik / katta.\n`I'll take it.` — Olaman.\n`Can I pay by card?` — Karta bilan to'lasam bo'ladimi?",
+        tb: [["Bitta", "Ko'p"], ["How much is it?", "How much are they?"], ["this jacket", "these trousers"], ["It's cheap.", "They're expensive."]],
+        e: [["How much is this jacket? — It's 400,000 sum.", "Bu kurtka qancha? — 400 000 so'm."], ["Can I try it on?", "Kiyib ko'rsam bo'ladimi?"], ["It's too expensive.", "Juda qimmat."]] },
+      d: [["Customer", "Excuse me, how much is this jacket?", "Kechirasiz, bu kurtka qancha turadi?"], ["Seller", "It's 350,000 sum.", "350 000 so'm."], ["Customer", "Can I try it on?", "Kiyib ko'rsam maylimi?"], ["Seller", "Of course. What size are you?", "Albatta. O'lchamingiz qanaqa?"], ["Customer", "Medium. It's perfect! I'll take it.", "O'rtacha. Juda mos! Olaman."]],
+      q: [["How much ___ these shoes?", "is|are|am|be", 1], ["How much ___ this dress?", "is|are|do|does", 0], ["~\"Kiyib ko'rsam bo'ladimi?\" =", "Can I try it on?|Can I wear it?|Can I put it?|Can I dress it?", 0], ["It's too ___. I can't buy it.", "cheap|expensive|nice|small price", 1], ["I'll ___ it. (olaman)", "take|buy to|took|get to", 0]],
+      o: [["How much is this shirt?", "Bu ko'ylak qancha turadi?"], ["Can I pay by card?", "Karta bilan to'lasam bo'ladimi?"], ["Have you got a bigger size?", "Kattaroq o'lcham bormi?"]],
+      f: [["How ___ are these trousers?", "much", "Bu shim qancha turadi?"], ["It's ___ small. (juda)", "too", "Juda kichik."], ["Can I try it ___?", "on", "Kiyib ko'rsam bo'ladimi?"]]
+    }
+  ]
+};
