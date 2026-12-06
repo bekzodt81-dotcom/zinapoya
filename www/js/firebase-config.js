@@ -11,7 +11,14 @@
 //   messagingSenderId: "1234567890",
 //   appId: "1:1234567890:web:abcdef"
 // };
-export const FIREBASE_CONFIG = null;
+export const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAiVWcop1jju3JQ6vknN2tANijVekET9mQ",
+  authDomain: "zinapoya.firebaseapp.com",
+  projectId: "zinapoya",
+  storageBucket: "zinapoya.firebasestorage.app",
+  messagingSenderId: "160389549626",
+  appId: "1:160389549626:web:b98d921849572357fd6f03"
+};
 
 // Admin huquqiga ega email(lar). firestore.rules faylidagi email bilan bir xil bo'lsin.
-export const ADMIN_EMAILS = ["admin@example.com"];
+export const ADMIN_EMAILS = ["bekzodt81@gmail.com"];
