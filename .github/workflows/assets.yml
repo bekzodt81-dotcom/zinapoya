@@ -1,0 +1,62 @@
+name: Assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and slice images
+        env:
+          URL_A: 'https://elevenlabsusercontent.com/database/workspace/b6c8996e3c784e76bd7fc7601959d1ed/content_generation/mR7RbuQDWxrE2QTpI3ZX/ypxmKDFgpulykdeUSAHC/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_seedream-5-5_A%203x3%20grid%20spri_2026-12-06T06%3A00%3A32.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_seedream-5-5_A%25203x3%2520grid%2520spri_2026-12-06T06%253A00%253A32.png&Expires=1796547600&KeyName=assets-cdn-key-1&Signature=akXpNLr3a8wLKX-UQ771Jv4wKZg='
+          URL_M: 'https://elevenlabsusercontent.com/database/workspace/b6c8996e3c784e76bd7fc7601959d1ed/content_generation/YfJnN8jwVmTemcdNbEI3/Acrlc4aNqnyVBBEAXrz1/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_seedream-5-5_Character%20sheet_2026-12-06T06%3A00%3A27.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_seedream-5-5_Character%2520sheet_2026-12-06T06%253A00%253A27.png&Expires=1796547600&KeyName=assets-cdn-key-1&Signature=T4E1uy01vQnCh9_6j5Lt3M-zw5Q='
+        run: |
+          curl -sSfL "$URL_A" -o /tmp/a.png
+          curl -sSfL "$URL_M" -o /tmp/m.png
+          pip install pillow
+          mkdir -p www/img raw
+          cp /tmp/a.png raw/sheetA.png
+          cp /tmp/m.png raw/mascot.png
+          python3 - <<'PY'
+          from PIL import Image
+          def fix(im):
+              im = im.convert('RGBA')
+              if im.getextrema()[3][0] == 255:
+                  px = im.load(); w, h = im.size
+                  for y in range(h):
+                      for x in range(w):
+                          r, g, b, a = px[x, y]
+                          if r > 244 and g > 244 and b > 244: px[x, y] = (r, g, b, 0)
+              return im
+          def trim(im, pad=10):
+              a = im.split()[3].point(lambda v: 255 if v > 20 else 0)
+              im = im.crop(a.getbbox()); w, h = im.size; s = max(w, h) + pad * 2
+              c = Image.new('RGBA', (s, s), (0, 0, 0, 0)); c.paste(im, ((s - w) // 2, (s - h) // 2)); return c
+          A = fix(Image.open('/tmp/a.png')); W, H = A.size
+          names = ['stairs', 'cards', 'board', 'calendar', 'trophy', 'notebook', 'diploma', 'headphones', 'mic']
+          for i, n in enumerate(names):
+              r, c = divmod(i, 3)
+              t = trim(A.crop((c * W // 3, r * H // 3, (c + 1) * W // 3, (r + 1) * H // 3)))
+              t.thumbnail((384, 384), Image.LANCZOS); t.save(f'www/img/{n}.png', optimize=True)
+          M = fix(Image.open('/tmp/m.png')); W, H = M.size
+          col = list(M.split()[3].point(lambda v: 255 if v > 20 else 0).resize((W, 1), Image.BOX).getdata())
+          runs = []; start = None
+          for x, v in enumerate(col + [0]):
+              if v > 3 and start is None: start = x
+              if v <= 3 and start is not None:
+                  if runs and x - runs[-1][1] < 25 and start - runs[-1][1] < 25: runs[-1] = (runs[-1][0], x)
+                  else: runs.append((start, x))
+                  start = None
+          runs = sorted(sorted(runs, key=lambda r: r[1] - r[0], reverse=True)[:3])
+          print('mascot runs', runs)
+          for (x0, x1), n in zip(runs, ['mascot-wave', 'mascot-think', 'mascot-jump']):
+              t = trim(M.crop((max(0, x0 - 4), 0, min(W, x1 + 4), H)))
+              t.thumbnail((640, 640), Image.LANCZOS); t.save(f'www/img/{n}.png', optimize=True)
+          PY
+          ls -la www/img
+          git config user.name "zinapoya-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add www/img raw
+          git commit -m "3D rasmlar" && git push
