@@ -1,0 +1,39 @@
+name: Unpack
+on:
+  push:
+    paths: ['bundle.b64']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f bundle.b64 || exit 0
+          tr -d ' \r\n' < bundle.b64 > /tmp/b.b64
+          echo "1a9d6dbe00c07a6aa736177b5dc34061402c625dd3a971f6c21649491ba64b72  /tmp/b.b64" | sha256sum -c -
+          base64 -d /tmp/b.b64 | xz -d > /tmp/bundle.txt
+          python3 -c "
+          import os
+          s=open('/tmp/bundle.txt').read()
+          for part in s.split('@@@FILE ')[1:]:
+              path,_,body=part.partition(chr(10))
+              path=path.strip()
+              d=os.path.dirname(path)
+              if d: os.makedirs(d,exist_ok=True)
+              open(path,'w').write(body)
+              print(path)
+          "
+          git rm -q bundle.b64
+          git config user.name "zinapoya-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Zinapoya: dastur fayllari"
+          git push
+          gh workflow run build.yml || echo "build.yml hali yo'q"
