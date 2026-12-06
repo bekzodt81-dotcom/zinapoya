@@ -17,7 +17,7 @@ jobs:
         run: |
           test -f bundle.b64 || exit 0
           tr -d ' \r\n' < bundle.b64 > /tmp/b.b64
-          echo "1a9d6dbe00c07a6aa736177b5dc34061402c625dd3a971f6c21649491ba64b72  /tmp/b.b64" | sha256sum -c -
+          echo "f6b7c23aa6c5b3825521bad108df89e334627d7460119dd07d1653df70fe6314  /tmp/b.b64" | sha256sum -c -
           base64 -d /tmp/b.b64 | xz -d > /tmp/bundle.txt
           python3 -c "
           import os
@@ -30,10 +30,13 @@ jobs:
               open(path,'w').write(body)
               print(path)
           "
+          python3 -m pip install -q --break-system-packages pillow || sudo apt-get install -y -q python3-pil
+          python3 build/assets.py . mascot-wave,mascot-think,mascot-jump
+          git rm -q --ignore-unmatch www/img/*.png
           git rm -q bundle.b64
           git config user.name "zinapoya-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Zinapoya: dastur fayllari"
+          git commit -m "Zinapoya 2.0: A0-C1 dasturi va yangi dizayn"
           git push
           gh workflow run build.yml || echo "build.yml hali yo'q"
