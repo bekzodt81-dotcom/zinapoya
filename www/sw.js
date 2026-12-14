@@ -1,7 +1,7 @@
 // Offlayn rejim: ilova fayllari keshda saqlanadi
-const CACHE = "zinapoya-v7";
+const CACHE = "zinapoya-v8";
 const CORE = ["./", "index.html", "css/app.css", "js/app.js", "js/util.js", "js/store.js", "js/content.js", "js/firebase-config.js",
-  "js/levels/a0.js", "js/dict/index.js", "js/dict/a1.js", "js/dict/a2.js", "js/dict/b1.js", "js/dict/b2.js", "js/media.js", "js/features.js", "js/ai.js", "js/data/verbs.js", "js/data/phrases.js", "js/data/extra.js", "js/data/stories.js", "js/lib/qrcode.js", "img/bg-day.svg", "js/videos.json", "fonts/nunito.woff", "img/bg.svg", "js/levels/a1.js", "js/levels/a2.js", "js/levels/b1.js", "js/levels/b2.js", "js/levels/c1.js",
+  "js/levels/a0.js", "js/dict/index.js", "js/dict/a1.js", "js/dict/a2.js", "js/dict/b1.js", "js/dict/b2.js", "js/media.js", "js/features.js", "js/ai.js", "js/social.js", "js/data/verbs.js", "js/data/phrases.js", "js/data/extra.js", "js/data/stories.js", "js/lib/qrcode.js", "img/bg-day.svg", "js/videos.json", "fonts/nunito.woff", "img/bg.svg", "js/levels/a1.js", "js/levels/a2.js", "js/levels/b1.js", "js/levels/b2.js", "js/levels/c1.js",
   ...["board", "calendar", "cards", "diploma", "headphones", "mascot-jump", "mascot-think", "mascot-wave", "mic", "notebook", "stairs", "trophy"].map(n => `img/${n}.webp`),
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
 

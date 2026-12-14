@@ -5,6 +5,7 @@ import { dictionary } from "./dict/index.js";
 import { MEDIA, KINDS, TIPS } from "./media.js";
 import { install, tw, questsCard, goalCard, checkBadges, smartNotify, qrCanvas } from "./features.js";
 import { installAI } from "./ai.js";
+import { installSocial, rollLeague, leagueView } from "./social.js";
 import { t, esc, rich, md, dayKey, weekKey, addDays, daysBetween, WEEKDAYS, mondayOf, shuffle,
   speak, speakWait, stopSpeak, loadAudio, listen, canListen, similarity, getScript, setScript, getRate, setRate, plugin, isNative,
   saveFile, jpegToPdfBase64, icsBase64 } from "./util.js";
@@ -159,6 +160,7 @@ function addXP(n) { S.st.xp += n; act().xp += n; touchStreak(); save(); }
 function sumXP(fromKey, toKey) {
   let s = 0; for (const [k, v] of Object.entries(S.st.activity)) if (k >= fromKey && k <= toKey) s += v.xp || 0; return s;
 }
+const keyDate = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
 let saveTimer = null;
 function save(now = false) {
   clearTimeout(saveTimer);
@@ -171,7 +173,9 @@ function save(now = false) {
       await S.be.savePublic(S.user.uid, {
         name: st.name, xp: st.xp, level: currentLevelId(), streak: liveStreak(), photo: st.photo || "",
         weekKey: weekKey(), weekXp: sumXP(mondayOf(today), today),
-        monthKey: today.slice(0, 7), monthXp: sumXP(today.slice(0, 7) + "-01", today), updated: Date.now()
+        monthKey: today.slice(0, 7), monthXp: sumXP(today.slice(0, 7) + "-01", today), updated: Date.now(),
+        league: (st.league || {}).tier || 0, lwKey: weekKey(keyDate(addDays(mondayOf(today), -7))), lwXp: sumXP(addDays(mondayOf(today), -7), addDays(mondayOf(today), -1)),
+        classCode: st.classCode || "", done: Object.entries(st.units).filter(([, u]) => u.passed && !u.skipped).map(([k]) => k)
       });
     } catch (e) { console.warn("saqlash", e); }
   };
@@ -991,7 +995,7 @@ ACT.pron = async (el, e) => {
 };
 
 // ======================= REYTING =======================
-ROUTES.rating = async (scope = "week", lvl = "all") => {
+ROUTES.rating = async (scope = "league", lvl = "all") => {
   $app.innerHTML = top("Reyting", null) + '<div class="spin"></div>' + nav("rating");
   let list = [];
   try { list = await S.be.listPublic(); } catch (e) { toast("Reyting yuklanmadi (internet?)"); }
@@ -1003,8 +1007,14 @@ ROUTES.rating = async (scope = "week", lvl = "all") => {
   const nextReset = (() => { const now = new Date(), d = (8 - (now.getDay() || 7)) % 7 || 7; const r = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d); const h = Math.floor((r - now) / 3600000); return `${Math.floor(h / 24)} ${t("kun")} ${h % 24} ${t("soat")}`; })();
   const lvName = id => (S.content.levels.find(l => l.id === id) || {}).code || "";
   const pod = [rows[1], rows[0], rows[2]];
+  if (scope === "league") {
+    $app.innerHTML = `${top("Reyting", null)}
+      <div class="seg">${[["league", "Liga"], ["week", "Haftalik"], ["month", "Oylik"], ["all", "Umumiy"]].map(([k, l]) => `<button class="${scope === k ? "on" : ""}" data-go="#/rating/${k}">${T(l)}</button>`).join("")}</div>
+      ${leagueView(list)}${nav("rating")}`;
+    return;
+  }
   $app.innerHTML = `${top("Reyting", null, scope === "week" ? `<span class="pill small">⏳ ${esc(nextReset)}</span>` : "")}
-    <div class="seg">${[["week", "Haftalik"], ["month", "Oylik"], ["all", "Umumiy"]].map(([k, l]) => `<button class="${scope === k ? "on" : ""}" data-go="#/rating/${k}/${lvl}">${T(l)}</button>`).join("")}</div>
+    <div class="seg">${[["league", "Liga"], ["week", "Haftalik"], ["month", "Oylik"], ["all", "Umumiy"]].map(([k, l]) => `<button class="${scope === k ? "on" : ""}" data-go="#/rating/${k}/${lvl}">${T(l)}</button>`).join("")}</div>
     <div class="chips">${[["all", "Hammasi"], ...S.content.levels.map(l => [l.id, l.code])].map(([id, n]) => `<button class="chip ${lvl === id ? "on" : ""}" data-go="#/rating/${scope}/${id}">${T(n)}</button>`).join("")}</div>
     ${rows.length ? `<div class="podium">${pod.map((p, k) => p ? `<div class="pd p${[2, 1, 3][k]}">${avatar(p.name, p.uid, true, p.photo)}<b>${esc(p.name)}</b><span>${ICON.star}${p.s}</span><div class="block">${[2, 1, 3][k]}</div></div>` : `<div class="pd empty"></div>`).join("")}</div>` : ""}
     <div class="row rk-head"><h3 class="grow">TOP ${Math.min(rows.length, 50)}</h3><b class="me-pos">${T("Siz")}: ${myIdx >= 0 ? "#" + (myIdx + 1) : "—"}</b></div>
@@ -1187,7 +1197,7 @@ ACT.cert = async el => {
 // ======================= KO'PROQ / SOZLAMALAR =======================
 ROUTES.more = () => {
   const items = [["#/certs", "diploma", "Sertifikatlar"], ["#/stats", "calendar", "Tahlil"], ["#/mistakes", "notebook", "Xatolar daftari"], ["#/ustoz", "board", "Ustoz"],
-    ["#/drill/listen", "headphones", "Tinglash mashqi"], ["#/drill/speak", "mic", "Talaffuz mashqi"], ["#/media", "headphones", "Kino va podkastlar"], ["#/dict", "cards", "Lug'at (3000)"], ["#/rating", "trophy", "Reyting"], ["#/practice", "mic", "Mashqlar markazi"], ["#/goal", "stairs", "Maqsadim"], ["#/settings", "stairs", "Sozlamalar"],
+    ["#/drill/listen", "headphones", "Tinglash mashqi"], ["#/drill/speak", "mic", "Talaffuz mashqi"], ["#/media", "headphones", "Kino va podkastlar"], ["#/dict", "cards", "Lug'at (3000)"], ["#/rating", "trophy", "Reyting"], ["#/practice", "mic", "Mashqlar markazi"], ["#/goal", "stairs", "Maqsadim"], ["#/duel", "trophy", "Duellar"], ["#/klass", "board", "Sinf (o'qituvchi)"], ["#/settings", "stairs", "Sozlamalar"],
     ...(S.admin ? [["#/admin", "cards", "Admin panel"]] : [])];
   $app.innerHTML = `${top("Ko'proq", null)}
     <div class="card row profile"><span class="av-edit" data-act="photo">${avatar(S.st.name, S.user.uid, true)}<span class="cam">${ICON.camera}</span></span><div class="grow"><b>${esc(S.st.name)}</b><div class="small muted">${esc(S.user.email || "")}</div>
@@ -1479,6 +1489,7 @@ async function boot() {
     S.st = migrate(st);
     applyTheme();
     save(true);
+    rollLeague();
     if (/welcome|login/.test(location.hash) || !location.hash) location.hash = "#/home"; else render();
   });
 }
@@ -1491,4 +1502,5 @@ install({ S, ROUTES, ACT, $app, top, nav, pills, ic, ICON, img, T, t, esc, rich,
   beep, ring, liveStreak: () => liveStreak(), plugin, gemini, aiKey, md, getScript, LS });
 installAI({ S, ROUTES, ACT, $app, top, ic, ICON, img, T, t, esc, rich, toast, go, render, speak, listen, canListen, addXP, act, save, dayKey,
   currentLevel, lvLabel, findUnit, gemini, aiKey, md, getScript, tw, LS, mistakeText: m => mistakeText(m) });
+installSocial({ S, ROUTES, ACT, $app, top, img, T, t, esc, rich, toast, go, save, plugin, session, addXP, avatar, ICON, weekKey, currentLevel, findUnit, lvLabel });
 boot();

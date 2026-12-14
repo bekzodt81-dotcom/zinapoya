@@ -91,6 +91,7 @@ ROUTES.practice = () => {
     ["#/roleplay", "board", "AI suhbatdosh", "Real vaziyatlarda gapiring", "violet"],
     ["#/club", "mic", "Speaking Club", "Haftalik mavzu, AI baho", "orange"],
     ["#/read", "headphones", "Hikoya va podkastlar", "Tinglab o'qing", "teal"],
+    ["#/duel", "trophy", "Duel", "Do'st bilan bellashing", "pink"],
     ["#/shadow", "mic", "Shadowing", "Diktor bilan birga gapiring", "amber"],
     ["#/pairs", "headphones", "Yaqin tovushlar", "ship – sheep, bad – bed", "blue"],
     ["#/verbs", "notebook", "Noto'g'ri fe'llar", VERBS.length + " " + X.t("ta fe'l"), "pink"],

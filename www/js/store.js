@@ -57,6 +57,9 @@ class LocalBackend {
   async loadSettings() { return LS.get("zp_settings", { geminiKey: "", geminiModel: "gemini-3.5-flash-lite", announcement: "" }); }
   async saveSettings(s) { LS.set("zp_settings", s); }
   async saveCert(id, c) { const all = LS.get("zp_certs", {}); all[id] = c; LS.set("zp_certs", all); }
+  async getD(col, id) { const d = LS.get("zp_col_" + col, {})[id]; return d ? { id, ...d } : null; }
+  async setD(col, id, data, merge) { const all = LS.get("zp_col_" + col, {}); all[id] = merge ? { ...(all[id] || {}), ...data } : data; LS.set("zp_col_" + col, all); }
+  async whereEq(col, field, val) { return Object.entries(LS.get("zp_col_" + col, {})).filter(([, d]) => d[field] === val).map(([id, d]) => ({ id, ...d })); }
   async loadCert(id) { return LS.get("zp_certs", {})[id] || null; }
   isAdmin() { return true; } // demo rejimda sinab ko'rish uchun hamma admin
 }
@@ -121,6 +124,13 @@ class FirebaseBackend {
   }
   async saveSettings(s) { await this.F.setDoc(this.doc("settings", "app"), s); }
   async saveCert(id, c) { await this.F.setDoc(this.doc("certs", id), { ...c, created: Date.now() }); }
+  // Umumiy hujjat amallari (duel, sinf)
+  async getD(col, id) { const s = await this.F.getDoc(this.doc(col, id)); return s.exists() ? { id, ...s.data() } : null; }
+  async setD(col, id, data, merge) { await this.F.setDoc(this.doc(col, id), data, merge ? { merge: true } : undefined); }
+  async whereEq(col, field, val) {
+    const snap = await this.F.getDocs(this.F.query(this.F.collection(this.db, col), this.F.where(field, "==", val), this.F.limit(200)));
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  }
   async loadCert(id) { const s = await this.F.getDoc(this.doc("certs", id)); return s.exists() ? s.data() : null; }
   isAdmin(user) { return !!user && ADMIN_EMAILS.map(e => e.toLowerCase()).includes((user.email || "").toLowerCase()); }
 }

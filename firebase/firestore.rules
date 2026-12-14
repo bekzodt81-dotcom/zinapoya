@@ -5,7 +5,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && request.auth.token.email in ['admin@example.com']; }
+    function isAdmin() { return signedIn() && request.auth.token.email in ['bekzodt81@gmail.com']; }
 
     // Har bir foydalanuvchining shaxsiy ma'lumoti (darslar, so'zlar, statistika) — faqat o'ziga
     match /users/{uid} {
@@ -20,6 +20,23 @@ service cloud.firestore {
     match /content/{doc} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+    // Sertifikatlar — hamma tekshira oladi (QR), faqat egasi yozadi
+    match /certs/{id} {
+      allow read: if true;
+      allow write: if signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+    // Duellar — ikki o'yinchi
+    match /duels/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid;
+      allow update: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid || resource.data.to == null);
+    }
+    // Sinflar — o'qituvchi boshqaradi, o'quvchilar o'qiydi
+    match /classes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.teacher == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.teacher == request.auth.uid;
     }
     // Sozlamalar (Gemini kaliti, e'lon) — faqat admin o'zgartiradi
     match /settings/{doc} {
