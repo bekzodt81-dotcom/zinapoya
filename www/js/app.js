@@ -1,4 +1,4 @@
-// Zinapoya — ingliz tilini noldan C1 gacha bosqichma-bosqich o'rganish ilovasi
+// Zinapoya — ingliz tilini noldan C2 gacha bosqichma-bosqich o'rganish ilovasi
 import { createBackend, LS } from "./store.js";
 import { PLACEMENT, SCHEMA, DEFAULT_CONTENT, lineVoices } from "./content.js";
 import { dictionary } from "./dict/index.js";
@@ -256,8 +256,8 @@ ROUTES.welcome = () => {
   <div class="welcome">
     <div class="wl-art">${img("mascot-wave", "float")}<div class="wl-stairs">${img("stairs")}</div></div>
     <h1 class="brand">Zinapoya</h1>
-    <p class="muted center">${T("Ingliz tilini noldan C1 gacha — zinama-zina, o'yin kabi qiziqarli")}</p>
-    <div class="chips center-chips">${["A0", "A1", "A2", "B1", "B2", "C1"].map((c, i) => `<span class="lvchip" style="--c:${DEFAULT_CONTENT.levels[i].color}">${c}</span>`).join("")}</div>
+    <p class="muted center">${T("Ingliz tilini noldan C2 gacha — zinama-zina, o'yin kabi qiziqarli")}</p>
+    <div class="chips center-chips">${["A0", "A1", "A2", "B1", "B2", "C1", "C2"].map((c, i) => `<span class="lvchip" style="--c:${DEFAULT_CONTENT.levels[i].color}">${c}</span>`).join("")}</div>
   </div>
   ${S.be.mode === "demo" ? `<div class="demo">${T("Demo rejim: ma'lumotlar faqat shu qurilmada saqlanadi.")}</div>` : ""}
   <div class="card">
@@ -1240,7 +1240,7 @@ ACT.logout = async () => { if (!confirm(t("Akkauntdan chiqasizmi?"))) return; aw
 ROUTES.about = () => {
   const nu = S.content.levels.reduce((s, l) => s + l.units.length, 0);
   $app.innerHTML = `${top("Biz haqimizda", "#/more")}<div class="card"><div class="hero" style="padding:6px">${img("mascot-wave", "mascot-sm")}<h1>Zinapoya</h1></div>
-    <p>${rich(`\`Zinapoya\` — ingliz tilini noldan \`C1\` darajasigacha bosqichma-bosqich o'rganish ilovasi. ${S.content.levels.length} ta daraja, ${nu} ta dars. Har bir dars 5 qadamdan iborat: so'zlar, qoida, suhbat, interaktiv mashq va test. Testdan kamida 80% olsangiz, keyingi zina ochiladi.`)}</p>
+    <p>${rich(`\`Zinapoya\` — ingliz tilini noldan \`C2\` darajasigacha bosqichma-bosqich o'rganish ilovasi. ${S.content.levels.length} ta daraja, ${nu} ta dars. Har bir dars 5 qadamdan iborat: so'zlar, qoida, suhbat, interaktiv mashq va test. Testdan kamida 80% olsangiz, keyingi zina ochiladi.`)}</p>
     <p>${T("Ilova maskoti — Irbis, O'zbekiston tog'larida yashovchi qor qoploni.")}</p>
     <p class="muted small">${T("Versiya")} ${APP_VERSION} · ${S.be.mode === "demo" ? "Demo" : "Online"}</p></div>`;
 };
@@ -1353,7 +1353,7 @@ ROUTES.admin = async (tab = "lessons", a1, a2) => {
     $app.innerHTML = head + `<div class="card"><h3>${rich("Mazmunni yuklab olish (`JSON`)")}</h3><button class="btn ghost" data-act="admExport">${T("Yuklab olish")}</button></div>
       <div class="card"><h3>${rich("`JSON`'dan tiklash")}</h3><textarea id="imp" placeholder='{"levels":[...]}'></textarea><div class="gap"></div>
       <button class="btn" data-act="admImport">${T("Tiklash")}</button></div>
-      <div class="card"><h3>${T("Boshlang'ich mazmunga qaytarish")}</h3><p class="small muted">${T("A0–C1 o'quv dasturi qayta o'rnatiladi.")}</p><button class="btn red" data-act="admReset">${T("Qaytarish")}</button></div>`;
+      <div class="card"><h3>${T("Boshlang'ich mazmunga qaytarish")}</h3><p class="small muted">${T("A0–C2 o'quv dasturi qayta o'rnatiladi.")}</p><button class="btn red" data-act="admReset">${T("Qaytarish")}</button></div>`;
   }
 };
 function adminUnit(head, uid) {
