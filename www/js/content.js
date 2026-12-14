@@ -7,6 +7,13 @@ import A2 from "./levels/a2.js";
 import B1 from "./levels/b1.js";
 import B2 from "./levels/b2.js";
 import C1 from "./levels/c1.js";
+import C2 from "./levels/c2.js";
+import A0X from "./levels/a0x.js";
+import A1X from "./levels/a1x.js";
+import A2X from "./levels/a2x.js";
+import B1X from "./levels/b1x.js";
+import B2X from "./levels/b2x.js";
+import C1X from "./levels/c1x.js";
 
 export const SCHEMA = 2;
 
@@ -25,12 +32,21 @@ function unit(u) {
     fill: (u.f || []).map(([s, a, uz]) => ({ s, a, uz }))
   };
 }
+// Qo'shimcha darslar (levels/*x.js) asosiy darslar orasiga "after" bo'yicha joylashtiriladi
+function withExtra(L, extra) {
+  const units = [...L.units];
+  (extra || []).forEach(u => {
+    const i = u.after ? units.findIndex(x => x.id === u.after) : -1;
+    if (i >= 0) units.splice(i + 1, 0, u); else units.push(u);
+  });
+  return { ...L, units };
+}
 function level(L) {
   return { id: L.id, code: L.code, title: L.title, name: L.name, color: L.color, desc: L.desc, units: L.units.map(unit) };
 }
 
 // rev — o'quv dasturi tahriri: yangi darslar qo'shilganda oshiriladi
-export const DEFAULT_CONTENT = { schema: SCHEMA, rev: 3, version: 1, levels: [A0, A1, A2, B1, B2, C1].map(level) };
+export const DEFAULT_CONTENT = { schema: SCHEMA, rev: 4, version: 1, levels: [withExtra(A0, A0X), withExtra(A1, A1X), withExtra(A2, A2X), withExtra(B1, B1X), withExtra(B2, B2X), withExtra(C1, C1X), C2].map(level) };
 
 // Daraja testi: har darajadan 4 ta savol (lv — daraja id). 3/4 va undan ko'p — daraja "o'zlashtirilgan".
 export const PLACEMENT = [

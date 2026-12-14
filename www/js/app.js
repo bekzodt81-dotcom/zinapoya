@@ -198,12 +198,15 @@ function sequence() {
 function isPassed(node) {
   return node.type === "unit" ? !!(S.st.units[node.id] && S.st.units[node.id].passed) : !!(S.st.revs[node.level.id] && S.st.revs[node.level.id].passed);
 }
-function nodeState(seq, i) {
+// Oxirgi o'tilgan tugun indeksi: undan oldingi yangi qo'shilgan darslar ochiq turadi (bloklamaydi)
+function lastPassedIdx(seq) { for (let k = seq.length - 1; k >= 0; k--) if (isPassed(seq[k])) return k; return -1; }
+function nodeState(seq, i, lp) {
   if (isPassed(seq[i])) return "done";
-  if (i === 0 || isPassed(seq[i - 1])) return "cur";
+  if (lp === undefined) lp = lastPassedIdx(seq);
+  if (i === 0 || isPassed(seq[i - 1]) || i < lp) return "cur";
   return "lock";
 }
-function nextNode() { const seq = sequence(); const i = seq.findIndex((n, k) => nodeState(seq, k) === "cur"); return i >= 0 ? seq[i] : null; }
+function nextNode() { const seq = sequence(), lp = lastPassedIdx(seq); let i = seq.findIndex((n, k) => k > lp && nodeState(seq, k, lp) === "cur"); if (i < 0) i = seq.findIndex((n, k) => nodeState(seq, k, lp) === "cur"); return i >= 0 ? seq[i] : null; }
 function currentLevel() { const n = nextNode(); return n ? n.level : S.content.levels.at(-1); }
 function currentLevelId() { return (currentLevel() || {}).id || "a0"; }
 const lvLabel = lv => lv ? `${lv.code || ""} · ${lv.title}` : "";
