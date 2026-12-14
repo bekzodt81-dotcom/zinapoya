@@ -42,6 +42,7 @@ jobs:
       - name: Kutubxonalar
         run: |
           pip install -q kokoro-onnx soundfile
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null
           ffmpeg -version | head -1
       - name: Matnlar ro'yxati
         run: |
