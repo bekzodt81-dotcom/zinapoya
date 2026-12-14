@@ -4,6 +4,7 @@ import { PLACEMENT, SCHEMA, DEFAULT_CONTENT, lineVoices } from "./content.js";
 import { dictionary } from "./dict/index.js";
 import { MEDIA, KINDS, TIPS } from "./media.js";
 import { install, tw, questsCard, goalCard, checkBadges, smartNotify, qrCanvas } from "./features.js";
+import { installAI } from "./ai.js";
 import { t, esc, rich, md, dayKey, weekKey, addDays, daysBetween, WEEKDAYS, mondayOf, shuffle,
   speak, speakWait, stopSpeak, loadAudio, listen, canListen, similarity, getScript, setScript, getRate, setRate, plugin, isNative,
   saveFile, jpegToPdfBase64, icsBase64 } from "./util.js";
@@ -1054,7 +1055,7 @@ ROUTES.stats = (mode = "week") => {
         `<div class="rg">${ring(p, c, 74)}<span>${T(n)}</span></div>`).join("")}</div></div>
     <div class="card"><h3>${T("Zaif joylar")}</h3>
       ${weak.length ? weak.map(w => `<div class="wordrow" data-go="#/unit/${w.f.unit.id}/grammar"><div class="grow"><b>${rich(w.f.unit.title)}</b><div class="small muted">${esc(lvLabel(w.f.level))}</div></div><span class="badge">${w.n} ${T("xato")}</span></div>`).join("")
-        + `<div class="gap"></div><button class="btn sm amber" data-go="#/mistakes/practice">${T("Xatolar ustida ishlash")}</button>`
+        + `<div class="gap"></div><div class="row"><button class="btn sm amber" data-go="#/mistakes/practice">${T("Xatolar ustida ishlash")}</button><button class="btn sm ghost" data-go="#/analysis">🤖 ${T("AI tahlil")}</button></div>`
         : `<div class="muted">${T("Hozircha zaif mavzu aniqlanmadi. Barakalla!")}</div>`}</div>
     <div class="card tip">${img("mascot-think", "tip-img")}<div><h3>${T("Tavsiya")}</h3><div>${T(advice(words, accPct, activeDays, days.length))}</div></div></div>`;
 };
@@ -1083,22 +1084,36 @@ ROUTES.ustoz = (mode = "explain") => {
 };
 ACT.quick = el => { document.getElementById("uq").value = el.dataset.q; ACT.askAI({ dataset: { m: "explain" } }); };
 ACT.askUstoz = el => { S.tmp.ustozQ = el.dataset.q; go("#/ustoz/explain"); };
-async function gemini(key, sys, q) {
+// Gemini: q — matn yoki tayyor "contents" massivi; opt.json — JSON javob kutiladi
+async function gemini(key, sys, q, opt = {}) {
   const tried = new Set(), list = [LS.get("zp_gem_ok", ""), (S.settings.geminiModel || "").trim(), ...GEMINI_MODELS].filter(m => m && !tried.has(m) && tried.add(m));
+  const contents = Array.isArray(q) ? q : [{ role: "user", parts: [{ text: q }] }];
+  const cfg = { temperature: opt.temperature ?? 0.4, maxOutputTokens: opt.max || 1500 };
+  if (opt.json) cfg.responseMimeType = "application/json";
   let lastErr = null;
   for (const model of list) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts: [{ text: q }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 1500 } })
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: cfg })
     });
     const j = await r.json().catch(() => ({}));
-    if (r.ok) { LS.set("zp_gem_ok", model); return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("") || "—"; }
+    if (r.ok) {
+      LS.set("zp_gem_ok", model);
+      const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("") || "";
+      if (!opt.json) return text || "—";
+      try { return JSON.parse(text.replace(/^```(json)?|```$/g, "").trim()); } catch (e) { throw new Error("AI javobini o'qib bo'lmadi"); }
+    }
     const msg = (j.error && j.error.message) || "AI xatosi " + r.status;
     lastErr = new Error(msg);
     // Model eskirgan yoki topilmasa — keyingi modelni sinaymiz; kalit/limit xatosida to'xtaymiz
     if (!(r.status === 404 || /no longer available|not found|not supported|deprecated|is not available/i.test(msg))) break;
   }
   throw lastErr || new Error("AI xatosi");
+}
+async function aiKey() {
+  let key = (S.settings.geminiKey || "").trim();
+  if (!key) { try { S.settings = await S.be.loadSettings(); key = (S.settings.geminiKey || "").trim(); } catch (e) {} }
+  return key;
 }
 ACT.askAI = async el => {
   const mode = el.dataset.m, q = (document.getElementById("uq") || {}).value || "";
@@ -1473,5 +1488,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !isN
 window.__zp = S;
 install({ S, ROUTES, ACT, $app, top, nav, pills, ic, ICON, img, T, t, esc, rich, auto, toast, go, render, speak, speakWait, listen, canListen, similarity,
   session, resultView, addXP, act, save, dayKey, addDays, shuffle, dictWords, allWords, wordByKey, currentLevel, lvLabel, findUnit, openUnits, sentences,
-  beep, ring, liveStreak: () => liveStreak(), plugin });
+  beep, ring, liveStreak: () => liveStreak(), plugin, gemini, aiKey, md, getScript, LS });
+installAI({ S, ROUTES, ACT, $app, top, ic, ICON, img, T, t, esc, rich, toast, go, render, speak, listen, canListen, addXP, act, save, dayKey,
+  currentLevel, lvLabel, findUnit, gemini, aiKey, md, getScript, tw, LS, mistakeText: m => mistakeText(m) });
 boot();

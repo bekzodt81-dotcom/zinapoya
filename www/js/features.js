@@ -86,6 +86,8 @@ function playBlob(url) { return new Promise(res => { const a = new Audio(url); a
 // ======================= Mashqlar markazi =======================
 ROUTES.practice = () => {
   const items = [
+    ["#/roleplay", "board", "AI suhbatdosh", "Real vaziyatlarda gapiring", "violet"],
+    ["#/club", "mic", "Speaking Club", "Haftalik mavzu, AI baho", "orange"],
     ["#/shadow", "mic", "Shadowing", "Diktor bilan birga gapiring", "amber"],
     ["#/pairs", "headphones", "Yaqin tovushlar", "ship – sheep, bad – bed", "blue"],
     ["#/verbs", "notebook", "Noto'g'ri fe'llar", VERBS.length + " " + X.t("ta fe'l"), "pink"],
