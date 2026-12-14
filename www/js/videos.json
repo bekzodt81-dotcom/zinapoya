@@ -74,6 +74,66 @@
 "d": 701
 }
 },
+"a0-9": {
+"q": "numbers 20 to 100 in English|v2",
+"en": {
+"id": "YuXFxvTbviI",
+"t": "1 - 100 Learn Basic English Numbers + Pronunciation Practice",
+"c": "Shaw English Online",
+"d": 306
+},
+"uz": {
+"id": "ll7X981C4c8",
+"t": "LEARN TO COUNT IN ENGLISH! Numbers 0 to 100 🤩",
+"c": "Bilingoal",
+"d": 701
+}
+},
+"a0-10": {
+"q": "days of the week English for beginners|v2",
+"en": {
+"id": "xNZwlw5haTM",
+"t": "Days of the week in English",
+"c": "Woodward English",
+"d": 206
+},
+"uz": {
+"id": "UWvXSAos7b0",
+"t": "Hafta kunlari ingliz va o'zbek tillarida. Days of the Week in English and Uzbek.",
+"c": "",
+"d": 66
+}
+},
+"a0-11": {
+"q": "months of the year and seasons English|v2",
+"en": {
+"id": "bGzwyWBbiHM",
+"t": "Learning the 12 Months of the Year - Weather - Seasons - Days - Educational Videos",
+"c": "Kiddos World TV",
+"d": 487
+},
+"uz": {
+"id": "M9Jnr0gnGd4",
+"t": "Fasllar va ob-havo. Ingliz va O'zbek tillarida. Seasons and weather in English and Uzbek.",
+"c": "FLEDU",
+"d": 141
+}
+},
+"a0-12": {
+"q": "telling the time in English for beginners|v2",
+"en": {
+"id": "fq2tRfHu5s8",
+"t": "Telling the Time in English | Learn how to tell the time in English with Pronunciation",
+"c": "Woodward English",
+"d": 237
+},
+"uz": {
+"id": "AxtOv0cu9BI",
+"t": "Soat nechi bo'ldi? O'zbek va Ingliz tillarida. Telling the Time in English and Uzbek. ©FLEDU.UZ",
+"c": "FLEDU",
+"d": 171
+}
+},
 "a0-6": {
 "q": "colors in English a an articles beginners|v2",
 "en": {
@@ -87,6 +147,246 @@
 "t": "INGLIZ TILI MUSTAQIL O'RGANISH 35 TA SO'Z! English Uzbek words",
 "c": "Oson English",
 "d": 631
+}
+},
+"a0-13": {
+"q": "parts of the body English vocabulary|v2",
+"en": {
+"id": "jkMtgLBtoFI",
+"t": "Body Parts Vocabulary",
+"c": "Easy English",
+"d": 259
+},
+"uz": {
+"id": "iUNCot1vY88",
+"t": "36-dars.Ingliz-tili.  \" Parts of body\" in English. - Ingliz- tilida ta'na a'zolarining nomlanishi.",
+"c": "IYMANEM ACADEMY Ingliz tili kurslari",
+"d": 178
+}
+},
+"a0-14": {
+"q": "feelings and emotions English for kids beginners|v2",
+"en": {
+"id": "7uY2HrQ9qQ8",
+"t": "Feelings and emotions vocabulary",
+"c": "Easy English",
+"d": 326
+},
+"uz": {
+"id": "VOLI1gq1U4c",
+"t": "Hissiyotlar ingliz tilida qanday nomlanadi? | 10-dars | Kids English",
+"c": "KIDS ENGLISH - IBRAT FARZANDLARI",
+"d": 292
+}
+},
+"a0-15": {
+"q": "food and drinks vocabulary English beginners|v2",
+"en": {
+"id": "rkoKjUayyS8",
+"t": "Food and drinks vocabulary",
+"c": "Easy English",
+"d": 617
+},
+"uz": {
+"id": "7epAk0IOJeI",
+"t": "Taomlarning Ingliz tilida nomlanishi | Foods in English  #Vocabulary #Ingliztili #like #grammar",
+"c": "Teacher_UZB",
+"d": 179
+}
+},
+"a0-16": {
+"q": "fruits and vegetables names in English|v2",
+"en": {
+"id": "UcGm_PM2IwY",
+"t": "Fruits and Vegetables Names - Learn Fruits And Vegetables English Vocabulary",
+"c": "Kiddos World TV",
+"d": 520
+},
+"uz": {
+"id": "M8kt-6xxMGM",
+"t": "50+ Names of Fruits vocabulary | English practice #learnenglish #vocabulary",
+"c": "English practice ",
+"d": 364
+}
+},
+"a0-17": {
+"q": "animals vocabulary English for beginners|v2",
+"en": {
+"id": "rXidsSt9Ss0",
+"t": "Mastering Animals Vocabulary Part 1: Building Your English Foundation",
+"c": "",
+"d": 560
+},
+"uz": {
+"id": "g_rIVKmr5to",
+"t": "100+ Animals Name | Learn Animals names  |Animals in English  | English Vocabulary",
+"c": " Easy English",
+"d": 1272
+}
+},
+"a0-18": {
+"q": "clothes vocabulary English beginners|v2",
+"en": {
+"id": "wFwosor2gsE",
+"t": "Clothes in English | Learn English Clothes Vocabulary | Names of clothes in English",
+"c": "Woodward English",
+"d": 379
+},
+"uz": {
+"id": "upLd2zxY2mo",
+"t": "Clothes Vocabulary Flashcards (English lessons for kids)",
+"c": "Be English Kids",
+"d": 121
+}
+},
+"a0-19": {
+"q": "weather vocabulary English beginners|v2",
+"en": {
+"id": "B7GiyDcr2hQ",
+"t": "Weather Vocabulary for Beginners |  English Vocabulary | English Sentences",
+"c": "Innovative kids",
+"d": 520
+},
+"uz": {
+"id": "eYAaLWdx_h0",
+"t": "A1 English Listening Practice - Weather",
+"c": "Listening Time",
+"d": 304
+}
+},
+"a0-20": {
+"q": "rooms in the house English vocabulary|v2",
+"en": {
+"id": "m27Cck_LGHc",
+"t": "House vocabulary, Parts of the House, Rooms in the House, House Objects and Furniture",
+"c": "Easy English",
+"d": 600
+},
+"uz": {
+"id": "ul34EYgoFgk",
+"t": "17-DARS | Question words in English (INGLIZ TILIDA SAVOL SO'ZLAR)",
+"c": "Leap English: Online Academy",
+"d": 342
+}
+},
+"a0-21": {
+"q": "what is this it is a English for beginners|v2",
+"en": {
+"id": "7qiVlIpkIU8",
+"t": "Ch.5 What is this/that? | Ch.6 What color is it? | Basic English Conversation Practice for Kids",
+"c": "LucyMax English",
+"d": 574
+},
+"uz": {
+"id": "10pDdoZJueE",
+"t": "Ingliz tili alifbosi (English Alphabet)",
+"c": "INGLIZ TILI DUNYOSI",
+"d": 184
+}
+},
+"a0-22": {
+"q": "jobs and occupations English vocabulary|v2",
+"en": {
+"id": "x8tF2aQoukY",
+"t": "Jobs and Occupations / Learn English vocabulary about professions",
+"c": "Easy English",
+"d": 552
+},
+"uz": {
+"id": "x8tF2aQoukY",
+"t": "Jobs and Occupations / Learn English vocabulary about professions",
+"c": "Easy English",
+"d": 552
+}
+},
+"a0-23": {
+"q": "transport vocabulary English by bus by car|v2",
+"en": {
+"id": "qhQ1_Y5l2Qk",
+"t": "Transportation Vocabulary & Phrasal Verbs - GET ON, GET OUT OF, RIDE, GO",
+"c": "English with Ronnie · EnglishLessons4U with engVid",
+"d": 484
+},
+"uz": {
+"id": "lcdWNmvvyew",
+"t": "Transportation [Kids Vocab] 🚘 Car, Bus, Train, Helicopter & Vehicle Words",
+"c": "English Singsing",
+"d": 439
+}
+},
+"a0-24": {
+"q": "places in town English vocabulary|v2",
+"en": {
+"id": "hpX8UkieizY",
+"t": "Places in a City | Learn English Vocabulary about the City | British English & American English",
+"c": "Woodward English",
+"d": 816
+},
+"uz": {
+"id": "9jZMAKOH6J8",
+"t": "Bolajonlar uchun qiziqarli ingliz tili | 1-dars | Kids English",
+"c": "KIDS ENGLISH - IBRAT FARZANDLARI",
+"d": 276
+}
+},
+"a0-25": {
+"q": "basic verbs English for beginners|v2",
+"en": {
+"id": "GBee7qwyl5k",
+"t": "50 Important Verbs in English for Daily Conversation",
+"c": "Speak English With Vanessa",
+"d": 823
+},
+"uz": {
+"id": "Lta1sfBIXCY",
+"t": "Modal verbs | 30-dars |  Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 572
+}
+},
+"a0-26": {
+"q": "action verbs English vocabulary run jump swim|v2",
+"en": {
+"id": "d8SbAkn3uvs",
+"t": "Action Verbs (v2) [Kids Vocab] You can do it! Walk, Jump, Swim 🏃 Easy Action Words",
+"c": "English Singsing",
+"d": 249
+},
+"uz": {
+"id": "cbiKJjPYnWg",
+"t": "Ingliz Tili 22 Dars -  Modal Verbs",
+"c": "AlisherKM",
+"d": 800
+}
+},
+"a0-27": {
+"q": "opposite adjectives English big small|v2",
+"en": {
+"id": "OtigY6XCE7U",
+"t": "Learn Opposites | Big & Small | Simple learning video for babies, toddlers, kids",
+"c": "Tiny Adventures TV",
+"d": 157
+},
+"uz": {
+"id": "OaPMtoGixBs",
+"t": "Adjectives | 84-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 700
+}
+},
+"a0-28": {
+"q": "prepositions of place in on under for beginners|v2",
+"en": {
+"id": "XzkbcWh8s4w",
+"t": "Prepositions of PLACE  👉  IN / ON / AT / BY  👈  Common English Grammar Mistakes",
+"c": "mmmEnglish",
+"d": 934
+},
+"uz": {
+"id": "E__YsqYMW2c",
+"t": "Ingliz tilida O'rin-joy PREDLOGLARI | Prepositions of place (At, in, on, above, under)",
+"c": "ENGLISH FOCUS",
+"d": 532
 }
 },
 "a0-7": {
@@ -119,6 +419,181 @@
 "d": 201
 }
 },
+"a0-29": {
+"q": "countries and nationalities English where are you from|v2",
+"en": {
+"id": "4nZWdOu0HA0",
+"t": "Where are you from? Continents, Countries & Nationalities",
+"c": "English Materials",
+"d": 280
+},
+"uz": {
+"id": "PZ-jNYJdUSA",
+"t": "Mamlakatlar ingliz tilida (Countries)",
+"c": "INGLIZ TILI DUNYOSI",
+"d": 234
+}
+},
+"a0-30": {
+"q": "polite words English sorry excuse me thank you|v2",
+"en": null,
+"uz": {
+"id": "ul34EYgoFgk",
+"t": "17-DARS | Question words in English (INGLIZ TILIDA SAVOL SO'ZLAR)",
+"c": "Leap English: Online Academy",
+"d": 342
+}
+},
+"a0-31": {
+"q": "question words what where who when why how English|v2",
+"en": {
+"id": "Sc0yIpI91KY",
+"t": "Wh Questions / Who, what, why, when, where, which, how, whose / Phonics Mix!",
+"c": "English4abc",
+"d": 199
+},
+"uz": {
+"id": "ul34EYgoFgk",
+"t": "17-DARS | Question words in English (INGLIZ TILIDA SAVOL SO'ZLAR)",
+"c": "Leap English: Online Academy",
+"d": 342
+}
+},
+"a0-32": {
+"q": "short answers yes I am no I'm not English|v2",
+"en": {
+"id": "GywjRLZ1mK4",
+"t": "Short Answers in English: Why \"Yes, I'm\" Is Wrong | Day 7 | English",
+"c": "TheGrowthClub.English",
+"d": 412
+},
+"uz": {
+"id": "238hUkRiE8g",
+"t": "Yes/No Questions in English",
+"c": "The English Minute",
+"d": 69
+}
+},
+"a0-33": {
+"q": "th sound pronunciation English for beginners|v2",
+"en": {
+"id": "wCkONOv2JJM",
+"t": "How to Pronounce TH | The ULTIMATE Guide for English Learners!",
+"c": "mmmEnglish",
+"d": 610
+},
+"uz": {
+"id": "10pDdoZJueE",
+"t": "Ingliz tili alifbosi (English Alphabet)",
+"c": "INGLIZ TILI DUNYOSI",
+"d": 184
+}
+},
+"a0-34": {
+"q": "long and short vowel sounds ship sheep|v2",
+"en": {
+"id": "EKB5KRr-P4Q",
+"t": "Ship or Sheep? Short and Long Vowel Sounds for Kids | A Quick Guide for Parents",
+"c": "SpeakBrit Academy ",
+"d": 159
+},
+"uz": {
+"id": "aguYtjvJT0I",
+"t": "1. English Alphabet | Ingliz tili alifbosi  - 90% insonlar bu mashqni  1 urunishda bajarolmaydi.",
+"c": "Farukh Korchiyev",
+"d": 369
+}
+},
+"a0-35": {
+"q": "plural nouns rules English s es ies|v2",
+"en": {
+"id": "JhtetMb603Q",
+"t": "Singular and Plural Nouns for Kids | Fun Grammar Rules with s, es, ies & More!",
+"c": "Foofee Planet",
+"d": 196
+},
+"uz": {
+"id": "8cEmTtO6mDE",
+"t": "Singular and Plural nouns | 65-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 1117
+}
+},
+"a0-36": {
+"q": "shapes vocabulary English circle square triangle|v2",
+"en": {
+"id": "Tpfo3E1K-FY",
+"t": "Learn Shapes Circle, Square, Triangle Rectangle & More | Learn 10 Shapes With Picture In English",
+"c": "Parul Kids TV",
+"d": 176
+},
+"uz": {
+"id": "t8cAoVR7GdA",
+"t": "Geometrik shakl nomlari. Ingliz va o'zbek tillarida. Geometric shapes names in English and Uzbek.",
+"c": "FLEDU",
+"d": 106
+}
+},
+"a0-37": {
+"q": "hobbies English I like reading playing|v2",
+"en": {
+"id": "N1o4oOXLOZc",
+"t": "Hobbies and Interests [Kids Vocab] What Do You Like doing? 🎨⚽ Fun Hobbies",
+"c": "English Singsing",
+"d": 267
+},
+"uz": {
+"id": "ZxXZSQ1dYm8",
+"t": "free time activities- Hobbies and Interests- What do you like doing?",
+"c": "Learning is fun for kids ",
+"d": 70
+}
+},
+"a0-38": {
+"q": "daily routine English for beginners get up have breakfast|v2",
+"en": {
+"id": "bq6GBbh3uhU",
+"t": "How to talk about your daily routine: Easy English Conversations 💬 Episode 4",
+"c": "BBC Learning English",
+"d": 297
+},
+"uz": {
+"id": "nN9vmJ1GQrs",
+"t": "🔥 EXPLAINED! The Difference Between Used To, Get Used To, Be Used To and Usually | English Grammar",
+"c": "English with Greg",
+"d": 730
+}
+},
+"a0-39": {
+"q": "how to say phone numbers and email address in English|v2",
+"en": {
+"id": "OyiYMpLyAEE",
+"t": "English for Emails: Email addresses",
+"c": "British Council | English",
+"d": 162
+},
+"uz": {
+"id": "qgPERB59JFU",
+"t": "Inglizcha raqamlar - sanashni o`rganamiz numbers mavzusi (4-dars)",
+"c": "ENGLISH FOCUS",
+"d": 494
+}
+},
+"a0-40": {
+"q": "introduce yourself in English for beginners|v2",
+"en": {
+"id": "s4D0IuP2bbc",
+"t": "Learn How to Introduce Yourself in English | Video with Subtitles",
+"c": "",
+"d": 345
+},
+"uz": {
+"id": "yppuo2JDwfc",
+"t": "15-DARS | Time in English (INGLIZ TILIDA VAQTNI AYTISH)",
+"c": "Leap English: Online Academy",
+"d": 403
+}
+},
 "a1-1": {
 "q": "verb to be am is are English grammar|v2",
 "en": {
@@ -147,6 +622,21 @@
 "t": "Demonstrative Pronouns This, That, These, Those | 5-dars | Ingliz tilini 0 dan tez va oson o'rganing",
 "c": "Speedo_uz",
 "d": 260
+}
+},
+"a1-15": {
+"q": "possessive adjectives my your his her its our their|v2",
+"en": {
+"id": "rF070hPFbas",
+"t": "Possessive Adjectives in English | My, Your, His, Her, Its, Our, Your, Their | Learn English Grammar",
+"c": "Woodward English",
+"d": 415
+},
+"uz": {
+"id": "NxAvDcSOyVc",
+"t": "Possessive Pronouns | Ingliz tilida egalik olmoshlari (My, Your, His...)",
+"c": "Teacher_UZB",
+"d": 129
 }
 },
 "a1-3": {
@@ -179,6 +669,31 @@
 "d": 905
 }
 },
+"a1-17": {
+"q": "describing people appearance English vocabulary|v2",
+"en": {
+"id": "Jq9juAScEdg",
+"t": "Describing People's Appearance in English - Visual Vocabulary Lesson",
+"c": "Oxford Online English",
+"d": 519
+},
+"uz": {
+"id": "_mTjoXnc2Cw",
+"t": "INGLIZ TILI DARSLARI | 4-dars Present simple tense positive | English Campus",
+"c": "",
+"d": 460
+}
+},
+"a1-18": {
+"q": "personality adjectives English kind friendly lazy|v2",
+"en": {
+"id": "8_I2sg8Z7Yk",
+"t": "15 English personality adjectives| How to ask and talk about someone's personality?",
+"c": "POC English",
+"d": 728
+},
+"uz": null
+},
 "a1-5": {
 "q": "present simple tense English grammar|v2",
 "en": {
@@ -192,6 +707,21 @@
 "t": "Present Simple Tense | 5-dars | Ingliz tilini 0 dan o'rganish",
 "c": "IBRAT FARZANDLARI",
 "d": 1107
+}
+},
+"a1-16": {
+"q": "third person s present simple he she it pronunciation|v2",
+"en": {
+"id": "K8XMZgKneq4",
+"t": "Spelling Rules for third person - Present Simple  - Subtítulos en español",
+"c": "EDUCAPUPPETS",
+"d": 274
+},
+"uz": {
+"id": "GjYcjw9yaxs",
+"t": "Present Simple Negative Third Person",
+"c": "Allix GB",
+"d": 303
 }
 },
 "a1-6": {
@@ -209,6 +739,21 @@
 "d": 366
 }
 },
+"a1-24": {
+"q": "wh questions with do does present simple|v2",
+"en": {
+"id": "x-X9sURtFB8",
+"t": "Do and Does in English | Simple Present Tense Questions | Learn English DO vs. DOES",
+"c": "Woodward English",
+"d": 669
+},
+"uz": {
+"id": "5mNHw4g48W8",
+"t": "Qizil Murphy | 7-Unit: Do you ? Present simple  #questions (Essential Grammar in Use)#englishgrammar",
+"c": "Learnable ",
+"d": 663
+}
+},
 "a1-7": {
 "q": "telling the time prepositions at on in English|v2",
 "en": {
@@ -222,6 +767,21 @@
 "t": "15-DARS | Time in English (INGLIZ TILIDA VAQTNI AYTISH)",
 "c": "Leap English: Online Academy",
 "d": 403
+}
+},
+"a1-22": {
+"q": "ordinal numbers and dates in English|v2",
+"en": {
+"id": "e3WZ-0-CwtY",
+"t": "Cardinal and Ordinal Numbers in English: FIRST, SECOND, THIRD, FOURTH...",
+"c": "English with Alex · engVid",
+"d": 328
+},
+"uz": {
+"id": "gMXFsO6PU-g",
+"t": "Ordinal numbers in English",
+"c": "Baby Nenes",
+"d": 313
 }
 },
 "a1-8": {
@@ -239,6 +799,21 @@
 "d": 492
 }
 },
+"a1-21": {
+"q": "play go do sports English grammar|v2",
+"en": {
+"id": "xPEChp4DCO8",
+"t": "English Vocabulary - How to use PLAY, GO, DO for sports",
+"c": "English with Ronnie · EnglishLessons4U with engVid",
+"d": 488
+},
+"uz": {
+"id": "yZUeOF1UAk8",
+"t": "Names of Sports for Kids in English",
+"c": "kakabey",
+"d": 369
+}
+},
 "a1-9": {
 "q": "can can't ability English grammar|v2",
 "en": {
@@ -252,6 +827,21 @@
 "t": "How to use, verbs CAN and CAN'T in English-Uzbek. Ingliz tilida eng ko'p uchraydigan 2 fe'l.",
 "c": "LetsLearnEng",
 "d": 341
+}
+},
+"a1-23": {
+"q": "can I could you polite requests English|v2",
+"en": {
+"id": "QWBwCoecvkM",
+"t": "Make polite requests - 05 - English at Work would like you to watch",
+"c": "BBC Learning English",
+"d": 242
+},
+"uz": {
+"id": "scrCP5d37OE",
+"t": "Unit 37 MODALS: Can, could, may, would - modal verbs for polite requests in English",
+"c": "OK English - уроки английского языка",
+"d": 891
 }
 },
 "a1-10": {
@@ -284,6 +874,31 @@
 "d": 271
 }
 },
+"a1-19": {
+"q": "ordering food in a cafe English conversation|v2",
+"en": {
+"id": "bBajqbE82Ys",
+"t": "Ordering Coffee & Food in English – Easy Conversation Practice at a Cafe! ☕🍪",
+"c": "Speak Smart English ",
+"d": 291
+},
+"uz": {
+"id": "H3CFI5jDVOo",
+"t": "Yes No Questions English Speaking Practice | Learn English Through Conversation (For Beginners)",
+"c": "",
+"d": 168
+}
+},
+"a1-20": {
+"q": "containers and quantities a bottle of a packet of English|v2",
+"en": {
+"id": "typIlAu3gHo",
+"t": "Containers and Quantities | Vocabulary #esl #eslstudents #eslteacher ",
+"c": "Easy English Channel",
+"d": 311
+},
+"uz": null
+},
 "a1-12": {
 "q": "asking for directions in English|v2",
 "en": {
@@ -314,6 +929,76 @@
 "d": 1119
 }
 },
+"a1-36": {
+"q": "present continuous questions what are you doing describing pictures|v2",
+"en": {
+"id": "Dl8g2pZ82ME",
+"t": "Present Continuous Verb Chant - What Are You Doing? - Pattern Practice #1",
+"c": "",
+"d": 233
+},
+"uz": {
+"id": "Apy9gTfwcDM",
+"t": "Present Simple or Present Continuous? Grammar Quiz",
+"c": "Retro Future TV",
+"d": 482
+}
+},
+"a1-37": {
+"q": "I was born in was were for beginners biography|v2",
+"en": {
+"id": "uzE5j2qkFA0",
+"t": "Where Was I Before I Was Born? | Why Me? EP. 1 | Dr. Omar Suleiman's Ramadan Series on Qadar",
+"c": "Yaqeen Institute",
+"d": 634
+},
+"uz": null
+},
+"a1-38": {
+"q": "smartphone vocabulary English apps download charge|v2",
+"en": {
+"id": "U_SAcVGFpag",
+"t": "The Best Language Learning Apps (and Why Most Don’t Work)",
+"c": "Brian Wiles",
+"d": 551
+},
+"uz": {
+"id": "TPWRwlGRoX0",
+"t": "Inglizchada gapirishni o’rganish. Ingliz tili darsi. Oson va tez inglizchani 0 dan o’rganish. 2-dars",
+"c": "Ibrohim Pro",
+"d": 776
+}
+},
+"a1-39": {
+"q": "making invitations English would you like to|v2",
+"en": {
+"id": "nXWYciiJrKc",
+"t": "Invitations in English | Would You Like To vs Do You Want To Explained Clearly",
+"c": "CodeLucky",
+"d": 234
+},
+"uz": {
+"id": "KAe0GTlySG8",
+"t": "INGLIZ TILI MUSTAQIL O'RGANISH 35 TA SO'Z! English Uzbek words",
+"c": "Oson English",
+"d": 631
+}
+},
+"a1-40": {
+"q": "talking about your week English A1 speaking|v2",
+"en": {
+"id": "bq6GBbh3uhU",
+"t": "How to talk about your daily routine: Easy English Conversations 💬 Episode 4",
+"c": "BBC Learning English",
+"d": 297
+},
+"uz": {
+"id": "5qbHjnQXwFg",
+"t": "Inglizcha gapirishning OSON FORMULASI",
+"c": "Gulora Muzaffarova",
+"d": 667
+}
+},
 "a1-14": {
 "q": "shopping English how much is it|v2",
 "en": {
@@ -328,6 +1013,151 @@
 "c": "",
 "d": 925
 }
+},
+"a1-25": {
+"q": "hotel check in English conversation|v2",
+"en": {
+"id": "MYX7RVOf3Yc",
+"t": "Let's Learn English at a Hotel! | An English Travel Lesson with Subtitles",
+"c": "Learn English with Bob the Canadian",
+"d": 764
+},
+"uz": {
+"id": "3T_zx5v8K80",
+"t": "The Translator - Tarjimon [English subs] Qisqa metrajli komediya | Inglizcha-o'zbekcha subtitrli",
+"c": "Zaʼfaron",
+"d": 541
+}
+},
+"a1-26": {
+"q": "at the pharmacy English what's the matter|v2",
+"en": {
+"id": "4DcQrU-cOuQ",
+"t": "Learn English | Role Play at a Drug Store or Pharmacy | English Conversation Practice",
+"c": "Single Step English",
+"d": 384
+},
+"uz": null
+},
+"a1-27": {
+"q": "telephone English phrases for beginners|v2",
+"en": {
+"id": "u40ZKHC98k0",
+"t": "Learn English Phone Phrases 🤳📱📶",
+"c": "Learn English with Bob the Canadian",
+"d": 343
+},
+"uz": {
+"id": "KAe0GTlySG8",
+"t": "INGLIZ TILI MUSTAQIL O'RGANISH 35 TA SO'Z! English Uzbek words",
+"c": "Oson English",
+"d": 631
+}
+},
+"a1-28": {
+"q": "want to need to English grammar beginners|v2",
+"en": {
+"id": "LH57BAO9K88",
+"t": "Basic English Grammar - TO BE verb",
+"c": "English with Ronnie · EnglishLessons4U with engVid",
+"d": 612
+},
+"uz": {
+"id": "OOOYI9Mv71M",
+"t": "Have to/Must/Need to... | 18-dars | Ingliz tili so'zlashuv",
+"c": "IBRAT FARZANDLARI",
+"d": 942
+}
+},
+"a1-29": {
+"q": "cooking instructions imperatives English recipe|v2",
+"en": {
+"id": "6Hsg5obJCZQ",
+"t": "Learn How to Give Cooking Instructions in English | Easy Recipe  #eslactivities #esllessonplans",
+"c": "Functional English",
+"d": 235
+},
+"uz": null
+},
+"a1-30": {
+"q": "too and enough English grammar|v2",
+"en": {
+"id": "ethbBja46v4",
+"t": "How to use 'too' and 'enough' in English",
+"c": "English with Alex · engVid",
+"d": 348
+},
+"uz": {
+"id": "l96n0fgPZUQ",
+"t": "Enough and too | 141-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 748
+}
+},
+"a1-31": {
+"q": "holidays and celebrations English vocabulary|v2",
+"en": {
+"id": "-Y_a77_iMow",
+"t": "English Speaking Practice For Beginners | English Vocabulary for Holidays and Celebrations | FP 19",
+"c": "",
+"d": 279
+},
+"uz": {
+"id": "KAe0GTlySG8",
+"t": "INGLIZ TILI MUSTAQIL O'RGANISH 35 TA SO'Z! English Uzbek words",
+"c": "Oson English",
+"d": 631
+}
+},
+"a1-32": {
+"q": "filling in a form personal information English|v2",
+"en": {
+"id": "hSvPvGn-QoI",
+"t": "English 6 Term 1 Week 7: Creating and Filling Out Simple Survey Forms: Personal Data Information",
+"c": "Study Buddy PH",
+"d": 1341
+},
+"uz": {
+"id": "EwKBr8Sq3sk",
+"t": "How to Form Plurals in English | Ingliz tilida ko'plik shakllari @Teacher UZB",
+"c": "Teacher_UZB",
+"d": 606
+}
+},
+"a1-33": {
+"q": "writing a short message postcard English A1|v2",
+"en": {
+"id": "nGTV-TfzdJI",
+"t": "【UASA ENGLISH】Part 6 Writing | Guided Writing | How to Write Short Communicative Messages",
+"c": "Hello Miss Ong",
+"d": 236
+},
+"uz": null
+},
+"a1-34": {
+"q": "household chores English vocabulary do the dishes|v2",
+"en": {
+"id": "SesCepncmJ8",
+"t": "Talking about household chores in English - short dialogues",
+"c": "Easy English",
+"d": 328
+},
+"uz": {
+"id": "7epAk0IOJeI",
+"t": "Taomlarning Ingliz tilida nomlanishi | Foods in English  #Vocabulary #Ingliztili #like #grammar",
+"c": "Teacher_UZB",
+"d": 179
+}
+},
+"a1-35": {
+"q": "nature vocabulary English mountain river lake|v2",
+"en": {
+"id": "RyqpWUggM2E",
+"t": "First 100 Words for Kids | Nature Words: Hill, River, Lake, Rainbow, Mountain & More",
+"c": "Little Talk Time",
+"d": 451
+},
+"uz": null
 },
 "a2-1": {
 "q": "present simple vs present continuous|v2",
@@ -404,6 +1234,21 @@
 "d": 589
 }
 },
+"a2-32": {
+"q": "could couldn't past ability was able to|v2",
+"en": {
+"id": "DWH-JUYwwmY",
+"t": "COULD vs WAS ABLE TO -- The Past Ability Mistake That Reveals Your English Level | Real English",
+"c": "Hannah Daily English",
+"d": 1195
+},
+"uz": {
+"id": "YpE9rBTHZgY",
+"t": "Can\\could and (be) able to | 115-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 1346
+}
+},
 "a2-6": {
 "q": "much many a lot of English grammar|v2",
 "en": {
@@ -417,6 +1262,36 @@
 "t": "Quantifiers: much, many, little/few, a lot of, some, every, any - English Grammar lesson",
 "c": "Lingportal Online School of English",
 "d": 335
+}
+},
+"a2-19": {
+"q": "a few a little some any countable uncountable|v2",
+"en": {
+"id": "kjzr-hTNqdQ",
+"t": "Learn English Grammar: FEW, LITTLE, A FEW, A LITTLE",
+"c": "Learn English with Rebecca · engVid",
+"d": 1150
+},
+"uz": {
+"id": "fLINzUhUUpQ",
+"t": "Many, Much, A few, A little - Countable and Uncountable Nouns",
+"c": "GuiPloo",
+"d": 1461
+}
+},
+"a2-20": {
+"q": "too much too many not enough English|v2",
+"en": {
+"id": "gFc6STGTU4w",
+"t": "Basic English Grammar - TOO MUCH, TOO MANY, A LOT OF",
+"c": "English with Ronnie · EnglishLessons4U with engVid",
+"d": 460
+},
+"uz": {
+"id": "QW8mUz-vQJw",
+"t": "25-DARS | How much/How many (INGLIZ TILIDA COUNTABLE/UNCOUNTABLE NOUN FARQLASH)",
+"c": "Leap English: Online Academy",
+"d": 499
 }
 },
 "a2-7": {
@@ -434,6 +1309,36 @@
 "d": 833
 }
 },
+"a2-15": {
+"q": "superlative adjectives the biggest the most English|v2",
+"en": {
+"id": "oGr7l3q7SMI",
+"t": "Comparative & Superlative Adjectives - English Grammar Lesson (with PDF & Quiz)",
+"c": "English with Lucy",
+"d": 619
+},
+"uz": {
+"id": "odMQ3cD204c",
+"t": "Comparative and Superlative Adjectives - Ingliz tili grammatikasi",
+"c": "INGLIZ TILI DUNYOSI",
+"d": 201
+}
+},
+"a2-16": {
+"q": "as as comparison English grammar not as as|v2",
+"en": {
+"id": "6nDEvB5eWDU",
+"t": "English Grammar: Comparing with LIKE & AS",
+"c": "Adam’s English Lessons · engVid",
+"d": 551
+},
+"uz": {
+"id": "aHd3KbWPzoM",
+"t": "Not as... as | 88-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 567
+}
+},
 "a2-8": {
 "q": "be going to vs will future English|v2",
 "en": {
@@ -447,6 +1352,36 @@
 "t": "Everbest: Lesson 7 - Future forms: will VS be going to",
 "c": "Xurshid Matnazarov",
 "d": 512
+}
+},
+"a2-17": {
+"q": "present continuous for future arrangements|v2",
+"en": {
+"id": "XyDbnulyno8",
+"t": "Present Continuous - Future Arrangements.",
+"c": "ESL with Ibrahim",
+"d": 170
+},
+"uz": {
+"id": "GXGN0SQ4Yac",
+"t": "Present Simple and Present Continuous for the future | 162-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 573
+}
+},
+"a2-18": {
+"q": "will for promises offers decisions English|v2",
+"en": {
+"id": "xg8jnsyrSzM",
+"t": "Instant decisions, promises and offers.",
+"c": "JuanRod.",
+"d": 300
+},
+"uz": {
+"id": "lRr_M2LNgEg",
+"t": "Will and be going to | 161-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 724
 }
 },
 "a2-9": {
@@ -464,6 +1399,36 @@
 "d": 507
 }
 },
+"a2-22": {
+"q": "prepositions of movement into across through over|v2",
+"en": {
+"id": "6TAyrxsqhNI",
+"t": "along, across, around & through | Are you confused ?",
+"c": "EngVid Lab",
+"d": 272
+},
+"uz": {
+"id": "E__YsqYMW2c",
+"t": "Ingliz tilida O'rin-joy PREDLOGLARI | Prepositions of place (At, in, on, above, under)",
+"c": "ENGLISH FOCUS",
+"d": 532
+}
+},
+"a2-23": {
+"q": "at the airport English conversation check-in|v2",
+"en": {
+"id": "Lympa-566Ek",
+"t": "English Conversation – Checking in at an airport – American English",
+"c": "Rachel's English",
+"d": 1074
+},
+"uz": {
+"id": "KAe0GTlySG8",
+"t": "INGLIZ TILI MUSTAQIL O'RGANISH 35 TA SO'Z! English Uzbek words",
+"c": "Oson English",
+"d": 631
+}
+},
 "a2-10": {
 "q": "object pronouns and possessive pronouns English|v2",
 "en": {
@@ -477,6 +1442,21 @@
 "t": "18-DARS | Object pronouns (INGLIZ TILIDA TO'LDIRUVCHI OLMOSHLAR)",
 "c": "Leap English: Online Academy",
 "d": 303
+}
+},
+"a2-21": {
+"q": "indefinite pronouns something anything nothing everyone English|v2",
+"en": {
+"id": "GapxIq2pJAw",
+"t": "Something, Anything, Nothing, Everything || Indefinite Pronouns || Quiz",
+"c": "",
+"d": 241
+},
+"uz": {
+"id": "Q8huffFVv70",
+"t": "Somebody/Anything/Nowhere  | 78-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 665
 }
 },
 "a2-11": {
@@ -494,6 +1474,21 @@
 "d": 841
 }
 },
+"a2-30": {
+"q": "ed and ing adjectives bored boring interested interesting|v2",
+"en": {
+"id": "4J9vt7dbdvs",
+"t": "Bored or Boring? Learn about -ED and -ING adjectives in English",
+"c": "Adam’s English Lessons · engVid",
+"d": 328
+},
+"uz": {
+"id": "qfy70R290-4",
+"t": "Elementary | Adjectives with -ed and -ing (онлайн дарсдан лавха)",
+"c": "Leap English: Online Academy",
+"d": 431
+}
+},
 "a2-12": {
 "q": "should must have to English modal verbs|v2",
 "en": {
@@ -507,6 +1502,21 @@
 "t": "MODAL PERFECTS: Could have / Should have / Would have / Must have / May have / Might have. GRAMMAR",
 "c": "English Speaking 360",
 "d": 1270
+}
+},
+"a2-33": {
+"q": "might may possibility English grammar|v2",
+"en": {
+"id": "BT3JbwlpQxU",
+"t": "Modal Verbs | MUST CAN WOULD SHOULD MIGHT WILL COULD SHALL MAY",
+"c": "English with Lucy",
+"d": 526
+},
+"uz": {
+"id": "q_EQ4WE3g5U",
+"t": "May and might | 118-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 581
 }
 },
 "a2-13": {
@@ -537,6 +1547,201 @@
 "t": "Present Perfect uzbek tilida | 2-qism — signal so'zlar: just, already, yet, ever, never",
 "c": "Ustoz Mike",
 "d": 1026
+}
+},
+"a2-29": {
+"q": "present perfect been vs gone have you ever|v2",
+"en": {
+"id": "Rf8MCY1asZI",
+"t": "\"Have you ever...?\" How to use Present Perfect immediately",
+"c": "Learn English with Rebecca · engVid",
+"d": 442
+},
+"uz": {
+"id": "XOElAORvjEg",
+"t": "Everbest: Lesson 3 - Present Perfect & Present Perfect Continuous; have been & have gone",
+"c": "Xurshid Matnazarov",
+"d": 730
+}
+},
+"a2-24": {
+"q": "shopping English returning items refund|v2",
+"en": {
+"id": "6avYU4HFlpo",
+"t": "Returning Items in English | Refund Conversation & Spoken English Practice",
+"c": "VS English",
+"d": 297
+},
+"uz": null
+},
+"a2-25": {
+"q": "describing food taste English vocabulary|v2",
+"en": {
+"id": "i4ZVUG6xqcI",
+"t": "English Vocabulary: Describing Food and Taste in English | Food Adjectives with Examples",
+"c": "Practice Easy English",
+"d": 648
+},
+"uz": null
+},
+"a2-26": {
+"q": "renting a flat English conversation|v2",
+"en": {
+"id": "iIvBUw1yMpU",
+"t": "Renting an Apartment 🏠 English Conversation",
+"c": "",
+"d": 625
+},
+"uz": {
+"id": "Ulg6O8HZEY8",
+"t": "EVERYTHING I WANTED - MEN XOHLAGAN BARCHA NARSA || BILLIE EILISH || Inglizcha qo'shiq tarjimasi!",
+"c": "ENGLISH.UZ",
+"d": 246
+}
+},
+"a2-27": {
+"q": "job interview English basic questions and answers|v2",
+"en": {
+"id": "03lUEpWg8OM",
+"t": "Top 10 Interview Questions and QUICK Answers",
+"c": "Speak English With Vanessa",
+"d": 927
+},
+"uz": {
+"id": "hhdxST4stJ8",
+"t": "EPS TOPIK MOST COMMON QUESTION DURING INTERVIEW IN KOREAN [DIALOGUE WITH ENGLISH SUBTITLE]",
+"c": "EPS-TOPIK PH",
+"d": 767
+}
+},
+"a2-28": {
+"q": "telling a story in the past English sequencing words|v2",
+"en": {
+"id": "o3UO33zhVBg",
+"t": "Telling Stories Using Sequencing Words",
+"c": "Rabii Hajoui",
+"d": 400
+},
+"uz": {
+"id": "XSIJMHiOMtE",
+"t": "Past Perfect tense | Advanced English Grammar | Tense Series |",
+"c": "Learn English Smartly ",
+"d": 359
+}
+},
+"a2-31": {
+"q": "everyday phrasal verbs for beginners English|v2",
+"en": {
+"id": "G2NwmcNKaHk",
+"t": "English Phrasal Verbs for Everyday Life",
+"c": "Easy English",
+"d": 418
+},
+"uz": {
+"id": "379UO6V8niE",
+"t": "Phrasal verbs | 160-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 907
+}
+},
+"a2-34": {
+"q": "time clauses when before after while English|v2",
+"en": {
+"id": "a42IhCV-b7k",
+"t": "Conditional Sentences | Future Time Clauses - when, while, before, after, as soon as, by the time",
+"c": "Think & Learn",
+"d": 413
+},
+"uz": {
+"id": "JFdPX0g_0J0",
+"t": "Ingliz tili 22-dars (when, while & before, after)",
+"c": "Shikshakuz",
+"d": 303
+}
+},
+"a2-35": {
+"q": "money and banking vocabulary English|v2",
+"en": {
+"id": "OQrWoadEW0w",
+"t": "At the Bank – Easy English to Talk About Money",
+"c": "Speak Easy English",
+"d": 1013
+},
+"uz": {
+"id": "HXTFwnAgWmM",
+"t": "English Podcast for Beginners (A2–B1) | Let's Talk About Money 💰 Easy Ways to Save & Budget",
+"c": "Mr. English Channel",
+"d": 1204
+}
+},
+"a2-36": {
+"q": "film genres vocabulary English|v2",
+"en": {
+"id": "4KnJYtBVtNI",
+"t": "Types of movies - Film genres - English vocabulary lesson",
+"c": "Woodward English",
+"d": 582
+},
+"uz": {
+"id": "3T_zx5v8K80",
+"t": "The Translator - Tarjimon [English subs] Qisqa metrajli komediya | Inglizcha-o'zbekcha subtitrli",
+"c": "Zaʼfaron",
+"d": 541
+}
+},
+"a2-37": {
+"q": "writing a semi formal email asking for information|v2",
+"en": {
+"id": "PgwmAUJx248",
+"t": "Writing Letters: formal & informal English",
+"c": "English with Emma · engVid",
+"d": 742
+},
+"uz": {
+"id": "ixOj4B9_4o0",
+"t": "Multilevel (CEFR) Writing Task 1 - Informal & Formal bo'yicha Abror Rahmatullayevdan bombezniy dars!",
+"c": "Multi-Level Record",
+"d": 1415
+}
+},
+"a2-38": {
+"q": "giving opinions agreeing disagreeing English A2|v2",
+"en": {
+"id": "2_nyeW-csHw",
+"t": "Expressing Opinions and Disagreeing Politely in English (A2–B1)",
+"c": "Speak English Easy",
+"d": 266
+},
+"uz": null
+},
+"a2-39": {
+"q": "school subjects and exams vocabulary English|v2",
+"en": {
+"id": "2G85e-xBPX4",
+"t": "School Subjects In English | English Vocabulary",
+"c": "Games4esl",
+"d": 213
+},
+"uz": {
+"id": "2G85e-xBPX4",
+"t": "School Subjects In English | English Vocabulary",
+"c": "Games4esl",
+"d": 213
+}
+},
+"a2-40": {
+"q": "talking about a trip past simple A2 speaking|v2",
+"en": {
+"id": "1-reXMh4Qhk",
+"t": "Learn English by Talking About Your Day – Past Tense Made Easy | A1-A2 Beginner | English Podcast",
+"c": "Mr. English Channel",
+"d": 1216
+},
+"uz": {
+"id": "3T_zx5v8K80",
+"t": "The Translator - Tarjimon [English subs] Qisqa metrajli komediya | Inglizcha-o'zbekcha subtitrli",
+"c": "Zaʼfaron",
+"d": 541
 }
 },
 "b1-1": {
@@ -584,6 +1789,21 @@
 "d": 677
 }
 },
+"b1-15": {
+"q": "past simple vs past continuous when while|v2",
+"en": {
+"id": "Da4urI725-E",
+"t": "Past Simple | Past Continuous | when",
+"c": "DK Kids",
+"d": 180
+},
+"uz": {
+"id": "Hk9UexHyqaE",
+"t": "WHEN vs WHILE. Past Simple & Past Continuous. English for kids ✔👩‍🏫 ELEMENTARY",
+"c": "La BiBlioTHeKa",
+"d": 138
+}
+},
 "b1-4": {
 "q": "used to English grammar|v2",
 "en": {
@@ -597,6 +1817,21 @@
 "t": "I used to ... | 25-dars | Ingliz tilini 0 dan o'rganish",
 "c": "IBRAT FARZANDLARI",
 "d": 1079
+}
+},
+"b1-38": {
+"q": "used to vs be used to vs get used to|v2",
+"en": {
+"id": "w-0FSBudtd0",
+"t": "USED TO / USE TO / BE USED TO / GET USED TO / WOULD DO - English Grammar Lesson (+ Free PDF & Quiz)",
+"c": "English with Lucy",
+"d": 678
+},
+"uz": {
+"id": "53gXPS_ohZs",
+"t": "Difference between I USED TO / GET USED TO / BE USED TO  Super Useful English Grammar",
+"c": "English Speaking 360",
+"d": 766
 }
 },
 "b1-5": {
@@ -614,6 +1849,21 @@
 "d": 1183
 }
 },
+"b1-16": {
+"q": "zero conditional English grammar|v2",
+"en": {
+"id": "ZYdIhPgIDkg",
+"t": "When To Use ZERO + FIRST Conditional Sentences | Accurate English Grammar",
+"c": "mmmEnglish",
+"d": 952
+},
+"uz": {
+"id": "ZYdIhPgIDkg",
+"t": "When To Use ZERO + FIRST Conditional Sentences | Accurate English Grammar",
+"c": "mmmEnglish",
+"d": 952
+}
+},
 "b1-6": {
 "q": "second conditional English grammar if I were|v2",
 "en": {
@@ -627,6 +1877,61 @@
 "t": "Mastering Second Conditional : In-Depth Lesson - English        GRAMMAR LESSON 30",
 "c": "PO'LAT MUALLIM",
 "d": 477
+}
+},
+"b1-17": {
+"q": "unless as long as in case English grammar|v2",
+"en": {
+"id": "2_NnkRYCX8s",
+"t": "English Grammar - UNLESS & IF NOT - negative conditional",
+"c": "Adam’s English Lessons · engVid",
+"d": 452
+},
+"uz": {
+"id": "6B0Sn8z5mtU",
+"t": "Unless /  So long as /  Provided that /  Providing that - haqida ma'lumot",
+"c": "Innovative English / IELTS / CEFR",
+"d": 504
+}
+},
+"b1-18": {
+"q": "predictions will going to might English B1|v2",
+"en": {
+"id": "FZRP59DPQTM",
+"t": "B1. \"Will\" and \"might\" to make predictions.",
+"c": "WhaTevar",
+"d": 977
+},
+"uz": null
+},
+"b1-19": {
+"q": "had to didn't have to past obligation English|v2",
+"en": {
+"id": "rH6nKpXZgWA",
+"t": "Using HAD TO, DIDN'T HAVE TO, and DON'T HAVE TO - English Modal Verb Lesson",
+"c": "Happy English with Michael DiGiacomo",
+"d": 157
+},
+"uz": {
+"id": "MkNUFz3hKWQ",
+"t": "Must, have to, had to, must have, can’t have",
+"c": "Learn English with Bea",
+"d": 1121
+}
+},
+"b1-20": {
+"q": "should ought to had better advice English|v2",
+"en": {
+"id": "00k85ENbak4",
+"t": "English Grammar: Giving Advice – SHOULD, OUGHT TO, HAD BETTER",
+"c": "English with Alex · engVid",
+"d": 430
+},
+"uz": {
+"id": "JXwI1l5-jNY",
+"t": "English Grammar, had better,  It is time",
+"c": "",
+"d": 152
 }
 },
 "b1-7": {
@@ -644,6 +1949,21 @@
 "d": 896
 }
 },
+"b1-37": {
+"q": "passive voice future modal will be done must be done|v2",
+"en": {
+"id": "hBogiz8JWWo",
+"t": "An Introduction to Past Modals: must have, should have, would have, and could have",
+"c": "Learn English with Bob the Canadian",
+"d": 327
+},
+"uz": {
+"id": "7ooKiHT_UqM",
+"t": "PASSIVE VOICE. Ingliz tilini o‘rganamiz o‘zbek tilida.",
+"c": "Ingliz tilini 0 dan IELTS Инглиз тилини 0 дан IELTS",
+"d": 897
+}
+},
 "b1-8": {
 "q": "relative clauses who which that where|v2",
 "en": {
@@ -657,6 +1977,21 @@
 "t": "A person who ...  a thing that/which (relative clauses 1) | 113-dars | Ingliz tilini 0 dan o'rganish",
 "c": "",
 "d": 553
+}
+},
+"b1-21": {
+"q": "defining and non-defining relative clauses|v2",
+"en": {
+"id": "_B8BRYoJJ6M",
+"t": "Non-defining relative clauses | English grammar rules",
+"c": "Crown Academy of English",
+"d": 1158
+},
+"uz": {
+"id": "7AfKYUwlClo",
+"t": "Defining and Non-Defining Relative clauses | Learn Basic English",
+"c": "English Animated",
+"d": 179
 }
 },
 "b1-9": {
@@ -682,6 +2017,36 @@
 "t": "REPORTED SPEECH | Inglizcha g'iybatlashishni o'rganamiz🤭",
 "c": "EnGame school",
 "d": 286
+}
+},
+"b1-22": {
+"q": "question tags English grammar isn't it don't you|v2",
+"en": {
+"id": "JuAnvVADyLc",
+"t": "TAG QUESTIONS the Easy Way!   Don't you?  Isn't it?  Aren't I?  Easy English Grammar / Question tags",
+"c": "English Speaking 360",
+"d": 916
+},
+"uz": {
+"id": "imkqxRj6JrM",
+"t": "Tag Questions in English (savoliy yorliqlar ingliz tilida)",
+"c": "",
+"d": 179
+}
+},
+"b1-23": {
+"q": "indirect questions English could you tell me where|v2",
+"en": {
+"id": "PFTnn82ebr0",
+"t": "Indirect questions (or embedded questions) - for when you need to be polite",
+"c": "Simple English Videos",
+"d": 266
+},
+"uz": {
+"id": "6muaUJHMnFg",
+"t": "Indirect Questions – English Grammar lesson",
+"c": "Lingportal Online School of English",
+"d": 277
 }
 },
 "b1-11": {
@@ -714,6 +2079,21 @@
 "d": 1423
 }
 },
+"b1-25": {
+"q": "phrasal verbs intermediate English common|v2",
+"en": {
+"id": "B0heWo1XGhc",
+"t": "A Fun Way to Learn 50 English Phrasal Verbs with Examples!",
+"c": "Learn English with Bob the Canadian",
+"d": 477
+},
+"uz": {
+"id": "379UO6V8niE",
+"t": "Phrasal verbs | 160-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 907
+}
+},
 "b1-13": {
 "q": "technology vocabulary English intermediate|v2",
 "en": {
@@ -738,6 +2118,181 @@
 "d": 1348
 },
 "uz": null
+},
+"b1-24": {
+"q": "so and such English grammar so that such a|v2",
+"en": {
+"id": "r4cx8mQZvIw",
+"t": "So and Such: The Grammar Gameshow Episode 14",
+"c": "BBC Learning English",
+"d": 501
+},
+"uz": {
+"id": "-d0qQy06NRE",
+"t": "Demonstrative Pronouns This, That, These, Those | 5-dars | Ingliz tilini 0 dan tez va oson o'rganing",
+"c": "",
+"d": 260
+}
+},
+"b1-26": {
+"q": "verbs with prepositions English depend on worry about|v2",
+"en": {
+"id": "gN5HOpQDkOA",
+"t": "Adjectives and Prepositions | Learn British English with Lucy |",
+"c": "English with Lucy",
+"d": 622
+},
+"uz": null
+},
+"b1-27": {
+"q": "adjectives with prepositions good at afraid of interested in|v2",
+"en": {
+"id": "X_P_cJaoxaU",
+"t": "English Grammar: Which prepositions go with these 12 adjectives?",
+"c": "Learn English with Rebecca · engVid",
+"d": 1089
+},
+"uz": null
+},
+"b1-28": {
+"q": "healthy lifestyle vocabulary English B1|v2",
+"en": {
+"id": "wva1rclob1g",
+"t": "Talk About Health and Lifestyle in English - Spoken English Lesson",
+"c": "Oxford Online English",
+"d": 812
+},
+"uz": null
+},
+"b1-29": {
+"q": "travel problems English lost luggage complaint hotel|v2",
+"en": {
+"id": "xXzBQ0JuN3M",
+"t": "Travel Problems in English – Lost Luggage, Flight Delays, and Hotel Complain l EP. 60",
+"c": "Real English Podcast",
+"d": 686
+},
+"uz": null
+},
+"b1-30": {
+"q": "news and media vocabulary English B1|v2",
+"en": {
+"id": "xR7qcezLcXI",
+"t": "Learn English with News | BBC, ABC News, and others",
+"c": "Learn English With TV Series",
+"d": 801
+},
+"uz": {
+"id": "Ulg6O8HZEY8",
+"t": "EVERYTHING I WANTED - MEN XOHLAGAN BARCHA NARSA || BILLIE EILISH || Inglizcha qo'shiq tarjimasi!",
+"c": "ENGLISH.UZ",
+"d": 246
+}
+},
+"b1-31": {
+"q": "crime and law vocabulary English|v2",
+"en": {
+"id": "AVuC13JIumQ",
+"t": "Crime and Law English Vocabulary! - IELTS Essential Vocabulary!",
+"c": "Learn English with Papa Teach Me",
+"d": 1119
+},
+"uz": null
+},
+"b1-32": {
+"q": "relationships vocabulary English get on with fall out|v2",
+"en": {
+"id": "Dhfg9v6Mp2g",
+"t": "Learn English: Marital Status and Relationship Vocabulary | Single, Engaged, Married & More",
+"c": "Woodward English",
+"d": 895
+},
+"uz": {
+"id": "P75rc3FwFt4",
+"t": "Inglizcha - O'zbekcha Lug'at",
+"c": "Xon 15",
+"d": 123
+}
+},
+"b1-33": {
+"q": "shopping habits consumerism English B1 vocabulary|v2",
+"en": {
+"id": "GlNbzAGZC2M",
+"t": "Shopping at the Grocery Store - English Conversation",
+"c": "Easy English",
+"d": 349
+},
+"uz": null
+},
+"b1-34": {
+"q": "informal email writing B1 giving news|v2",
+"en": {
+"id": "aO3Det4ir8U",
+"t": "Writing an email – 18 – English at Work has the words for perfect emails",
+"c": "BBC Learning English",
+"d": 244
+},
+"uz": null
+},
+"b1-35": {
+"q": "opinion essay writing B1 paragraph structure|v2",
+"en": {
+"id": "dGtFrBC0wDk",
+"t": "The SECRET to writing an OPINION ESSAY| Pass your writing exam in EOI",
+"c": "Mónica Redondo Arias",
+"d": 590
+},
+"uz": {
+"id": "1wCdx5xOrtI",
+"t": "essay yozolmayapsizmi? Mana bu usulni qo’llang. IELTS writing 2026. ",
+"c": "Ibragim Mansurov",
+"d": 1349
+}
+},
+"b1-36": {
+"q": "telling anecdotes narrative tenses B1 speaking|v2",
+"en": {
+"id": "Hza_paZrYw0",
+"t": "Mystery Story / Narrative Tenses",
+"c": "",
+"d": 258
+},
+"uz": {
+"id": "gt55ZLzIZdQ",
+"t": "📖Narrative Tenses in English | Flipped Classroom Project",
+"c": "Markusser",
+"d": 185
+}
+},
+"b1-39": {
+"q": "making a complaint formally English customer service|v2",
+"en": {
+"id": "q-ApAdEOm5s",
+"t": "The best way to apologize (according to science)",
+"c": "TED-Ed",
+"d": 306
+},
+"uz": {
+"id": "ul34EYgoFgk",
+"t": "17-DARS | Question words in English (INGLIZ TILIDA SAVOL SO'ZLAR)",
+"c": "Leap English: Online Academy",
+"d": 342
+}
+},
+"b1-40": {
+"q": "B1 speaking discussion practice English|v2",
+"en": {
+"id": "FRI8QjViK7s",
+"t": "[B1] What Do You Do on Weekends? | English Listening & Speaking Practice",
+"c": "5-Minute English Practice",
+"d": 223
+},
+"uz": {
+"id": "GMfn_2_w3Dk",
+"t": "CHATGPTDAN QANDAY SPEAKINGDA FOYDALANISH KERAK | MUXTASAR ENGLISH",
+"c": "Muxtasar English",
+"d": 1109
+}
 },
 "b2-1": {
 "q": "present perfect continuous English grammar|v2",
@@ -767,6 +2322,21 @@
 "t": "Narrative Tenses: Past Simple, Past Continuous, Past Perfect",
 "c": "EduSurfing English",
 "d": 119
+}
+},
+"b2-13": {
+"q": "future continuous and future perfect English grammar|v2",
+"en": {
+"id": "SC0ZhwnO534",
+"t": "Future Perfect & Future Perfect Continuous + TEST | I will have lived OR I will have been living???",
+"c": "Arnel's Everyday English",
+"d": 1212
+},
+"uz": {
+"id": "o86r62SMHRk",
+"t": "Future Continuous and Future Perfect(Continuous)  | 163-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 558
 }
 },
 "b2-3": {
@@ -799,6 +2369,31 @@
 "d": 430
 }
 },
+"b2-17": {
+"q": "verbs that change meaning gerund infinitive remember stop try regret|v2",
+"en": {
+"id": "omkdlmpxaso",
+"t": "Learn English While Listening: 30 Verbs That Change Meaning (Gerund vs Infinitive)",
+"c": "EnglishTalkTime",
+"d": 1097
+},
+"uz": null
+},
+"b2-38": {
+"q": "it's time I'd rather as if unreal past English|v2",
+"en": {
+"id": "q6nk-I_nYeg",
+"t": "HOW TO USE THE UNREAL PAST in English | It's time in English | I'd rather in English | I wish",
+"c": "Jenny Mayolin English",
+"d": 941
+},
+"uz": {
+"id": "QMAcLQ7joQo",
+"t": "English grammar - UNREAL PAST (if, if only, wish, it's time) - gramática inglesa",
+"c": "",
+"d": 327
+}
+},
 "b2-5": {
 "q": "modal verbs of deduction must might can't have|v2",
 "en": {
@@ -812,6 +2407,21 @@
 "t": "Everbest: Lesson 16 - Modal verbs: MUST, CAN'T, MAY, MIGHT",
 "c": "Xurshid Matnazarov",
 "d": 649
+}
+},
+"b2-14": {
+"q": "should have could have needn't have modal perfect|v2",
+"en": {
+"id": "hBogiz8JWWo",
+"t": "An Introduction to Past Modals: must have, should have, would have, and could have",
+"c": "Learn English with Bob the Canadian",
+"d": 327
+},
+"uz": {
+"id": "TojrfsZOWwc",
+"t": "Could (do) and could have (done) | 116-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 1539
 }
 },
 "b2-6": {
@@ -844,6 +2454,36 @@
 "d": 782
 }
 },
+"b2-19": {
+"q": "although despite in spite of whereas however contrast linkers|v2",
+"en": {
+"id": "uCbva2g_8dw",
+"t": "HOWEVER, WHILE, DESPITE, ALTHOUGH, ALBEIT, NEVERTHELESS....Words to show a contrast",
+"c": "",
+"d": 745
+},
+"uz": {
+"id": "l1p-bvf947I",
+"t": "Although, though, even, though, in spite of, despite | 146-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 782
+}
+},
+"b2-18": {
+"q": "expressing purpose so that in order to so as to|v2",
+"en": {
+"id": "7MUlVAigvkM",
+"t": "expressing purpose درس (in order to / so as to / to / so that )لجميع الشعب (اولى  + ثالثة ثانوي )",
+"c": "Mrs. Maria الاستاذة ماريا",
+"d": 882
+},
+"uz": {
+"id": "4oCoWq-iuRU",
+"t": "Elementary English #21: Expressing Purpose | Easy English at Home",
+"c": "Easy English at Home",
+"d": 948
+}
+},
 "b2-8": {
 "q": "word formation prefixes suffixes English|v2",
 "en": {
@@ -859,6 +2499,61 @@
 "d": 415
 }
 },
+"b2-15": {
+"q": "articles a an the zero article advanced English|v2",
+"en": {
+"id": "E_o6jKrZsg8",
+"t": "How to use English Articles: THE, AN, A (& NO Article)",
+"c": "mmmEnglish",
+"d": 1303
+},
+"uz": {
+"id": "kVZAPi_cFL8",
+"t": "THE artiklini qanday ishlatamiz? (Articles in English Grammar)",
+"c": "INGLIZ TILI DUNYOSI",
+"d": 211
+}
+},
+"b2-16": {
+"q": "relative clauses with prepositions whom of which formal|v2",
+"en": {
+"id": "CsFtVU7f_yc",
+"t": "English Grammar: Adjective Clauses with Prepositions",
+"c": "Adam’s English Lessons · engVid",
+"d": 605
+},
+"uz": {
+"id": "j25CFx-4g0I",
+"t": "RELATIVE PRONOUNS | RELATIVE CLAUSES | ADJECTIVE CLAUSES - who, which, that, whose, whom",
+"c": "Arnel's Everyday English",
+"d": 944
+}
+},
+"b2-20": {
+"q": "each every either neither both none English grammar|v2",
+"en": {
+"id": "w81zxKdz4Ns",
+"t": "EITHER | NEITHER | BOTH - English grammar",
+"c": "Arnel's Everyday English",
+"d": 728
+},
+"uz": {
+"id": "0uU9VH2p67Y",
+"t": "Both / Either / Neither | 81-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 908
+}
+},
+"b2-22": {
+"q": "adverbs of degree hardly barely fairly rather quite English|v2",
+"en": {
+"id": "k3UeOebOTiU",
+"t": "How to use ADVERBS of DEGREE (absolutely, awfully, largely, entirely, almost, nearly, really)",
+"c": "Englishing",
+"d": 608
+},
+"uz": null
+},
 "b2-9": {
 "q": "reporting verbs English advanced grammar|v2",
 "en": {
@@ -872,6 +2567,21 @@
 "t": "How to use REPORTING VERBS in English",
 "c": "",
 "d": 471
+}
+},
+"b2-21": {
+"q": "reported questions and commands English|v2",
+"en": {
+"id": "cW3pdeTYFZc",
+"t": "REPORTED SPEECH | INDIRECT SPEECH | DIRECT SPEECH - statements, questions, commands",
+"c": "Arnel's Everyday English",
+"d": 1156
+},
+"uz": {
+"id": "Hm-Kls1n8h0",
+"t": "Intermediate English #20: Reported Questions | Easy English at Home",
+"c": "Easy English at Home",
+"d": 683
 }
 },
 "b2-10": {
@@ -914,6 +2624,226 @@
 "d": 266
 }
 },
+"b2-23": {
+"q": "business phrasal verbs English|v2",
+"en": {
+"id": "XktPQn6F-2E",
+"t": "Top Business English Phrasal Verbs and Idioms",
+"c": "Speak English With Vanessa",
+"d": 497
+},
+"uz": {
+"id": "OQG7Hplg6JY",
+"t": "Phrasal verbs in English Lily on the computer",
+"c": "Real English",
+"d": 451
+}
+},
+"b2-24": {
+"q": "adjective noun collocations English heavy rain strong coffee|v2",
+"en": {
+"id": "IFCXPxx3U_I",
+"t": "Adjective+ Noun Collocation ",
+"c": "English with Sheraaz",
+"d": 1132
+},
+"uz": null
+},
+"b2-25": {
+"q": "meetings and negotiations English phrases B2|v2",
+"en": {
+"id": "m2UD0-IC7iY",
+"t": "Meetings: Office English episode 2",
+"c": "BBC Learning English",
+"d": 624
+},
+"uz": null
+},
+"b2-26": {
+"q": "STAR method job interview answers English|v2",
+"en": {
+"id": "bItlgm8-7QA",
+"t": "STAR Method Made Easy for Job Interviews (with Examples!)",
+"c": "Resume Genius",
+"d": 328
+},
+"uz": {
+"id": "10pDdoZJueE",
+"t": "Ingliz tili alifbosi (English Alphabet)",
+"c": "INGLIZ TILI DUNYOSI",
+"d": 184
+}
+},
+"b2-27": {
+"q": "describing graphs and trends English vocabulary|v2",
+"en": {
+"id": "e4kYvMEQU3w",
+"t": "Describe Trends in Business English - Describing Statistics, Sales and Market Trends",
+"c": "Oxford Online English",
+"d": 925
+},
+"uz": null
+},
+"b2-28": {
+"q": "artificial intelligence debate English B2 vocabulary|v2",
+"en": {
+"id": "rzwlIwjdyiE",
+"t": "Learn English: Artificial Intelligence: Opportunities and Risks | C1 Listening Practice",
+"c": "Real English Podcast",
+"d": 542
+},
+"uz": null
+},
+"b2-29": {
+"q": "healthcare vocabulary English B2|v2",
+"en": {
+"id": "i8iQIq8QbTA",
+"t": "Medical Spanish for Healthcare Professionals (B1-B2) | 100+ Essential Phrases for Doctors & Nurses",
+"c": "Spanish Xerqa",
+"d": 1360
+},
+"uz": {
+"id": "zArqI7_SGbU",
+"t": "KARDIOLOG ko’rigida | At the Cardiologist | Tibbiy Ingliz tili | Medical English",
+"c": "KamolaEnglishUz",
+"d": 679
+}
+},
+"b2-30": {
+"q": "education debate vocabulary English B2|v2",
+"en": {
+"id": "1Hqc9Q2ok-k",
+"t": "If you know these 15 words, you have the B2 Level of English Vocabulary (Upper-intermediate)",
+"c": "English with Lucy",
+"d": 782
+},
+"uz": {
+"id": "QFFNnwYp5Oc",
+"t": "Ingliz tilidagi birikmalarni birga o'rganamiz / English Collocations In Use Advanced Level Unit 2",
+"c": "Educareuz",
+"d": 1198
+}
+},
+"b2-31": {
+"q": "tourism impact vocabulary English B2|v2",
+"en": {
+"id": "UhR-Bn4UII0",
+"t": "Is tourism harmful? 6 Minute English",
+"c": "BBC Learning English",
+"d": 392
+},
+"uz": {
+"id": "Dl_YjYy6cR4",
+"t": "Ingliz tilida eng ko'p ishlatiladigan 100ta so'z | 100 most used words in English",
+"c": "Your English Tube ",
+"d": 1365
+}
+},
+"b2-32": {
+"q": "culture and traditions vocabulary English compare cultures|v2",
+"en": {
+"id": "RwSYrsjTiW4",
+"t": "Cultures of the World | A fun overview of the world cultures for kids",
+"c": "Learn Bright",
+"d": 568
+},
+"uz": null
+},
+"b2-33": {
+"q": "psychology vocabulary English B2 motivation behaviour|v2",
+"en": {
+"id": "oRO9kdtl8m8",
+"t": "20-Minute Psychology & Mental Health Vocabulary || English Listening Practice Podcast",
+"c": "Learn English Lab",
+"d": 1212
+},
+"uz": {
+"id": "voACRUREDOg",
+"t": "The Psychology of Motivation | Advanced Academic English Listening | IELTS & TOEFL Practice",
+"c": "LevelUp Listening",
+"d": 896
+}
+},
+"b2-34": {
+"q": "legal system vocabulary English court trial|v2",
+"en": {
+"id": "ayjKTL5hNGc",
+"t": "Real English: What you need to know if you're going to court",
+"c": "ENGLISH with James · engVid",
+"d": 1010
+},
+"uz": null
+},
+"b2-35": {
+"q": "how to write a report B2 English structure|v2",
+"en": {
+"id": "wlNQYrYEF5A",
+"t": "Cambridge B2 First (FCE): How to Write a Report",
+"c": "",
+"d": 772
+},
+"uz": {
+"id": "PL2mcIQq7-A",
+"t": "REPORTED SPEECH orders, requests, suggestions | direct and indirect speech | HOW TO ENGLISH",
+"c": "how to English",
+"d": 440
+}
+},
+"b2-36": {
+"q": "for and against essay B2 writing structure|v2",
+"en": {
+"id": "fgt_JH4xzjo",
+"t": "HOW to STRUCTURE your B2 First (FCE) ESSAY - B2 First (FCE) Writing",
+"c": "SMASH English - Cambridge English Exam Preparation",
+"d": 573
+},
+"uz": {
+"id": "1wCdx5xOrtI",
+"t": "essay yozolmayapsizmi? Mana bu usulni qo’llang. IELTS writing 2026. ",
+"c": "Ibragim Mansurov",
+"d": 1349
+}
+},
+"b2-37": {
+"q": "public service English formal communication with citizens|v2",
+"en": {
+"id": "4zXys7i8Zrc",
+"t": "Learn English Small Talk to use at Work and with Friends, Family and Strangers",
+"c": "Learn English with Bob the Canadian",
+"d": 532
+},
+"uz": null
+},
+"b2-39": {
+"q": "IELTS speaking part 2 tips and strategy|v2",
+"en": {
+"id": "XCDdGC3_BZ8",
+"t": "IELTS Speaking Part 2: Awesome Tips and Useful Phrases",
+"c": "English Speaking Success",
+"d": 1285
+},
+"uz": {
+"id": "u0BuspOplJw",
+"t": "Speaking Part 2 Tips for IELTS Speaking  | TakeIELTS Preparation",
+"c": "TakeIELTS Official",
+"d": 612
+}
+},
+"b2-40": {
+"q": "B2 speaking practice discussion advanced|v2",
+"en": {
+"id": "NImc6P-2aHs",
+"t": "[B2] Have You Ever Made a Difficult Decision? | English Listening & Speaking Practice",
+"c": "5-Minute English Practice",
+"d": 242
+},
+"uz": {
+"id": "q1iL0FfbiHw",
+"t": "B2 Imitation Lesson | English Speaking Practice",
+"c": "English Learning Hub",
+"d": 645
+}
+},
 "c1-1": {
 "q": "inversion in English advanced grammar never have I|v2",
 "en": {
@@ -927,6 +2857,21 @@
 "t": "BBC English Masterclass: Inversion 2:  Reduced conditionals and more",
 "c": "BBC Learning English",
 "d": 270
+}
+},
+"c1-11": {
+"q": "inverted conditionals had I known should you were I|v2",
+"en": {
+"id": "4K0npnSYjJE",
+"t": "English Grammar - Inversion: \"Had I known...\", \"Should you need...\"",
+"c": "Adam’s English Lessons · engVid",
+"d": 458
+},
+"uz": {
+"id": "j77ClxVUqw8",
+"t": "Ingliz tilida conditionals + Giveaway! (IF CONDITIONAL)",
+"c": "Leap English: Online Academy",
+"d": 1183
 }
 },
 "c1-2": {
@@ -959,6 +2904,31 @@
 "d": 644
 }
 },
+"c1-12": {
+"q": "future in the past was going to was about to would|v2",
+"en": {
+"id": "sdL_Y-e-i6E",
+"t": "English Grammar - The future in the past - \"Was/Were going to\"",
+"c": "English with Alex · engVid",
+"d": 475
+},
+"uz": {
+"id": "mGYhYMD8PUk",
+"t": "Ingliz tili 11-dars (future in the past tenses)",
+"c": "Shikshakuz",
+"d": 398
+}
+},
+"c1-13": {
+"q": "ellipsis and substitution English so not do so one|v2",
+"en": {
+"id": "z6Q9Cdwj0OY",
+"t": "ELLIPSIS and SUBSTITUTION",
+"c": "MrSkypelessons",
+"d": 512
+},
+"uz": null
+},
 "c1-4": {
 "q": "subjunctive and formal structures English advanced|v2",
 "en": {
@@ -972,6 +2942,21 @@
 "t": "Learn English Grammar: THE SUBJUNCTIVE – \"I wish...\"",
 "c": "Adam’s English Lessons · engVid",
 "d": 343
+}
+},
+"c1-14": {
+"q": "impersonal passive he is said to have been reporting structures|v2",
+"en": {
+"id": "MpsrdpUKOTA",
+"t": "Passive Reporting Verbs in English |  IT IS SAID THAT, IT IS THOUGHT THAT",
+"c": "Oxford English Now",
+"d": 457
+},
+"uz": {
+"id": "6XMkL8PYoE0",
+"t": "Ingliz Tili Gramatikasi: Majhul Nisbat - Passive Voice. It is said that / He is said to UNIT 45",
+"c": "EnglishClub_uz",
+"d": 1383
 }
 },
 "c1-5": {
@@ -1024,6 +3009,16 @@
 "d": 363
 }
 },
+"c1-15": {
+"q": "past modals of deduction must have can't have might have|v2",
+"en": {
+"id": "hBogiz8JWWo",
+"t": "An Introduction to Past Modals: must have, should have, would have, and could have",
+"c": "Learn English with Bob the Canadian",
+"d": 327
+},
+"uz": null
+},
 "c1-9": {
 "q": "English presentation phrases public speaking|v2",
 "en": {
@@ -1039,6 +3034,301 @@
 "d": 631
 }
 },
+"c1-16": {
+"q": "discourse markers spoken English mind you admittedly as it happens|v2",
+"en": {
+"id": "ZYd3whIRpik",
+"t": "IN SPITE OF | DESPITE | ALTHOUGH | EVEN THOUGH | THOUGH - improve your grammar",
+"c": "Arnel's Everyday English",
+"d": 445
+},
+"uz": null
+},
+"c1-17": {
+"q": "advanced collocations verb noun C1 English|v2",
+"en": {
+"id": "ugknCtuY5is",
+"t": "10 EXTREMELY USEFUL VERB + NOUN COLLOCATIONS - ADVANCED ENGLISH VOCABULARY C1/C2",
+"c": "",
+"d": 710
+},
+"uz": {
+"id": "QFFNnwYp5Oc",
+"t": "Ingliz tilidagi birikmalarni birga o'rganamiz / English Collocations In Use Advanced Level Unit 2",
+"c": "Educareuz",
+"d": 1198
+}
+},
+"c1-18": {
+"q": "advanced phrasal verbs stem from account for bring about|v2",
+"en": {
+"id": "r8tizG4idis",
+"t": "Advanced English Phrasal Verbs - The EASY METHOD!",
+"c": "Learn English with Papa Teach Me",
+"d": 697
+},
+"uz": {
+"id": "379UO6V8niE",
+"t": "Phrasal verbs | 160-dars | Ingliz tilini 0 dan o'rganish",
+"c": "IBRAT FARZANDLARI",
+"d": 907
+}
+},
+"c1-19": {
+"q": "advanced prefixes and suffixes word formation C1|v2",
+"en": {
+"id": "l6XCOoO0Mpk",
+"t": "ALL Prefixes and Suffixes! - English Lesson",
+"c": "Learn English with Papa Teach Me",
+"d": 839
+},
+"uz": {
+"id": "gloepoGkAEg",
+"t": "WORD FORMATION: NOUN SUFFIXES",
+"c": "likewhat.english",
+"d": 415
+}
+},
+"c1-20": {
+"q": "fronting and emphasis English advanced grammar|v2",
+"en": {
+"id": "P7dcdEoNA_E",
+"t": "Grammar: Giving emphasis in English - BBC English Masterclass",
+"c": "BBC Learning English",
+"d": 209
+},
+"uz": null
+},
+"c1-21": {
+"q": "vague language English sort of kind of or so ish|v2",
+"en": {
+"id": "k8K3ZCrDp20",
+"t": "Sort of & Kind of",
+"c": "English with Alex · engVid",
+"d": 415
+},
+"uz": null
+},
+"c1-22": {
+"q": "persuasive techniques rhetoric English rule of three|v2",
+"en": {
+"id": "jvN9PeIsKgU",
+"t": "Literary Devices Explained: Rule of Three",
+"c": "",
+"d": 168
+},
+"uz": null
+},
+"c1-23": {
+"q": "diplomatic language English softening criticism|v2",
+"en": {
+"id": "0uO_GKExLMo",
+"t": "Polite & Professional English: How to soften your language",
+"c": "Adam’s English Lessons · engVid",
+"d": 801
+},
+"uz": null
+},
+"c1-24": {
+"q": "cohesion in academic writing referencing this such|v2",
+"en": {
+"id": "3EzJICqv3WY",
+"t": "Coherence and Cohesion in Academic Writing",
+"c": "EAPFoundation.com",
+"d": 925
+},
+"uz": null
+},
+"c1-25": {
+"q": "summarising and paraphrasing skills C1|v2",
+"en": {
+"id": "Z2OGUQ5A44Q",
+"t": "How to Summarise a Text in English - Improve English Comprehension",
+"c": "Oxford Online English",
+"d": 778
+},
+"uz": null
+},
+"c1-26": {
+"q": "critical reading fact vs opinion bias C1|v2",
+"en": {
+"id": "dItUGF8GdTw",
+"t": "5 tips to improve your critical thinking - Samantha Agoos",
+"c": "TED-Ed",
+"d": 270
+},
+"uz": null
+},
+"c1-27": {
+"q": "legal English vocabulary contracts shall hereby|v2",
+"en": {
+"id": "EMzqy7ns2DE",
+"t": "To SHALL or not to SHALL in Legal English?",
+"c": "PROFESSIONAL ENGLISH Aleksandra Broniek",
+"d": 469
+},
+"uz": null
+},
+"c1-28": {
+"q": "economy and finance vocabulary English C1|v2",
+"en": {
+"id": "bM9XlH_bCRQ",
+"t": "English Vocabulary for Personal Finances – assets, equity, collateral...",
+"c": "Adam’s English Lessons · engVid",
+"d": 967
+},
+"uz": null
+},
+"c1-29": {
+"q": "government and governance vocabulary English|v2",
+"en": {
+"id": "h2jBsmGKwLs",
+"t": "Vocabulary: Talking about POLITICS in English",
+"c": "Adam’s English Lessons · engVid",
+"d": 514
+},
+"uz": {
+"id": "6eDo0-VYA2A",
+"t": "Sabzavotlarni inglizchasini bilasizmi? #viktorina",
+"c": "TOPASIZMI? and TOPA OLASIZMI?",
+"d": 277
+}
+},
+"c1-30": {
+"q": "urbanisation vocabulary English C1 society|v2",
+"en": {
+"id": "fKnAJCSGSdk",
+"t": "Urbanization and the future of cities - Vance Kite",
+"c": "TED-Ed",
+"d": 248
+},
+"uz": null
+},
+"c1-31": {
+"q": "academic research language methodology findings C1|v2",
+"en": {
+"id": "9cGxewHh3bw",
+"t": "Hedging Language - Academic Writing",
+"c": "Academic English UK",
+"d": 287
+},
+"uz": {
+"id": "0HtDcyZqku0",
+"t": "Lesson 11 Grade 3 English Language Arts Short Research Projects That Build Knowledge",
+"c": "IQ Learning - Home Schooling",
+"d": 114
+}
+},
+"c1-32": {
+"q": "climate change policy vocabulary C1|v2",
+"en": {
+"id": "qoNRZKgLDhg",
+"t": "Climate change: Are there too many people? - 6 Minute English",
+"c": "BBC Learning English",
+"d": 381
+},
+"uz": null
+},
+"c1-33": {
+"q": "English proverbs and their meanings|v2",
+"en": {
+"id": "SzXmcTODtLE",
+"t": "6 Common English Proverbs – What do they mean?",
+"c": "Learn English with Rebecca · engVid",
+"d": 671
+},
+"uz": {
+"id": "AKHq5-L_7cw",
+"t": "Top 10 ta o'zbek-ingliz maqollari | Top ten uzbek-english proverbs",
+"c": "Abdumalik Ilyas",
+"d": 273
+}
+},
+"c1-34": {
+"q": "British vs American English differences|v2",
+"en": {
+"id": "ZI5btv2VFvk",
+"t": "British vs American vs Canadian ENGLISH Differences! (very different!) (+ Free PDF & Quiz)",
+"c": "English with Lucy",
+"d": 1139
+},
+"uz": {
+"id": "D3WpWZ1Rd_I",
+"t": "Amerikacha ingliz tili mashg'ulotlarida - American English",
+"c": "Amerika Ovozi",
+"d": 141
+}
+},
+"c1-35": {
+"q": "sentence stress and intonation meaning English|v2",
+"en": {
+"id": "rnJCKda4oWU",
+"t": "Sentence Stress in English Pronunciation",
+"c": "Oxford Online English",
+"d": 804
+},
+"uz": null
+},
+"c1-36": {
+"q": "how to write a cover letter C1 English|v2",
+"en": {
+"id": "lhdfD2ena_k",
+"t": "How to Write a Perfect COVER LETTER in Six Steps (with Example)",
+"c": "LetThemTalkTV",
+"d": 1063
+},
+"uz": {
+"id": "Ulg6O8HZEY8",
+"t": "EVERYTHING I WANTED - MEN XOHLAGAN BARCHA NARSA || BILLIE EILISH || Inglizcha qo'shiq tarjimasi!",
+"c": "ENGLISH.UZ",
+"d": 246
+}
+},
+"c1-37": {
+"q": "writing a proposal C1 English structure|v2",
+"en": {
+"id": "84dB0DEpVWc",
+"t": "Writing a C1 level proposal in English - Example, structure and vocabulary",
+"c": "Inglés Para Perezosos",
+"d": 744
+},
+"uz": null
+},
+"c1-38": {
+"q": "debate rebuttal phrases English|v2",
+"en": {
+"id": "tb0FQXBguZs",
+"t": "Lesson 15 Part 1: Debate Example-Argument and Rebuttal",
+"c": "MEF Freshman English",
+"d": 294
+},
+"uz": null
+},
+"c1-39": {
+"q": "IELTS writing task 2 band 7 tips|v2",
+"en": {
+"id": "CEMXyJn_oiA",
+"t": "IELTS Writing Task 2 Tips for a Band 7+ score",
+"c": "Fastrack IELTS",
+"d": 754
+},
+"uz": {
+"id": "kufGcCQfeio",
+"t": "IELTS TASK 2 (DISCUSS BOTH VIEWS) | IELTS WRITING TASK 2 | IELTS UZBEK TILIDA",
+"c": "teacher_Muzaffar",
+"d": 1131
+}
+},
+"c1-40": {
+"q": "mediation skills explaining complex information simply English|v2",
+"en": {
+"id": "7wUCyjiyXdg",
+"t": "Active Listening Skills",
+"c": "Alexander Lyon Communication Coach",
+"d": 374
+},
+"uz": null
+},
 "c1-10": {
 "q": "how to become fluent in English advanced learners|v2",
 "en": {
@@ -1052,6 +3342,441 @@
 "t": "Ingliz tili Onlayn dars- English online video lesson",
 "c": "Shavkat Geldiev",
 "d": 700
+}
+},
+"c2-1": {
+"q": "negative adverbial inversion not until only when no sooner|v2",
+"en": {
+"id": "AzNxZGC-Hg0",
+"t": "BBC English Masterclass: Inversion 1: After Negative or Limiting Adverbs",
+"c": "",
+"d": 223
+},
+"uz": null
+},
+"c2-2": {
+"q": "noun clauses what whatever the fact that advanced grammar|v2",
+"en": {
+"id": "9SrEEPt4MQA",
+"t": "Advanced English Grammar: Noun Clauses",
+"c": "Adam’s English Lessons · engVid",
+"d": 1110
+},
+"uz": {
+"id": "j25CFx-4g0I",
+"t": "RELATIVE PRONOUNS | RELATIVE CLAUSES | ADJECTIVE CLAUSES - who, which, that, whose, whom",
+"c": "Arnel's Everyday English",
+"d": 944
+}
+},
+"c2-3": {
+"q": "absolute phrases participle clauses all things considered weather permitting|v2",
+"en": null,
+"uz": null
+},
+"c2-4": {
+"q": "might as well would sooner advanced modal verbs|v2",
+"en": {
+"id": "36wG9pSYu7Q",
+"t": "MODAL VERBS: All you need to know about CAN, COULD, MAY, MIGHT, MUST, SHOULD, SHALL, WILL and WOULD",
+"c": "English with Lucy",
+"d": 1131
+},
+"uz": {
+"id": "47wvOhcsphA",
+"t": "24-DARS | Would Like (INGLIZ TILIDA O'TGAN ZAMON/RAVISH/SIFAT/MODAL FE'L)",
+"c": "",
+"d": 1464
+}
+},
+"c2-5": {
+"q": "advanced cleft sentences it was not until that all I want is|v2",
+"en": {
+"id": "ivrER84mTOc",
+"t": "INVERSION - Advanced English Grammar | Learn how to INVERT your sentences and the CONDITIONALS",
+"c": "Arnel's Everyday English",
+"d": 1296
+},
+"uz": null
+},
+"c2-6": {
+"q": "hypothetical structures supposing what if but for|v2",
+"en": {
+"id": "AgWJ0GXTd3M",
+"t": "Conquering Conditional Clauses: Mastering 'Suppose' and 'Supposing'",
+"c": "",
+"d": 232
+},
+"uz": null
+},
+"c2-7": {
+"q": "business idioms English advanced|v2",
+"en": {
+"id": "vQqNxcLqiUI",
+"t": "10 of the most common business idioms! Part 1",
+"c": "Ask Jackie",
+"d": 230
+},
+"uz": {
+"id": "KAe0GTlySG8",
+"t": "INGLIZ TILI MUSTAQIL O'RGANISH 35 TA SO'Z! English Uzbek words",
+"c": "Oson English",
+"d": 631
+}
+},
+"c2-8": {
+"q": "idioms about feelings and relationships English|v2",
+"en": {
+"id": "Dr8T84ais8Y",
+"t": "Interesting English Idioms | Everyday Phrases to describe how you FEEL",
+"c": "mmmEnglish",
+"d": 930
+},
+"uz": null
+},
+"c2-9": {
+"q": "advanced phrasal verbs come across as own up to put up with|v2",
+"en": {
+"id": "g1WvQsHIQV4",
+"t": "10 'TURN' PHRASAL VERBS - turn in, turn on, turn off, turn into, turn up, turn out + Free PDF & Quiz",
+"c": "English with Lucy",
+"d": 305
+},
+"uz": null
+},
+"c2-10": {
+"q": "formal collocations shed light on cast doubt on play a pivotal role|v2",
+"en": null,
+"uz": null
+},
+"c2-11": {
+"q": "formal and informal register English rewriting|v2",
+"en": {
+"id": "0ZYX6giCkM4",
+"t": "Formal or Informal? - How to Adapt your Register",
+"c": "",
+"d": 361
+},
+"uz": {
+"id": "ixOj4B9_4o0",
+"t": "Multilevel (CEFR) Writing Task 1 - Informal & Formal bo'yicha Abror Rahmatullayevdan bombezniy dars!",
+"c": "Multi-Level Record",
+"d": 1415
+}
+},
+"c2-12": {
+"q": "advanced academic hedging arguably it would appear tentatively|v2",
+"en": {
+"id": "9cGxewHh3bw",
+"t": "Hedging Language - Academic Writing",
+"c": "Academic English UK",
+"d": 287
+},
+"uz": null
+},
+"c2-13": {
+"q": "British understatement and irony examples|v2",
+"en": {
+"id": "LNFw1XcRu_E",
+"t": "British Humour Explained (with examples)",
+"c": "English with Lucy",
+"d": 992
+},
+"uz": null
+},
+"c2-14": {
+"q": "euphemisms in English examples|v2",
+"en": {
+"id": "iaT6OphtS9o",
+"t": "Euphemisms That Native Speakers Use All the Time",
+"c": "Interactive English",
+"d": 912
+},
+"uz": null
+},
+"c2-15": {
+"q": "conceptual metaphors in everyday English time is money|v2",
+"en": {
+"id": "Mjw3Fuvih1I",
+"t": "Money Metaphors",
+"c": "George Kao",
+"d": 364
+},
+"uz": null
+},
+"c2-16": {
+"q": "conversion and compounding in English word formation|v2",
+"en": {
+"id": "N0xcvp0Zg60",
+"t": "(Lecture-10), Types of Word-Formation Processes, Coinage, Borrowing, Compounding, Blending, Clipping",
+"c": "Learning English Language",
+"d": 1470
+},
+"uz": null
+},
+"c2-17": {
+"q": "reporting verbs nuance claim allege assert concede|v2",
+"en": null,
+"uz": null
+},
+"c2-18": {
+"q": "commonly confused words affect effect imply infer principle principal|v2",
+"en": {
+"id": "Udx6d5Iha4g",
+"t": "Confused Words and Meanings, 72 Commonly Confused Words List",
+"c": "English Grammar Here",
+"d": 286
+},
+"uz": null
+},
+"c2-19": {
+"q": "advanced punctuation semicolon dash comma splice|v2",
+"en": {
+"id": "OfmmcXJzQGM",
+"t": "Advanced English Punctuation | Semicolons, colons, dashes, commas, parentheses",
+"c": "Languistic",
+"d": 1435
+},
+"uz": {
+"id": "mPnSYcxkiKU",
+"t": "Punctuation for Kids: Period, Exclamation Mark, Question Mark| English Grammar | Kids Academy",
+"c": "Kids Academy",
+"d": 254
+}
+},
+"c2-20": {
+"q": "concise writing style avoid wordiness|v2",
+"en": {
+"id": "Ok7FkrU57nU",
+"t": "IELTS TOEFL Writing - 9 Tools to Avoid Wordiness & Redundancy.",
+"c": "Write to the Top",
+"d": 1455
+},
+"uz": null
+},
+"c2-21": {
+"q": "how to write an opinion column op-ed|v2",
+"en": {
+"id": "6TN89KNTPQI",
+"t": "How To Write An Op-Ed: The Definitive Guide (2021)",
+"c": "Pinkston",
+"d": 207
+},
+"uz": null
+},
+"c2-22": {
+"q": "how to write a critical review C2|v2",
+"en": {
+"id": "NRuTshpmPzg",
+"t": "How to Write a Critical Analysis Essay",
+"c": "Read, Write, and Cite",
+"d": 538
+},
+"uz": {
+"id": "o4TcumGl50Y",
+"t": "INGLIZ TILI DARAJANI ANIQLASH ENGLISH LEVEL TEST",
+"c": "ENGLISH FOCUS",
+"d": 1242
+}
+},
+"c2-23": {
+"q": "storytelling techniques English humour timing|v2",
+"en": {
+"id": "vn_L4OPU_rg",
+"t": "The Art Of Funny Storytelling",
+"c": "Charisma on Command",
+"d": 719
+},
+"uz": {
+"id": "3T_zx5v8K80",
+"t": "The Translator - Tarjimon [English subs] Qisqa metrajli komediya | Inglizcha-o'zbekcha subtitrli",
+"c": "Zaʼfaron",
+"d": 541
+}
+},
+"c2-24": {
+"q": "impromptu speaking handling difficult questions|v2",
+"en": {
+"id": "SehA30-v-nM",
+"t": "Impromptu Speaking: How to Get Better at Speaking on the Spot",
+"c": "Toastmasters International",
+"d": 348
+},
+"uz": null
+},
+"c2-25": {
+"q": "advanced negotiation language English|v2",
+"en": {
+"id": "-3mFnAk9sbw",
+"t": "How to Negotiate in English - Business English Lesson",
+"c": "Oxford Online English",
+"d": 1133
+},
+"uz": {
+"id": "QFFNnwYp5Oc",
+"t": "Ingliz tilidagi birikmalarni birga o'rganamiz / English Collocations In Use Advanced Level Unit 2",
+"c": "Educareuz",
+"d": 1198
+}
+},
+"c2-26": {
+"q": "translation mistakes Uzbek speakers English calques|v2",
+"en": {
+"id": "A4-3F-0Y1WA",
+"t": "How to Add Subtitles and Translate ANY Video | Easy Auto Subtitle Translator",
+"c": "VEED STUDIO",
+"d": 245
+},
+"uz": null
+},
+"c2-27": {
+"q": "advanced formal letter writing English official correspondence|v2",
+"en": {
+"id": "PgwmAUJx248",
+"t": "Writing Letters: formal & informal English",
+"c": "English with Emma · engVid",
+"d": 742
+},
+"uz": {
+"id": "ixOj4B9_4o0",
+"t": "Multilevel (CEFR) Writing Task 1 - Informal & Formal bo'yicha Abror Rahmatullayevdan bombezniy dars!",
+"c": "Multi-Level Record",
+"d": 1415
+}
+},
+"c2-28": {
+"q": "ethics and philosophy vocabulary English|v2",
+"en": {
+"id": "FOoffXFpAlU",
+"t": "Metaethics: Crash Course Philosophy #32",
+"c": "CrashCourse",
+"d": 574
+},
+"uz": null
+},
+"c2-29": {
+"q": "literary devices English metaphor simile foreshadowing|v2",
+"en": {
+"id": "OY2zPFQsKSI",
+"t": "LITERARY DEVICES | Learn about literary devices in English | Learn with examples | Figure of speech",
+"c": "Learn Easy English",
+"d": 732
+},
+"uz": null
+},
+"c2-30": {
+"q": "language for describing history historical narrative English|v2",
+"en": {
+"id": "RSoRzTtwgP4",
+"t": "How to write descriptively - Nalo Hopkinson",
+"c": "TED-Ed",
+"d": 282
+},
+"uz": null
+},
+"c2-31": {
+"q": "Islamic Golden Age scholars Al-Khwarizmi Ibn Sina Al-Biruni|v2",
+"en": {
+"id": "zY4QP2O9fes",
+"t": "Islamic Golden Age: The Scholars Who Built Modern Science, It Started Here",
+"c": "Ayah Animated",
+"d": 308
+},
+"uz": null
+},
+"c2-32": {
+"q": "media literacy manipulation techniques recognise|v2",
+"en": {
+"id": "nH7Bix2oTfE",
+"t": "Use the Socratic Method to Spot Fake News and Manipulation (Media Literacy)",
+"c": "Do Nothing",
+"d": 837
+},
+"uz": null
+},
+"c2-33": {
+"q": "leadership language English delegating giving feedback|v2",
+"en": {
+"id": "1B19o9ZJCJo",
+"t": "Learn English with Podcast|Leadership English — Delegating, Motivating and Managing a Team|B1|B2",
+"c": "Just Speak English Podcast",
+"d": 726
+},
+"uz": null
+},
+"c2-34": {
+"q": "wellbeing vocabulary English stress burnout work-life balance|v2",
+"en": {
+"id": "veU5mB-RP9s",
+"t": "Overwhelmed at Work? Real English Conversation on Stress & Burnout",
+"c": "Easy English Talk Podcast",
+"d": 212
+},
+"uz": null
+},
+"c2-35": {
+"q": "technology ethics AI surveillance digital rights debate|v2",
+"en": {
+"id": "JfAh6SyHVus",
+"t": "Digital Surveillance Explained: Security or Overreach? ⚖️",
+"c": "",
+"d": 240
+},
+"uz": null
+},
+"c2-36": {
+"q": "cross-cultural communication high-context low-context|v2",
+"en": {
+"id": "qKViQSnW-UA",
+"t": "What Is The Difference Between a High-Context and Low-Context Culture?",
+"c": "Tero Trainers",
+"d": 169
+},
+"uz": null
+},
+"c2-37": {
+"q": "conference presentation English Q&A academic|v2",
+"en": {
+"id": "n0VSqz69k3Q",
+"t": "How To Give The Perfect Presentation ( Academic Conferences & Keynotes)",
+"c": "Prof. David Stuckler",
+"d": 478
+},
+"uz": null
+},
+"c2-38": {
+"q": "conversational ellipsis spoken English sounds good want some|v2",
+"en": {
+"id": "jdNGn57MPrY",
+"t": "British English Slang [Advanced Pronunciation Practice] - Reductions & Contractions",
+"c": "English with Lucy",
+"d": 1001
+},
+"uz": null
+},
+"c2-39": {
+"q": "connected speech linking elision gonna wanna English accents|v2",
+"en": {
+"id": "mV_CEIroJs8",
+"t": "👄 Tim's pronunciation workshop: Consonant - vowel linking",
+"c": "BBC Learning English",
+"d": 162
+},
+"uz": null
+},
+"c2-40": {
+"q": "how to maintain C2 English lifelong learning|v2",
+"en": {
+"id": "CypxmG5YtGk",
+"t": "🔵 Learning is an ongoing lifelong process - C2 Proficiency Writing - Compare 2 Texts",
+"c": "iswearenglish",
+"d": 1142
+},
+"uz": {
+"id": "Ulg6O8HZEY8",
+"t": "EVERYTHING I WANTED - MEN XOHLAGAN BARCHA NARSA || BILLIE EILISH || Inglizcha qo'shiq tarjimasi!",
+"c": "ENGLISH.UZ",
+"d": 246
 }
 }
 }
