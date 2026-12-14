@@ -56,6 +56,8 @@ class LocalBackend {
   async saveContent(c) { LS.set("zp_content", c); }
   async loadSettings() { return LS.get("zp_settings", { geminiKey: "", geminiModel: "gemini-3.5-flash-lite", announcement: "" }); }
   async saveSettings(s) { LS.set("zp_settings", s); }
+  async saveCert(id, c) { const all = LS.get("zp_certs", {}); all[id] = c; LS.set("zp_certs", all); }
+  async loadCert(id) { return LS.get("zp_certs", {})[id] || null; }
   isAdmin() { return true; } // demo rejimda sinab ko'rish uchun hamma admin
 }
 
@@ -92,16 +94,34 @@ class FirebaseBackend {
     const snap = await this.F.getDocs(q);
     return snap.docs.map(d => ({ uid: d.id, ...d.data() }));
   }
+  // Mazmun darajalar bo'yicha alohida hujjatlarda saqlanadi (Firestore hujjat chegarasi — 1 MB)
   async loadContent() {
-    try { const s = await this.F.getDoc(this.doc("content", "main")); if (s.exists() && s.data().json) return JSON.parse(s.data().json); } catch (e) {}
+    try {
+      const s = await this.F.getDoc(this.doc("content", "main"));
+      if (!s.exists()) return DEFAULT_CONTENT;
+      const d = s.data();
+      if (d.json) return JSON.parse(d.json);
+      if (d.meta) {
+        const meta = JSON.parse(d.meta);
+        const parts = await Promise.all(meta.levels.map(l => this.F.getDoc(this.doc("content", "lv_" + l.id))));
+        meta.levels = meta.levels.map((l, i) => ({ ...l, units: parts[i].exists() ? JSON.parse(parts[i].data().json) : [] }));
+        return meta;
+      }
+    } catch (e) {}
     return DEFAULT_CONTENT;
   }
-  async saveContent(c) { await this.F.setDoc(this.doc("content", "main"), { json: JSON.stringify(c), updated: Date.now() }); }
+  async saveContent(c) {
+    const meta = { ...c, levels: c.levels.map(l => { const { units, ...rest } = l; return rest; }) };
+    for (const l of c.levels) await this.F.setDoc(this.doc("content", "lv_" + l.id), { json: JSON.stringify(l.units), updated: Date.now() });
+    await this.F.setDoc(this.doc("content", "main"), { meta: JSON.stringify(meta), updated: Date.now() });
+  }
   async loadSettings() {
     const d = { geminiKey: "", geminiModel: "gemini-3.5-flash-lite", announcement: "" };
     try { const s = await this.F.getDoc(this.doc("settings", "app")); return s.exists() ? { ...d, ...s.data() } : d; } catch (e) { return d; }
   }
   async saveSettings(s) { await this.F.setDoc(this.doc("settings", "app"), s); }
+  async saveCert(id, c) { await this.F.setDoc(this.doc("certs", id), { ...c, created: Date.now() }); }
+  async loadCert(id) { const s = await this.F.getDoc(this.doc("certs", id)); return s.exists() ? s.data() : null; }
   isAdmin(user) { return !!user && ADMIN_EMAILS.map(e => e.toLowerCase()).includes((user.email || "").toLowerCase()); }
 }
 

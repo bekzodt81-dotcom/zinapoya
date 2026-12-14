@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { DEFAULT_CONTENT, lineVoices } from "../www/js/content.js";
 import { dictionary } from "../www/js/dict/index.js";
+import { extraTexts } from "../www/js/features.js";
 const LETTERS = { A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "eff", G: "gee", H: "aitch", I: "eye", J: "jay", K: "kay", L: "ell", M: "em",
   N: "en", O: "oh", P: "pee", Q: "cue", R: "ar", S: "ess", T: "tee", U: "you", V: "vee", W: "double you", X: "ex", Y: "why", Z: "zee" };
 const norm = s => String(s || "").trim().replace(/\s+/g, " ");
@@ -21,5 +22,6 @@ for (const lv of DEFAULT_CONTENT.levels) for (const u of lv.units) {
   u.fill.forEach(f => add(f.s.replace("___", String(f.a).split("/")[0]).replace(/\(.*?\)/g, "")));
 }
 dictionary().forEach(w => add(w.en));
+extraTexts().forEach(x => add(x));
 add("Hello! Welcome to Zinapoya.");
 process.stdout.write(JSON.stringify([...out.values()]));

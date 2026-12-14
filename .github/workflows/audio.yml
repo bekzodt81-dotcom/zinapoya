@@ -5,7 +5,7 @@ name: Ovozlar
 on:
   push:
     branches: [main]
-    paths: ['www/js/levels/**', 'www/js/content.js', 'www/js/dict/**', 'build/gen_audio.py', 'build/audio_texts.mjs', '.github/workflows/audio.yml']
+    paths: ['www/js/levels/**', 'www/js/content.js', 'www/js/dict/**', 'www/js/data/**', 'build/gen_audio.py', 'build/audio_texts.mjs', '.github/workflows/audio.yml']
   workflow_dispatch:
 
 permissions:

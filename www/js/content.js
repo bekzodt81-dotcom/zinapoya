@@ -29,7 +29,8 @@ function level(L) {
   return { id: L.id, code: L.code, title: L.title, name: L.name, color: L.color, desc: L.desc, units: L.units.map(unit) };
 }
 
-export const DEFAULT_CONTENT = { schema: SCHEMA, version: 1, levels: [A0, A1, A2, B1, B2, C1].map(level) };
+// rev — o'quv dasturi tahriri: yangi darslar qo'shilganda oshiriladi
+export const DEFAULT_CONTENT = { schema: SCHEMA, rev: 3, version: 1, levels: [A0, A1, A2, B1, B2, C1].map(level) };
 
 // Daraja testi: har darajadan 4 ta savol (lv — daraja id). 3/4 va undan ko'p — daraja "o'zlashtirilgan".
 export const PLACEMENT = [

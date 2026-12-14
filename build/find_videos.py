@@ -13,13 +13,15 @@ def search(q, n=8):
         return (json.loads(r.stdout).get("entries") or []) if r.stdout else []
     except Exception as e:
         print("xato", q, e, flush=True); return []
-def pick(entries, words, prefer_good, min_d=150, max_d=1500):
+def pick(entries, words, prefer_good, min_d=150, max_d=1500, need=0):
     best, bs = None, -1e9
     for e in entries:
         d = e.get("duration") or 0; t = (e.get("title") or "").lower(); ch = (e.get("channel") or e.get("uploader") or "").lower()
         if not e.get("id") or d and (d < min_d or d > max_d): continue
         if any(x in t for x in ["#shorts", "song", "lyrics", "full movie"]): continue
-        s = sum(3 for w in words if w and w in t)
+        hits = sum(1 for w in words if w and w in t)
+        if hits < need: continue
+        s = hits * 3
         if prefer_good and any(g in ch for g in GOOD): s += 6
         s += min(4, (e.get("view_count") or 0) ** 0.25 / 10)
         if s > bs: bs, best = s, e
@@ -28,12 +30,14 @@ def pick(entries, words, prefer_good, min_d=150, max_d=1500):
 res = {}
 for n, q in enumerate(qs):
     prev = old.get(q["id"], {})
-    if prev.get("q") == q["en"] and prev.get("en"):
+    key = q["en"] + "|v2"
+    if prev.get("q") == key and prev.get("en"):
         res[q["id"]] = prev; continue
     words = [w.lower() for w in q["topic"].replace("/", " ").split() if len(w) > 2 and w.lower() not in ("english","grammar","lesson","vocabulary","for","and","the")][:5]
     en = pick(search(q["en"]), words, True)
-    uz = pick(search(q["uz"], 6), [], False, 60, 2400)
-    res[q["id"]] = {"q": q["en"], "en": en, "uz": uz}
+    uzw = words + ["ingliz", "english", "inglizcha"]
+    uz = pick(search(q["uz"], 10), uzw, False, 60, 2400, need=2) or pick(search(q["uz2"], 10), uzw, False, 60, 2400, need=2)
+    res[q["id"]] = {"q": key, "en": en, "uz": uz}
     print(n, q["id"], (en or {}).get("t"), "|", (uz or {}).get("t"), flush=True)
 json.dump(res, open(out_path, "w"), ensure_ascii=False, indent=0)
 print("tayyor", sum(1 for v in res.values() if v.get("en")), "/", len(res))

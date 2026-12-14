@@ -3,6 +3,7 @@ import { createBackend, LS } from "./store.js";
 import { PLACEMENT, SCHEMA, DEFAULT_CONTENT, lineVoices } from "./content.js";
 import { dictionary } from "./dict/index.js";
 import { MEDIA, KINDS, TIPS } from "./media.js";
+import { install, tw, questsCard, goalCard, checkBadges, smartNotify, qrCanvas } from "./features.js";
 import { t, esc, rich, md, dayKey, weekKey, addDays, daysBetween, WEEKDAYS, mondayOf, shuffle,
   speak, speakWait, stopSpeak, loadAudio, listen, canListen, similarity, getScript, setScript, getRate, setRate, plugin, isNative,
   saveFile, jpegToPdfBase64, icsBase64 } from "./util.js";
@@ -104,7 +105,7 @@ function top(title, back = "#/home", right = "") {
   return `<header class="top">${back ? `<button class="back" data-go="${back}">${ICON.back}</button>` : ""}<h1>${rich(title)}</h1>${right}</header>`;
 }
 function nav(cur) {
-  const items = [["home", "Asosiy", "home"], ["lessons", "Darslar", "stairs"], ["vocab", "Lug'at", "book"], ["rating", "Reyting", "trophy"], ["more", "Ko'proq", "more"]];
+  const items = [["home", "Asosiy", "home"], ["lessons", "Darslar", "stairs"], ["practice", "Mashq", "puzzle"], ["vocab", "Lug'at", "book"], ["more", "Ko'proq", "more"]];
   return `<nav class="nav"><div class="in">${items.map(([r, l, i]) =>
     `<button class="${cur === r ? "on" : ""}" data-go="#/${r}">${ICON[i]}<span>${T(l)}</span></button>`).join("")}</div></nav>`;
 }
@@ -141,13 +142,17 @@ function act(day = dayKey()) {
 function touchStreak() {
   const today = dayKey(), st = S.st;
   if (st.lastActive === today) return;
-  st.streak = st.lastActive && daysBetween(st.lastActive, today) === 1 ? st.streak + 1 : 1;
+  const gap = st.lastActive ? daysBetween(st.lastActive, today) : 99;
+  if (gap === 2 && (st.freezes || 0) > 0) { st.freezes--; st.streak = st.streak + 1; setTimeout(() => toast("❄️ Olov muzlatgichi ishlatildi — olovingiz saqlandi!", 3500), 800); }
+  else st.streak = gap === 1 ? st.streak + 1 : 1;
+  if (st.streak > 0 && st.streak % 7 === 0) st.freezes = Math.min(2, (st.freezes || 0) + 1);
   st.best = Math.max(st.best || 0, st.streak);
   st.lastActive = today;
 }
 function liveStreak() {
   const st = S.st; if (!st || !st.lastActive) return 0;
-  return daysBetween(st.lastActive, dayKey()) <= 1 ? st.streak : 0;
+  const g = daysBetween(st.lastActive, dayKey());
+  return g <= 1 || (g === 2 && (st.freezes || 0) > 0) ? st.streak : 0;
 }
 function addXP(n) { S.st.xp += n; act().xp += n; touchStreak(); save(); }
 function sumXP(fromKey, toKey) {
@@ -157,6 +162,7 @@ let saveTimer = null;
 function save(now = false) {
   clearTimeout(saveTimer);
   const run = async () => {
+    try { checkBadges(); smartNotify(); } catch (e) {}
     try {
       const st = S.st, today = dayKey();
       LS.set("zp_state_cache_" + S.user.uid, st);
@@ -220,10 +226,11 @@ function render() {
   if (!S.be) return;
   stopSpeak();
   const [r, ...args] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-  document.body.className = "";
+  document.body.classList.remove("ex-mode");
   if (!S.user) return (r === "login" ? ROUTES.login : ROUTES.welcome)();
   if (!S.st) return ($app.innerHTML = '<div class="splash">' + img("mascot-wave", "float") + '<div class="spin"></div></div>');
   if (S.st.placement === null && r !== "placement") return ROUTES.placementIntro();
+  if (!S.st.goal && r !== "goal" && r !== "placement") return ROUTES.goal();
   const fn = ROUTES[r] || ROUTES.home;
   fn(...args);
   window.scrollTo(0, 0);
@@ -339,6 +346,7 @@ ROUTES.home = () => {
       <span class="hc-btn">${ic("play")} ${T(st.units[nx.id] && st.units[nx.id].steps ? "Davom ettirish" : "Boshlash")}</span></div>
       ${img("mascot-jump", "hc-img")}</button>`
     : `<button class="hero-card" style="--c:#2ec4a0" data-go="#/certs"><div class="hc-txt"><h2>${T("Barcha darslar tugadi!")}</h2><p>${T("Sertifikatlaringizni oling")}</p></div>${img("diploma", "hc-img")}</button>`}
+  ${goalCard()}
   <div class="card week"><div class="row"><h3 class="grow">${T("Haftalik faollik")}</h3><span class="small muted">${T("Rekord")}: ${st.best || 0}</span></div>
     <div class="wk">${week.map(x => `<div class="d ${x.on ? "on" : ""} ${x.today ? "today" : ""}">${x.on ? ICON.flame : ""}<span>${T(x.w)}</span></div>`).join("")}</div></div>
   <button class="card daily" data-go="#/vocab">
@@ -348,6 +356,7 @@ ROUTES.home = () => {
     <div class="dwords">${todayWords().map(w => `<span class="dword ${w.done ? "done" : ""}"><span class="e">${esc(w.en)}</span><span class="u">${T(w.uz)}</span></span>`).join("")}</div>
     <div class="bar"><i style="width:${Math.min(100, learned / DAILY_WORDS * 100)}%"></i></div></div>
     ${ring(Math.round(learned / DAILY_WORDS * 100), "var(--teal)", 56, learned + "/" + DAILY_WORDS)}</button>
+  ${questsCard()}
   <div class="grid2">
     ${[["#/ustoz", "board", "Ustoz", "Istalgan mavzuni sodda tushuntiradi", "violet"],
       ["#/stats", "calendar", "Tahlil", "Hafta va oy natijalari", "teal"],
@@ -432,7 +441,7 @@ ROUTES.unit = (id, tab) => {
       <p class="muted small">${T("Kartani bosing — talaffuzini eshitasiz. Mikrofon bilan o'zingiz aytib ko'ring.")}</p>
       <div class="wgrid">${(u.words || []).map(w => `<div class="wcard" data-act="say" data-t="${esc(w.en)}">
         <div class="em">${esc(w.em || "🔤")}</div><div class="e">${esc(w.en)}</div><div class="u">${T(w.uz)}</div>
-        ${w.ex ? `<div class="x">${esc(w.ex)}</div>` : ""}
+        ${w.ex ? `<div class="x">${tw(w.ex)}</div>` : ""}
         <div class="wbtns"><span class="mini">${ICON.sound}</span>${canListen() ? `<button class="mini mic" data-act="pron" data-t="${esc(w.en)}">${ICON.mic}</button>` : ""}</div></div>`).join("")}</div>`;
   } else if (tab === "grammar") {
     const g = u.grammar || {};
@@ -440,15 +449,15 @@ ROUTES.unit = (id, tab) => {
     body = `${videoBlock(u)}<div class="card gram"><h3>${rich(g.title || "")}</h3><div class="gtext">${rich(g.text || "")}</div></div>
       ${tb.length ? `<div class="card tblwrap"><table class="gt"><thead><tr>${tb[0].map(c => `<th>${T(c)}</th>`).join("")}</tr></thead>
         <tbody>${tb.slice(1).map(row => `<tr>${row.map(c => `<td>${auto(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
-      ${(g.examples || []).length ? `<h3 class="sec">${T("Misollar")}</h3><div class="ex-list">${g.examples.map(([en, uz]) => `<div class="exrow" data-act="say" data-t="${esc(en)}"><span class="mini">${ICON.sound}</span><div class="grow"><b class="en">${esc(en)}</b><div class="uz">${T(uz)}</div></div></div>`).join("")}</div>` : ""}
+      ${(g.examples || []).length ? `<h3 class="sec">${T("Misollar")}</h3><div class="ex-list">${g.examples.map(([en, uz]) => `<div class="exrow" data-act="say" data-t="${esc(en)}"><span class="mini">${ICON.sound}</span><div class="grow"><b class="en">${tw(en)}</b><div class="uz">${T(uz)}</div></div></div>`).join("")}</div>` : ""}
       <button class="btn ghost" data-act="askUstoz" data-q="${esc(g.title ? g.title.replace(/`/g, "") : u.title.replace(/`/g, ""))}">${img("board", "btn-img")} ${T("Ustozdan batafsil so'rash")}</button>`;
   } else if (tab === "dialog") {
     const sp = [...new Set((u.dialog || []).map(d => d.s))], vs = lineVoices(u.dialog || []);
     body = `<p class="muted small">${T("Suhbatni tinglang, keyin har bir gapni o'zingiz takrorlang. Tarjimani yashirib, tushunishingizni sinang.")}</p>
       <div class="row gap-s"><button class="btn sm" data-act="playDialog">${ic("play")} ${T("Hammasini tinglash")}</button>
-      <button class="btn sm ghost" data-act="toggleTr">${T("Tarjimani yashirish")}</button></div>
+      <button class="btn sm ghost" data-act="toggleTr">${T("Tarjimani yashirish")}</button><button class="btn sm amber" data-go="#/shadow/${id}">${ICON.mic} Shadowing</button></div>
       <div class="chatbox" id="chat">${(u.dialog || []).map((d, k) => `<div class="msg ${sp.indexOf(d.s) % 2 ? "r" : "l"}" data-k="${k}">
-        ${avatar(d.s, d.s)}<div class="bub" data-act="say" data-v="${vs[k]}" data-t="${esc(d.en)}"><small>${esc(d.s)}</small><div class="en">${esc(d.en)}</div><div class="uz">${T(d.uz)}</div></div></div>`).join("")}</div>`;
+        ${avatar(d.s, d.s)}<div class="bub" data-act="say" data-v="${vs[k]}" data-t="${esc(d.en)}"><small>${esc(d.s)}</small><div class="en">${tw(d.en)}</div><div class="uz">${T(d.uz)}</div></div></div>`).join("")}</div>`;
   }
   $app.innerHTML = `${top("`" + lvLabel(f.level) + "` · " + t(`${seq[i].ui + 1}-dars`), "#/lessons/" + f.level.id, r.best != null ? `<span class="pill">${r.best}%</span>` : "")}
     <h2 class="utitle">${rich(u.title)}</h2>
@@ -473,8 +482,14 @@ function videoBlock(u) {
   return `<h3 class="sec">${ic("video")} ${T("Video darslik")}</h3>
     ${custom ? vidCard({ id: custom, t: topic, c: "" }, "Ustoz tavsiyasi") : vidCard(v.en, "Ingliz tilida")}
     ${vidCard(v.uz, "O'zbek tilida tushuntirish")}
-    <a class="linkrow" href="${ytQ(topic + " English lesson")}" target="_blank" rel="noopener">${ic("video")}<span class="grow">${T("YouTube'da boshqa videolar")}<small>${esc(topic)}</small></span>›</a>`;
+    <a class="linkrow" href="${ytQ(topic + " English lesson")}" target="_blank" rel="noopener">${ic("video")}<span class="grow">${T("YouTube'da boshqa videolar")}<small>${esc(topic)}</small></span>›</a>
+    ${(u.questions || []).length ? `<button class="btn sm ghost" data-act="vidQuiz" data-id="${u.id}" style="margin-bottom:14px">${ic("target")} ${T("Videodan keyin: 3 ta savol")}</button>` : ""}`;
 }
+ACT.vidQuiz = el => {
+  const u = findUnit(el.dataset.id).unit;
+  session({ title: "Video bo'yicha savollar", back: `#/unit/${u.id}/grammar`, items: shuffle(u.questions).slice(0, 3).map(q => ({ k: "mcq", ...q })), unit: u.id,
+    onFinish: (ok, total) => { addXP(ok * 3); return resultView(Math.round(100 * ok / total), ok, total, ok * 3, "board", "Mavzuni tushunganingizni tekshirdingiz!", `<button class="btn" data-go="#/unit/${u.id}/grammar">${T("Qoidaga qaytish")}</button>`); } });
+};
 ACT.vid = (el, e) => {
   if (isNative()) return; // ilovada — YouTube ilovasida ochiladi
   e.preventDefault();
@@ -638,6 +653,7 @@ function finishGate(type, id, ok, total, lv) {
   if (prev.skipped && passed) delete bucket[id].skipped;
   let gained = ok * 10 + (firstPass ? 50 : 0), cert = false;
   if (type === "rev" && passed && !S.st.levelsDone[id]) { S.st.levelsDone[id] = dayKey(); gained += 200; cert = true; }
+  if (passed && type === "unit") act().lessons = (act().lessons || 0) + 1;
   addXP(gained); save(true);
   const nx = nextNode();
   return resultView(pct, ok, total, gained, passed ? (cert ? "diploma" : "mascot-jump") : "mascot-think",
@@ -654,7 +670,7 @@ function finishGate(type, id, ok, total, lv) {
 function session(cfg) {
   const st = { i: 0, ok: 0, total: 0, res: [] };
   if (!cfg.items.length) { $app.innerHTML = top(cfg.title, cfg.back) + `<div class="card center">${T("Savollar yo'q")}</div>`; return; }
-  document.body.className = "ex-mode";
+  document.body.classList.add("ex-mode");
   const draw = () => {
     const it = cfg.items[st.i];
     $app.innerHTML = `<div class="ex">
@@ -691,7 +707,7 @@ function session(cfg) {
   };
   const next = () => {
     if (st.i >= cfg.items.length) {
-      save(); document.body.className = "";
+      save(); document.body.classList.remove("ex-mode");
       $app.innerHTML = top(cfg.title, cfg.back === null ? null : cfg.back || "#/home") + cfg.onFinish(st.ok, Math.max(1, st.total), st.res);
       window.scrollTo(0, 0); return;
     }
@@ -865,7 +881,7 @@ ROUTES.drill = (kind = "listen") => {
       ...sn.slice(0, lvl >= 2 ? 3 : 1).map(s => ({ k: "dict", ...s }))];
   }
   session({ title: kind === "speak" ? "Talaffuz" : "Tinglash", back: "#/home", items: shuffle(items),
-    onFinish: (ok, total) => { addXP(ok * 3); return resultView(Math.round(100 * ok / total), ok, total, ok * 3, kind === "speak" ? "mic" : "headphones", "Har kuni bir oz tinglash va gapirish — tez natija beradi!",
+    onFinish: (ok, total) => { act().drills = (act().drills || 0) + 1; addXP(ok * 3); return resultView(Math.round(100 * ok / total), ok, total, ok * 3, kind === "speak" ? "mic" : "headphones", "Har kuni bir oz tinglash va gapirish — tez natija beradi!",
       `<button class="btn" data-go="#/drill/${kind}">${ic("replay")} ${T("Yana")}</button><div class="gap"></div><button class="btn ghost" data-go="#/home">${T("Bosh sahifa")}</button>`); } });
 };
 
@@ -932,7 +948,7 @@ ROUTES.learn = (mode) => {
     const k = queue[0], w = wordByKey(k);
     $app.innerHTML = `${top(mode === "review" ? "Takrorlash" : "Yangi so'zlar", "#/vocab", `<span class="pill">${queue.length}</span>`)}
       <div class="flash ${flipped ? "flipped" : ""}" id="fl"><div class="fem">${w.em ? esc(w.em) : `<span class="lt">${esc(w.en[0].toUpperCase())}</span>`}</div><div class="w">${esc(w.en)}</div>
-      ${flipped ? `<div class="tr">${T(w.uz)}</div>${w.ex ? `<div class="ex">${esc(w.ex)}</div>` : ""}` : `<div class="muted small hint">${T("Tarjimasini eslang va kartani bosing")}</div>`}</div>
+      ${flipped ? `<div class="tr">${T(w.uz)}</div>${w.ex ? `<div class="ex">${tw(w.ex)}</div>` : ""}` : `<div class="muted small hint">${T("Tarjimasini eslang va kartani bosing")}</div>`}</div>
       <div class="row center-row">${sayBtn(w.en)}${canListen() ? `<button class="say" data-act="pron" data-t="${esc(w.en)}">${ICON.mic}</button>` : ""}</div>
       ${flipped ? `<div class="row"><button class="btn red" id="no">${T("Bilmadim")}</button><button class="btn" id="yes">${T("Bildim")}</button></div>`
         : `<button class="btn ghost" id="flip">${T("Tarjimani ko'rsatish")}</button>`}`;
@@ -1142,9 +1158,12 @@ ACT.cert = async el => {
   g.fillStyle = "#555"; g.font = "500 36px sans-serif"; g.fillText(t("ingliz tili kursining"), W / 2, 680);
   g.font = "900 64px sans-serif"; g.fillStyle = "#e08a00"; g.fillText(`${lv.code} ${lv.title} ${t("darajasini")}`, W / 2, 770);
   g.font = "500 36px sans-serif"; g.fillStyle = "#555"; g.fillText(t("muvaffaqiyatli yakunlaganini tasdiqlaydi."), W / 2, 840);
-  const r = S.st.revs[lv.id] || {};
+  const r = S.st.revs[lv.id] || {}, cid = `ZP-${(S.user.uid || "").slice(-6).toUpperCase()}-${lv.id.toUpperCase()}`;
   g.font = "700 30px sans-serif"; g.fillStyle = "#1a1d27";
-  g.fillText(`${t("Sana")}: ${date}    ${t("Yakuniy test")}: ${r.best != null ? r.best + "%" : "—"}    ID: ZP-${(S.user.uid || "").slice(-6).toUpperCase()}-${lv.id.toUpperCase()}`, W / 2, 960);
+  g.fillText(`${t("Sana")}: ${date}    ${t("Yakuniy test")}: ${r.best != null ? r.best + "%" : "—"}    ID: ${cid}`, W / 2, 960);
+  try { await S.be.saveCert(cid, { uid: S.user.uid, name: S.st.name, level: `${lv.code} ${lv.title}`, date, score: r.best != null ? r.best : null }); } catch (e) {}
+  const qr = qrCanvas("https://bekzodt81-dotcom.github.io/zinapoya/#/verify/" + cid, 200);
+  if (qr) { g.drawImage(qr, 140, H - 330, 200, 200); g.font = "600 20px sans-serif"; g.fillStyle = "#555"; g.fillText(t("Tekshirish uchun skanerlang"), 240, H - 110); }
   const jpg = c.toDataURL("image/jpeg", 0.92);
   try { await saveFile(`Zinapoya-${lv.code}-sertifikat.pdf`, jpegToPdfBase64(jpg, W, H), "application/pdf"); toast("Sertifikat tayyor"); }
   catch (e) { toast("Saqlab bo'lmadi: " + e.message); }
@@ -1153,7 +1172,7 @@ ACT.cert = async el => {
 // ======================= KO'PROQ / SOZLAMALAR =======================
 ROUTES.more = () => {
   const items = [["#/certs", "diploma", "Sertifikatlar"], ["#/stats", "calendar", "Tahlil"], ["#/mistakes", "notebook", "Xatolar daftari"], ["#/ustoz", "board", "Ustoz"],
-    ["#/drill/listen", "headphones", "Tinglash mashqi"], ["#/drill/speak", "mic", "Talaffuz mashqi"], ["#/media", "headphones", "Kino va podkastlar"], ["#/dict", "cards", "Lug'at (3000)"], ["#/settings", "stairs", "Sozlamalar"],
+    ["#/drill/listen", "headphones", "Tinglash mashqi"], ["#/drill/speak", "mic", "Talaffuz mashqi"], ["#/media", "headphones", "Kino va podkastlar"], ["#/dict", "cards", "Lug'at (3000)"], ["#/rating", "trophy", "Reyting"], ["#/practice", "mic", "Mashqlar markazi"], ["#/goal", "stairs", "Maqsadim"], ["#/settings", "stairs", "Sozlamalar"],
     ...(S.admin ? [["#/admin", "cards", "Admin panel"]] : [])];
   $app.innerHTML = `${top("Ko'proq", null)}
     <div class="card row profile"><span class="av-edit" data-act="photo">${avatar(S.st.name, S.user.uid, true)}<span class="cam">${ICON.camera}</span></span><div class="grow"><b>${esc(S.st.name)}</b><div class="small muted">${esc(S.user.email || "")}</div>
@@ -1203,6 +1222,9 @@ ROUTES.settings = () => {
     <div class="card"><h3>${T("Yozuv")}</h3><div class="seg" style="margin:8px 0 0">
       <button class="${getScript() === "lat" ? "on" : ""}" data-act="setScript" data-s="lat">Lotin</button>
       <button class="${getScript() === "cyr" ? "on" : ""}" data-act="setScript" data-s="cyr">Кирилл</button></div></div>
+    <div class="card"><h3>${T("Mavzu")}</h3><div class="seg" style="margin:8px 0 0">
+      <button class="${S.st.theme !== "light" ? "on" : ""}" data-act="setTheme" data-t="dark">🌙 ${T("Tungi")}</button>
+      <button class="${S.st.theme === "light" ? "on" : ""}" data-act="setTheme" data-t="light">☀️ ${T("Kunduzgi")}</button></div></div>
     <div class="card"><h3>${T("Kunlik eslatma")}</h3><p class="muted small">${T("Har kuni 5 ta so'z yodlashni eslatadi.")}</p>
       <label>${T("Vaqt")}</label><input class="input" type="time" id="rt" value="${esc(st.reminder || "20:00")}">
       <div class="gap"></div>
@@ -1218,6 +1240,9 @@ ROUTES.settings = () => {
   document.getElementById("rate").onchange = e => setRate(parseFloat(e.target.value));
 };
 ACT.setScript = el => { setScript(el.dataset.s); render(); };
+ACT.setTheme = el => { S.st.theme = el.dataset.t; applyTheme(); save(true); render(); };
+function applyTheme() { const l = S.st && S.st.theme === "light"; document.body.classList.toggle("light", l); LS.set("zp_theme", l ? "light" : "dark"); const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = l ? "#fff4e6" : "#12132b"; }
+if (LS.get("zp_theme", "dark") === "light") document.body.classList.add("light");
 ACT.rename = () => { const n = val("nm").trim(); if (n.length < 2) return; S.st.name = n; save(true); toast("Saqlandi"); };
 ACT.ics = async () => { await saveFile("zinapoya-eslatma.ics", icsBase64(val("rt") || S.st.reminder), "text/calendar"); };
 ACT.remind = async el => {
@@ -1339,6 +1364,7 @@ ACT.admSaveUnit = async el => {
   u.dialog = lines("u_d").filter(p => p[1]).map(p => ({ s: p[0], en: p[1], uz: p[2] || "" }));
   u.questions = qs;
   u.order = lines("u_o").filter(p => p[0]).map(p => ({ en: p[0], uz: p[1] || "" }));
+  u.edited = Date.now();
   u.fill = fills.map(p => ({ s: p[0], a: p[1], uz: p[2] || "" }));
   await persistContent(); go("#/admin/lessons/" + f.level.id);
 };
@@ -1374,7 +1400,7 @@ ACT.admDelLevel = async el => {
 ACT.admSaveLevels = async () => { readLevelInputs(); await persistContent(); };
 async function persistContent(silent) {
   try {
-    S.content.schema = SCHEMA; S.content.version = (S.content.version || 1) + 1; EN_SET = null; S.tmp.seq = null; S.tmp.aw = null;
+    S.content.schema = SCHEMA; S.content.rev = DEFAULT_CONTENT.rev; S.content.version = (S.content.version || 1) + 1; EN_SET = null; S.tmp.seq = null; S.tmp.aw = null;
     await S.be.saveContent(S.content); LS.set("zp_content_cache", S.content); if (!silent) toast("Saqlandi ✓");
   } catch (e) { if (!silent) toast("Saqlanmadi: " + fbErr(e)); }
 }
@@ -1398,10 +1424,20 @@ ACT.admReset = async () => {
 
 // ======================= ISHGA TUSHIRISH =======================
 // Eski (1-versiya) mazmun bo'lsa — yangi A0–C1 dasturi ishlatiladi
-const fresh = c => c && c.schema === SCHEMA && Array.isArray(c.levels) ? c : null;
+// Dastur yangilansa (rev oshsa) — yangi darslar olinadi, admin tahrirlagan darslar saqlanadi
+const fresh = c => {
+  if (!c || c.schema !== SCHEMA || !Array.isArray(c.levels)) return null;
+  if ((c.rev || 0) >= (DEFAULT_CONTENT.rev || 0)) return c;
+  const merged = JSON.parse(JSON.stringify(DEFAULT_CONTENT)), edited = {};
+  c.levels.forEach(l => l.units.forEach(u => { if (u.edited) edited[u.id] = u; }));
+  merged.levels.forEach(l => { l.units = l.units.map(u => edited[u.id] || u); });
+  merged.version = c.version || 1; merged._merged = true;
+  return merged;
+};
 function setContent(c) {
   const ok = fresh(c);
   S.content = ok || JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+  if (ok && ok._merged) { delete ok._merged; S.tmp.needPersist = true; }
   EN_SET = null; S.tmp.seq = null; S.tmp.aw = null;
   LS.set("zp_content_cache", S.content);
   return !!ok;
@@ -1412,7 +1448,7 @@ async function boot() {
   S.be = await createBackend();
   setContent(LS.get("zp_content_cache", null));
   let remoteOld = false;
-  try { remoteOld = !setContent(await S.be.loadContent()); } catch (e) {}
+  try { S.tmp.needPersist = false; remoteOld = !setContent(await S.be.loadContent()) || S.tmp.needPersist; } catch (e) {}
   S.settings = await S.be.loadSettings().catch(() => ({}));
   S.be.onAuth(async user => {
     S.user = user; S.st = null;
@@ -1426,6 +1462,7 @@ async function boot() {
     try { st = await S.be.loadState(user.uid); } catch (e) { st = LS.get("zp_state_cache_" + user.uid, null); }
     if (!st) st = newState({ ...user, name: S.pendingName || user.name });
     S.st = migrate(st);
+    applyTheme();
     save(true);
     if (/welcome|login/.test(location.hash) || !location.hash) location.hash = "#/home"; else render();
   });
@@ -1434,4 +1471,7 @@ window.addEventListener("beforeunload", () => { if (S.st) LS.set("zp_state_cache
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && S.st) { LS.set("zp_state_cache_" + S.user.uid, S.st); save(true); } });
 if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !isNative()) navigator.serviceWorker.register("sw.js").catch(() => {});
 window.__zp = S;
+install({ S, ROUTES, ACT, $app, top, nav, pills, ic, ICON, img, T, t, esc, rich, auto, toast, go, render, speak, speakWait, listen, canListen, similarity,
+  session, resultView, addXP, act, save, dayKey, addDays, shuffle, dictWords, allWords, wordByKey, currentLevel, lvLabel, findUnit, openUnits, sentences,
+  beep, ring, liveStreak: () => liveStreak(), plugin });
 boot();

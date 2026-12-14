@@ -33,6 +33,7 @@ const clean = s => String(s || "").replace(/`/g, "").replace(/[*_]/g, "").replac
 const out = [];
 for (const lv of DEFAULT_CONTENT.levels) for (const u of lv.units) {
   const en = u.vq || VQ[u.id] || clean(u.grammar.title || u.title) + " English lesson";
-  out.push({ id: u.id, level: lv.code, topic: en, en, uz: `ingliz tili ${clean(u.title)} o'zbek tilida` });
+  const core = en.replace(/ English (lesson|grammar)| English$/i, "").replace(/ for beginners| advanced/gi, "");
+  out.push({ id: u.id, level: lv.code, topic: core, en, uz: `${core} ingliz tili o'zbek tilida`, uz2: `${clean(u.title)} ingliz tili darsi` });
 }
 process.stdout.write(JSON.stringify(out));

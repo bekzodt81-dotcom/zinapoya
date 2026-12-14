@@ -334,3 +334,56 @@ details.adm-lv summary { cursor: pointer; display: flex; gap: 10px; align-items:
 .dict-search { position: sticky; top: 0; z-index: 6; padding: 6px 0 10px; background: linear-gradient(#1f1a5c 80%, transparent); }
 .lt { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; font-size: 28px !important; font-weight: 900; color: #fff; background: linear-gradient(150deg, #9d83ff, #ff6b9a); box-shadow: inset 0 -4px 0 rgba(0,0,0,.2); }
 .flash .lt { width: 76px; height: 76px; font-size: 40px !important; }
+/* ---------- 3.0: mashqlar markazi va qo'shimchalar ---------- */
+.w { cursor: pointer; border-bottom: 1px dashed rgba(255,212,121,.35); }
+.w:hover, .w:active { background: rgba(255,212,121,.15); border-radius: 4px; }
+.wpop { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + var(--safe-b)); width: min(520px, calc(100vw - 24px)); z-index: 60;
+  background: #2a2470; border: 1px solid rgba(255,255,255,.15); border-radius: 22px; padding: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); animation: tin .2s; }
+body.ex-mode .wpop { bottom: calc(150px + var(--safe-b)); }
+.quests .quest { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.quests .quest .bar { height: 9px; margin-top: 6px; } .quests .quest.claimed { opacity: .55; }
+.quests .quest .bar i { background: linear-gradient(90deg, #ffcb55, var(--amber)); }
+.goalc { align-items: center; gap: 14px; } .goalc b { display: block; margin: 2px 0; }
+.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.bdg { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px 6px; text-align: center; display: flex; flex-direction: column; gap: 3px; align-items: center; filter: grayscale(1); opacity: .45; }
+.bdg.on { filter: none; opacity: 1; background: linear-gradient(160deg, rgba(255,203,85,.22), rgba(139,108,255,.18)); border-color: rgba(255,203,85,.45); }
+.bdg .be { font-size: 36px; } .bdg b { font-size: 12.5px; line-height: 1.2; } .bdg small { font-size: 10.5px; color: var(--muted); }
+.keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.key { padding: 12px 0; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-weight: 900; font-size: 17px; box-shadow: 0 3px 0 #15173a; }
+.key.ok { background: rgba(46,196,160,.3); } .key.bad { background: rgba(255,90,106,.25); opacity: .6; }
+.hang { font-size: 20px; letter-spacing: 2px; margin: 8px 0; }
+.picgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pic { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); }
+.pic .pe { font-size: 46px; line-height: 1.15; } .pic b { color: #ffd479; font-size: 15px; } .pic small { color: var(--muted); font-size: 12px; text-align: center; }
+.mistake .wrong { color: #ff8e9a; text-decoration: line-through; font-weight: 800; } .mistake .right { color: #5ff0c8; font-weight: 900; margin: 4px 0; cursor: pointer; }
+.shd .en { margin-bottom: 4px; } .shd .sres { margin-top: 8px; }
+.pr { justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); } .pr:last-child { border: 0; }
+.nav button span { white-space: nowrap; }
+
+/* ---------- Kunduzgi (yorug') mavzu ---------- */
+html:has(body.light) { background: #ffe9d2; }
+body.light { --card: rgba(255,255,255,.86); --card2: #f1ecff; --line: rgba(60,40,120,.1); --text: #231d4d; --muted: #6d6896; --bg: #fff6ec; --bg2: #f6f2ff; color: var(--text); }
+body.light::before { background: url("../img/bg-day.svg") center bottom / cover no-repeat; }
+body.light::after { background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 45%, rgba(255,255,255,.25)); }
+body.light .nav .in { background: rgba(255,255,255,.92); }
+body.light .nav button.on { background: rgba(139,108,255,.14); color: #3b2f99; }
+body.light b.en, body.light .en, body.light .wcard .e, body.light .wordrow .e, body.light .pic b, body.light .flash .w, body.light .fillin { color: #c4520f; }
+body.light .bub, body.light .opt, body.light .mt, body.light .tok, body.light .key { color: var(--text); }
+body.light .msg.r .bub { background: linear-gradient(150deg, #e6defe, #d8ccff); }
+body.light .opt, body.light .mt, body.light .tok, body.light .key { box-shadow: 0 4px 0 #d9d2f5; }
+body.light .btn.ghost { color: var(--text); box-shadow: 0 5px 0 #d4cbf3; }
+body.light .flash { background: linear-gradient(160deg, #fff, #efe9ff); } body.light .flash.flipped { background: linear-gradient(160deg, #fff, #dcf7ee); }
+body.light .ex-foot { background: #fff6ec; } body.light .ex-foot.good { background: #d8f6ec; } body.light .ex-foot.bad { background: #ffe1e5; }
+body.light .good .fbhead { color: #12876b; } body.light .bad .fbhead { color: #c62b3d; }
+body.light .lvtabs, body.light .stepper { background: linear-gradient(#fff2e3 75%, transparent); }
+body.light .dict-search { background: linear-gradient(#fff2e3 80%, transparent); }
+body.light .input, body.light textarea { background: #fff; color: var(--text); }
+body.light .wpop { background: #fff; color: var(--text); }
+body.light .gt td { color: var(--text); }
+body.light .wk .d { background: #f3eefe; }
+body.light .top h1, body.light h1, body.light h2, body.light h3 { color: #231d4d; }
+body.light .hero-card h2, body.light .tile h3, body.light .banner h2, body.light .banner h3, body.light .lv-banner h2 { color: #fff; }
+.btn > svg, .listbtn > svg { width: 20px; height: 20px; flex: none; }
+body.light .demo { color: #8a5a00; background: rgba(255,176,32,.18); }
+body.light .hero-card .en, body.light .hero-card b.en { color: #fff3c4; }
+body.light .lv-banner .en, body.light .tile .en, body.light .banner .en { color: #fff3c4; }
