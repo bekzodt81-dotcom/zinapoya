@@ -3,6 +3,8 @@
 import VERBS_TXT from "./data/verbs.js";
 import PHRASES from "./data/phrases.js";
 import { PAIRS, UZMISTAKES, PICDICT } from "./data/extra.js";
+import { STORIES, PODCASTS } from "./data/stories.js";
+import { lineVoices } from "./content.js";
 
 let X = null; // app.js dan beriladigan yordamchilar
 export function install(ctx) { X = ctx; Object.assign(X.ROUTES, ROUTES); Object.assign(X.ACT, ACT); hookTapTranslate(); }
@@ -88,6 +90,7 @@ ROUTES.practice = () => {
   const items = [
     ["#/roleplay", "board", "AI suhbatdosh", "Real vaziyatlarda gapiring", "violet"],
     ["#/club", "mic", "Speaking Club", "Haftalik mavzu, AI baho", "orange"],
+    ["#/read", "headphones", "Hikoya va podkastlar", "Tinglab o'qing", "teal"],
     ["#/shadow", "mic", "Shadowing", "Diktor bilan birga gapiring", "amber"],
     ["#/pairs", "headphones", "Yaqin tovushlar", "ship – sheep, bad – bed", "blue"],
     ["#/verbs", "notebook", "Noto'g'ri fe'llar", VERBS.length + " " + X.t("ta fe'l"), "pink"],
@@ -499,3 +502,64 @@ export function qrCanvas(text, size) {
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + 2) * s, (r + 2) * s, s, s);
   return c;
 }
+
+// ======================= Hikoyalar va mini-podkastlar =======================
+export function storyTexts() {
+  const t = [];
+  STORIES.forEach(s => s.s.forEach(([en]) => t.push([en, "f"])));
+  PODCASTS.forEach(p => { const vs = lineVoices(p.l.map(([s]) => ({ s }))); p.l.forEach(([, en], i) => t.push([en, vs[i]])); });
+  return t;
+}
+const LVS = ["A1", "A2", "B1", "B2", "C1"];
+ROUTES.read = (id) => {
+  if (!id || LVS.includes(id)) {
+    const cur = id || "A1";
+    X.$app.innerHTML = `${X.top("Hikoyalar va podkastlar", "#/practice")}
+      <div class="chips">${LVS.map(l => `<button class="chip ${cur === l ? "on" : ""}" data-go="#/read/${l}">${l}</button>`).join("")}</div>
+      <h3 class="sec">📖 ${h("Hikoyalar")}</h3>
+      ${STORIES.filter(s => s.lv === cur).map(s => `<button class="card media-card" data-go="#/read/${s.id}" style="text-align:left"><div class="mi">${s.e}</div><div class="grow"><h3>${X.esc(s.t)}</h3><p>${s.s.length} ${h("ta gap")} · ${s.q.length} ${h("ta savol")}</p></div>${X.S.st.read && X.S.st.read[s.id] ? "✅" : ""}</button>`).join("") || `<div class="muted small">${h("Bu daraja uchun hikoyalar tez orada")}</div>`}
+      <h3 class="sec">🎧 ${h("Mini-podkastlar")}</h3>
+      ${PODCASTS.filter(p => p.lv === cur).map(p => `<button class="card media-card" data-go="#/pod/${p.id}" style="text-align:left"><div class="mi">${p.e}</div><div class="grow"><h3>${X.esc(p.t)}</h3><p>${h(p.d)}</p></div>${X.S.st.read && X.S.st.read[p.id] ? "✅" : ""}</button>`).join("") || `<div class="muted small">${h("Bu daraja uchun podkastlar tez orada")}</div>`}`;
+    return;
+  }
+  const s = STORIES.find(x => x.id === id); if (!s) return X.go("#/read");
+  X.$app.innerHTML = `${X.top(s.e + " " + s.t, "#/read/" + s.lv)}
+    <div class="row gap-s"><button class="btn sm" data-act="playStory" data-id="${id}">${X.ICON.play} ${h("Tinglash")}</button><button class="btn sm ghost" data-act="toggleTr2">${h("Tarjimani ko'rsatish")}</button></div>
+    <p class="muted small">${h("Notanish so'zni bosing — tarjimasi chiqadi.")}</p>
+    <div class="card story hidetr" id="story">${s.s.map(([en, uz], i) => `<p class="sl" data-i="${i}"><span class="mini" data-act="say" data-t="${X.esc(en)}">${X.ICON.sound}</span> <span class="en">${tw(en)}</span><span class="uz">${h(uz)}</span></p>`).join("")}</div>
+    <button class="btn amber" data-act="storyQuiz" data-id="${id}">${h("Tushunganimni tekshirish")} (${s.q.length})</button>`;
+};
+ACT.toggleTr2 = el => { const c = document.querySelector(".story, .podt"); c.classList.toggle("hidetr"); el.textContent = X.t(c.classList.contains("hidetr") ? "Tarjimani ko'rsatish" : "Tarjimani yashirish"); };
+ACT.playStory = async el => {
+  if (X.S.tmp.reading) { X.S.tmp.reading = false; return; }
+  const s = STORIES.find(x => x.id === el.dataset.id) || PODCASTS.find(x => x.id === el.dataset.id);
+  X.S.tmp.reading = true;
+  const lines = s.s ? s.s.map(([en]) => [en, "f"]) : (() => { const vs = lineVoices(s.l.map(([sp]) => ({ s: sp }))); return s.l.map(([, en], i) => [en, vs[i]]); })();
+  const els = [...document.querySelectorAll(".sl")];
+  for (let i = 0; i < lines.length && X.S.tmp.reading; i++) {
+    els.forEach(e => e.classList.remove("on")); if (els[i]) { els[i].classList.add("on"); els[i].scrollIntoView({ block: "center", behavior: "smooth" }); }
+    await X.speakWait(lines[i][0], lines[i][1]); await new Promise(r => setTimeout(r, 300));
+  }
+  els.forEach(e => e.classList.remove("on")); X.S.tmp.reading = false;
+};
+function quizFor(item, back) {
+  const items = item.q.map(([q, o, a]) => ({ k: "mcq", q, o: o.split("|"), a }));
+  X.session({ title: item.t, back, items, noMistakes: true, onFinish: (ok, total) => {
+    X.S.st.read = X.S.st.read || {}; X.S.st.read[item.id] = Math.max(X.S.st.read[item.id] || 0, Math.round(100 * ok / total));
+    X.addXP(ok * 5); X.act().drills = (X.act().drills || 0) + 1;
+    return X.resultView(Math.round(100 * ok / total), ok, total, ok * 5, "headphones", "Ajoyib! Har kuni bitta hikoya — tez natija.", `<button class="btn" data-go="#/read/${item.lv}">${h("Boshqa hikoyalar")}</button>`);
+  } });
+}
+ACT.storyQuiz = el => { const s = STORIES.find(x => x.id === el.dataset.id) || PODCASTS.find(x => x.id === el.dataset.id); quizFor(s, (s.s ? "#/read/" : "#/pod/") + s.id); };
+ROUTES.pod = (id) => {
+  const p = PODCASTS.find(x => x.id === id); if (!p) return X.go("#/read");
+  const vs = lineVoices(p.l.map(([s]) => ({ s })));
+  X.$app.innerHTML = `${X.top(p.e + " " + p.t, "#/read/" + p.lv)}
+    <div class="card pod-player"><div class="pod-art">${X.img("headphones", "")}</div><div class="grow"><b>${X.esc(p.t)}</b><div class="small muted">${h(p.d)}</div>
+      <button class="btn sm amber" style="margin-top:8px" data-act="playStory" data-id="${id}">${X.ICON.play} ${h("Tinglash")}</button></div></div>
+    <p class="muted small">${h("Avval matnsiz tinglang, keyin savollarga javob bering. Qiyin bo'lsa — matnni oching.")}</p>
+    <details class="card"><summary><b>${h("Matn (transkript)")}</b></summary>
+      <div class="podt hidetr">${p.l.map(([sp, en, uz], i) => `<p class="sl"><small class="muted">${X.esc(sp)}</small><br><span class="mini" data-act="say" data-v="${vs[i]}" data-t="${X.esc(en)}">${X.ICON.sound}</span> <span class="en">${tw(en)}</span><span class="uz">${h(uz)}</span></p>`).join("")}</div>
+      <button class="btn sm ghost" data-act="toggleTr2">${h("Tarjimani ko'rsatish")}</button></details>
+    <button class="btn amber" data-act="storyQuiz" data-id="${id}">${h("Savollar")} (${p.q.length})</button>`;
+};
