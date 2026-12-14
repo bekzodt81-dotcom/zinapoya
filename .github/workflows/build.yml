@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -81,6 +81,14 @@ jobs:
         with:
           name: zinapoya-apk
           path: Zinapoya.apk
+
+      # Doimiy havola: https://github.com/bekzodt81-dotcom/zinapoya/releases/latest/download/Zinapoya.apk
+      - name: APK'ni Releases'ga joylash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Zinapoya (eng so'nggi versiya)" --notes "Android uchun APK. Yuklab oling va o'rnating." --latest
+          gh release upload latest Zinapoya.apk --clobber
 
   pages:
     needs: build
