@@ -1,5 +1,5 @@
 // Offlayn rejim: ilova fayllari keshda saqlanadi
-const CACHE = "zinapoya-v2";
+const CACHE = "zinapoya-v3";
 const CORE = ["./", "index.html", "css/app.css", "js/app.js", "js/util.js", "js/store.js", "js/content.js", "js/firebase-config.js",
   "js/levels/a0.js", "js/levels/a1.js", "js/levels/a2.js", "js/levels/b1.js", "js/levels/b2.js", "js/levels/c1.js",
   ...["board", "calendar", "cards", "diploma", "headphones", "mascot-jump", "mascot-think", "mascot-wave", "mic", "notebook", "stairs", "trophy"].map(n => `img/${n}.webp`),
@@ -16,6 +16,7 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   // Firebase/Gemini so'rovlari keshlanmaydi
   if (/googleapis\.com|firebaseio|identitytoolkit|securetoken/.test(u.host)) return;
+  if (/\/audio\/.+\.mp3$/.test(u.pathname)) return; // ovozlar brauzer keshida (Range so'rovlari uchun)
   const isCode = u.origin === location.origin || u.host === "www.gstatic.com";
   if (!isCode) return;
   // Avval tarmoq (yangilanishlar uchun), bo'lmasa kesh

@@ -122,37 +122,103 @@ try { RATE = parseFloat(localStorage.getItem("zp_rate") || "0.9"); } catch (e) {
 export function setRate(r) { RATE = r; try { localStorage.setItem("zp_rate", r); } catch (e) {} }
 export function getRate() { return RATE; }
 
-export async function speak(text) {
-  const tts = plugin("TextToSpeech");
-  if (tts) {
-    try { await tts.speak({ text, lang: "en-US", rate: RATE, pitch: 1.0, volume: 1.0 }); return; } catch (e) {}
-  }
-  if ("speechSynthesis" in window) {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; u.rate = RATE;
-    const v = speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
-    if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  }
+// Tabiiy ovozlar: darslardagi gaplar oldindan neyron TTS bilan yozib qo'yilgan (www/audio).
+// Yozuv topilmasa — qurilmaning eng yaxshi inglizcha ovozi ishlatiladi.
+let AIDX = null, CUR = null;
+const KEYC = new Map();
+const normT = s => String(s || "").trim().replace(/\s+/g, " ");
+export async function loadAudio() {
+  try { const r = await fetch("audio/index.json", { cache: "no-cache" }); AIDX = new Set(r.ok ? await r.json() : []); } catch (e) { AIDX = new Set(); }
+}
+async function akey(text, v) {
+  const s = v + "|" + normT(text);
+  if (KEYC.has(s)) return KEYC.get(s);
+  const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(s));
+  const k = [...new Uint8Array(buf)].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
+  KEYC.set(s, k); return k;
+}
+async function clipUrl(text, v = "f") {
+  if (!AIDX || !AIDX.size || !(window.crypto && crypto.subtle)) return null;
+  for (const vv of v === "f" ? ["f"] : [v, "f"]) { const k = await akey(text, vv); if (AIDX.has(k)) return "audio/" + k + ".mp3"; }
+  return null;
+}
+function playUrl(url, rate) {
+  return new Promise(res => {
+    stopSpeak();
+    const a = new Audio(url); CUR = a;
+    a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+    a.playbackRate = Math.max(0.5, Math.min(1.6, (rate || RATE) / 0.9));
+    const done = () => { if (CUR === a) CUR = null; res(true); };
+    a.onended = done; a.onpause = done; a.onerror = () => res(false);
+    a.play().catch(() => res(false));
+  });
 }
 
-// Gap tugaguncha kutadi (suhbatni ketma-ket tinglash uchun)
-export function speakWait(text) {
+// Qurilma ovozlaridan eng tabiiysini tanlash (zaxira)
+let BEST = undefined, NVOICE = undefined;
+function bestWebVoice() {
+  if (BEST !== undefined && BEST) return BEST;
+  const vs = ("speechSynthesis" in window ? speechSynthesis.getVoices() : []).filter(v => /^en/i.test(v.lang));
+  if (!vs.length) return null;
+  const score = v => (/natural|neural|online|premium|enhanced/i.test(v.name) ? 50 : 0) + (/google us english|samantha|aria|jenny|ava|zira|allison|susan/i.test(v.name) ? 30 : 0)
+    + (/en[-_]US/i.test(v.lang) ? 10 : /en[-_]GB/i.test(v.lang) ? 6 : 0) + (v.localService === false ? 5 : 0);
+  BEST = vs.sort((a, b) => score(b) - score(a))[0];
+  return BEST;
+}
+async function nativeVoice(tts) {
+  if (NVOICE !== undefined) return NVOICE;
+  NVOICE = null;
+  try {
+    const { voices } = await tts.getSupportedVoices();
+    let best = -1, bs = -1;
+    (voices || []).forEach((v, i) => {
+      if (!/^en[-_]US/i.test(v.lang || "")) return;
+      const s = (/network/i.test(v.voiceURI || v.name || "") ? 20 : 0) + (v.localService === false ? 10 : 0) + (/x-(iol|iom|tpf|sfg|tpd)/i.test(v.voiceURI || v.name || "") ? 5 : 0);
+      if (s > bs) { bs = s; best = i; }
+    });
+    if (best >= 0) NVOICE = best;
+  } catch (e) {}
+  return NVOICE;
+}
+async function ttsSpeak(text, rate, wait) {
+  const r = rate || RATE;
   const tts = plugin("TextToSpeech");
-  if (tts) return tts.speak({ text, lang: "en-US", rate: RATE, pitch: 1.0, volume: 1.0 }).catch(() => {});
+  if (tts) {
+    const voice = await nativeVoice(tts);
+    const opts = { text, lang: "en-US", rate: r, pitch: 1.0, volume: 1.0 }; if (voice != null) opts.voice = voice;
+    const p = tts.speak(opts).catch(() => tts.speak({ text, lang: "en-US", rate: r }).catch(() => {}));
+    return wait ? p : undefined;
+  }
+  if (!("speechSynthesis" in window)) return;
   return new Promise(res => {
-    if (!("speechSynthesis" in window)) return res();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; u.rate = RATE;
-    const v = speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
-    if (v) u.voice = v;
+    u.lang = "en-US"; u.rate = r;
+    const v = bestWebVoice(); if (v) u.voice = v;
     const done = () => { clearTimeout(tm); res(); };
     const tm = setTimeout(done, 1500 + text.length * 120);
     u.onend = done; u.onerror = done;
-    speechSynthesis.speak(u);
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    if (!wait) res();
   });
 }
-export function stopSpeak() { try { const tts = plugin("TextToSpeech"); if (tts) tts.stop(); else speechSynthesis.cancel(); } catch (e) {} }
+if ("speechSynthesis" in window) try { speechSynthesis.onvoiceschanged = () => { BEST = undefined; }; } catch (e) {}
+
+// v: "f" — ayol ovozi (asosiy), "m" — erkak ovozi (suhbatlarda); rate — vaqtincha tezlik (sekin tinglash)
+export async function speak(text, v = "f", rate) {
+  const url = await clipUrl(text, v);
+  if (url) { const ok = await playUrl(url, rate).catch(() => false); if (ok) return; }
+  stopSpeak(); ttsSpeak(text, rate, false);
+}
+// Gap tugaguncha kutadi (suhbatni ketma-ket tinglash uchun)
+export async function speakWait(text, v = "f") {
+  const url = await clipUrl(text, v);
+  if (url && await playUrl(url)) return;
+  stopSpeak(); return ttsSpeak(text, null, true);
+}
+export function stopSpeak() {
+  try { if (CUR) { CUR.pause(); CUR = null; } } catch (e) {}
+  try { const tts = plugin("TextToSpeech"); if (tts) tts.stop(); else if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
+}
 
 // ---------- Ovoz: talaffuzni tekshirish ----------
 export function canListen() {

@@ -58,3 +58,17 @@ export const PLACEMENT = [
   { lv: "c1", q: "___ you need any help, please call me.", o: ["Had", "Should", "Were", "Would"], a: 1 },
   { lv: "c1", q: "The crisis ___ from poor management.", o: ["resulted", "stemmed", "led", "caused"], a: 1 }
 ];
+
+// Suhbatdagi har bir gap uchun ovoz: "f" — ayol, "m" — erkak (oldindan yozilgan ovozlar shu bo'yicha tanlanadi)
+const MALE = new Set(["Ali", "Aziz", "Bekzod", "Vali", "Sardor", "Nodir", "Jasur", "Anvar", "Bobur", "Dilshod", "Kamol", "Murod", "Son", "Dad", "Man", "Grandson", "Grandpa", "Husband", "Father", "Brother", "Boy", "Mr"]);
+const FEMALE = new Set(["Lola", "Kamola", "Mother", "Dilnoza", "Mom", "Dina", "Malika", "Woman", "Daughter", "Nodira", "Nilufar", "Wife", "Zarina", "Madina", "Sister", "Girl", "Grandma", "Mrs"]);
+export function lineVoices(dialog) {
+  const sp = [...new Set((dialog || []).map(d => d.s))], g = {};
+  sp.forEach(s => { if (MALE.has(s)) g[s] = "m"; else if (FEMALE.has(s)) g[s] = "f"; });
+  sp.forEach((s, i) => {
+    if (g[s]) return;
+    const taken = Object.values(g);
+    g[s] = ["f", "m"].find(v => !taken.includes(v)) || (i % 2 ? "m" : "f");
+  });
+  return (dialog || []).map(d => g[d.s]);
+}

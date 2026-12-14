@@ -1,8 +1,8 @@
 // Zinapoya — ingliz tilini noldan C1 gacha bosqichma-bosqich o'rganish ilovasi
 import { createBackend, LS } from "./store.js";
-import { PLACEMENT, SCHEMA, DEFAULT_CONTENT } from "./content.js";
+import { PLACEMENT, SCHEMA, DEFAULT_CONTENT, lineVoices } from "./content.js";
 import { t, esc, rich, md, dayKey, weekKey, addDays, daysBetween, WEEKDAYS, mondayOf, shuffle,
-  speak, speakWait, stopSpeak, listen, canListen, similarity, getScript, setScript, getRate, setRate, plugin, isNative,
+  speak, speakWait, stopSpeak, loadAudio, listen, canListen, similarity, getScript, setScript, getRate, setRate, plugin, isNative,
   saveFile, jpegToPdfBase64, icsBase64 } from "./util.js";
 
 const PASS = 80;                 // keyingi darsga o'tish uchun minimal foiz
@@ -431,12 +431,12 @@ ROUTES.unit = (id, tab) => {
       ${(g.examples || []).length ? `<h3 class="sec">${T("Misollar")}</h3><div class="ex-list">${g.examples.map(([en, uz]) => `<div class="exrow" data-act="say" data-t="${esc(en)}"><span class="mini">${ICON.sound}</span><div class="grow"><b class="en">${esc(en)}</b><div class="uz">${T(uz)}</div></div></div>`).join("")}</div>` : ""}
       <button class="btn ghost" data-act="askUstoz" data-q="${esc(g.title ? g.title.replace(/`/g, "") : u.title.replace(/`/g, ""))}">${img("board", "btn-img")} ${T("Ustozdan batafsil so'rash")}</button>`;
   } else if (tab === "dialog") {
-    const sp = [...new Set((u.dialog || []).map(d => d.s))];
+    const sp = [...new Set((u.dialog || []).map(d => d.s))], vs = lineVoices(u.dialog || []);
     body = `<p class="muted small">${T("Suhbatni tinglang, keyin har bir gapni o'zingiz takrorlang. Tarjimani yashirib, tushunishingizni sinang.")}</p>
       <div class="row gap-s"><button class="btn sm" data-act="playDialog">${ic("play")} ${T("Hammasini tinglash")}</button>
       <button class="btn sm ghost" data-act="toggleTr">${T("Tarjimani yashirish")}</button></div>
       <div class="chatbox" id="chat">${(u.dialog || []).map((d, k) => `<div class="msg ${sp.indexOf(d.s) % 2 ? "r" : "l"}" data-k="${k}">
-        ${avatar(d.s, d.s)}<div class="bub" data-act="say" data-t="${esc(d.en)}"><small>${esc(d.s)}</small><div class="en">${esc(d.en)}</div><div class="uz">${T(d.uz)}</div></div></div>`).join("")}</div>`;
+        ${avatar(d.s, d.s)}<div class="bub" data-act="say" data-v="${vs[k]}" data-t="${esc(d.en)}"><small>${esc(d.s)}</small><div class="en">${esc(d.en)}</div><div class="uz">${T(d.uz)}</div></div></div>`).join("")}</div>`;
   }
   $app.innerHTML = `${top("`" + lvLabel(f.level) + "` · " + t(`${seq[i].ui + 1}-dars`), "#/lessons/" + f.level.id, r.best != null ? `<span class="pill">${r.best}%</span>` : "")}
     <h2 class="utitle">${rich(u.title)}</h2>
@@ -458,7 +458,7 @@ ACT.playDialog = async el => {
     if (!S.tmp.playing || !document.body.contains(m)) break;
     msgs.forEach(x => x.classList.remove("speaking")); m.classList.add("speaking");
     m.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    await speakWait(m.querySelector(".en").textContent);
+    await speakWait(m.querySelector(".en").textContent, m.querySelector(".bub").dataset.v);
     await new Promise(r => setTimeout(r, 350));
   }
   msgs.forEach(x => x.classList.remove("speaking")); S.tmp.playing = false;
@@ -733,7 +733,7 @@ const EXR = {
     };
   }
 };
-ACT.saySlow = el => { const r = getRate(); setRate(0.6); speak(el.dataset.t); setTimeout(() => setRate(r), 200); };
+ACT.saySlow = el => speak(el.dataset.t, "f", 0.6);
 
 // ======================= XATOLAR DAFTARI =======================
 function mKey(it) { return (it.k + "|" + (it.q || it.en || it.s || it.say || it.em || "") + "|" + (it.o || []).join("|")).slice(0, 300); }
@@ -870,7 +870,7 @@ ROUTES.learn = (mode) => {
   };
   draw();
 };
-ACT.say = (el, e) => { if (e && e.target.closest(".mic")) return; speak(el.dataset.t); el.classList.add("pulse"); setTimeout(() => el.classList.remove("pulse"), 500); };
+ACT.say = (el, e) => { if (e && e.target.closest(".mic")) return; speak(el.dataset.t, el.dataset.v || "f"); el.classList.add("pulse"); setTimeout(() => el.classList.remove("pulse"), 500); };
 ACT.pron = async (el, e) => {
   if (e) e.stopPropagation();
   const target = el.dataset.t;
@@ -1287,6 +1287,7 @@ function setContent(c) {
 }
 async function boot() {
   $app.innerHTML = '<div class="splash">' + img("mascot-wave", "float") + '<h1 class="brand">Zinapoya</h1><div class="spin"></div></div>';
+  loadAudio();
   S.be = await createBackend();
   setContent(LS.get("zp_content_cache", null));
   let remoteOld = false;
