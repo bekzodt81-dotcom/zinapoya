@@ -13,7 +13,7 @@ export const SCHEMA = 2;
 function unit(u) {
   const g = u.g || {};
   return {
-    id: u.id, title: u.t, goal: u.goal || "", video: u.video || "",
+    id: u.id, title: u.t, goal: u.goal || "", video: u.video || "", vq: u.vq || "",
     words: (u.w || []).map(([en, uz, em, ex]) => ({ en, uz, em: em || "", ex: ex || "" })),
     grammar: { title: g.t || "", text: g.x || "", table: g.tb || [], examples: g.e || [] },
     dialog: (u.d || []).map(([s, en, uz]) => ({ s, en, uz })),

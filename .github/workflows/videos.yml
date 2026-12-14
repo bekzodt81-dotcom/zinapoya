@@ -1,0 +1,51 @@
+# Har bir darsga mos YouTube videolarni topib, www/js/videos.json ga yozadi (API kalitisiz, yt-dlp qidiruvi).
+name: Videolar
+
+on:
+  push:
+    branches: [main]
+    paths: ['www/js/levels/**', 'build/find_videos.py', 'build/video_queries.mjs', '.github/workflows/videos.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: videos
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -U yt-dlp
+      - name: Qidiruv so'rovlari
+        run: |
+          echo '{"type":"module"}' > www/js/package.json
+          node build/video_queries.mjs > /tmp/q.json
+          rm www/js/package.json
+      - name: Videolarni topish
+        run: python3 build/find_videos.py /tmp/q.json www/js/videos.json
+      - name: Saqlash va qayta yig'ish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "zinapoya-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add www/js/videos.json
+          if git diff --cached --quiet; then echo "o'zgarish yo'q"; exit 0; fi
+          git commit -q -m "Videolar: darslarga YouTube videolar"
+          git pull -q --rebase
+          git push
+          gh workflow run build.yml

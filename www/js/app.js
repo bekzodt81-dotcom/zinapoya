@@ -1,6 +1,8 @@
 // Zinapoya — ingliz tilini noldan C1 gacha bosqichma-bosqich o'rganish ilovasi
 import { createBackend, LS } from "./store.js";
 import { PLACEMENT, SCHEMA, DEFAULT_CONTENT, lineVoices } from "./content.js";
+import { dictionary } from "./dict/index.js";
+import { MEDIA, KINDS, TIPS } from "./media.js";
 import { t, esc, rich, md, dayKey, weekKey, addDays, daysBetween, WEEKDAYS, mondayOf, shuffle,
   speak, speakWait, stopSpeak, loadAudio, listen, canListen, similarity, getScript, setScript, getRate, setRate, plugin, isNative,
   saveFile, jpegToPdfBase64, icsBase64 } from "./util.js";
@@ -24,7 +26,10 @@ function toast(msg, ms = 2200) {
 }
 function go(h) { if (location.hash === h) render(); else location.hash = h; }
 const COLORS = ["#8b6cff", "#2ec4a0", "#ff5d8f", "#4c8dff", "#ff9a3c", "#e4574d", "#14a3b8"];
-const avatar = (name, uid, big) => `<div class="av ${big ? "big" : ""}" style="background:${COLORS[[...(uid || name || "x")].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length]}">${esc((name || "?").trim()[0] || "?").toUpperCase()}</div>`;
+const avatar = (name, uid, big, photo) => {
+  const ph = photo || (S.user && uid === S.user.uid && S.st && S.st.photo) || "";
+  return `<div class="av ${big ? (big === 2 ? "huge" : "big") : ""}" style="background:${COLORS[[...(uid || name || "x")].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length]}">${ph && /^data:image\//.test(ph) ? `<img src="${ph}" alt="">` : esc((name || "?").trim()[0] || "?").toUpperCase()}</div>`;
+};
 
 // Inglizcha matnni aniqlash (kirill rejimida inglizchani o'girmaslik uchun)
 let EN_SET = null;
@@ -67,28 +72,32 @@ function beep(ok) {
 }
 
 // ======================= IKONKALAR (o'z SVG to'plamimiz) =======================
+const G = (id, c1, c2) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
 const ICON = {
-  home: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 10.6c-.6.5-.3 1.4.5 1.4H5v7.5c0 .8.7 1.5 1.5 1.5H10v-5h4v5h3.5c.8 0 1.5-.7 1.5-1.5V12h2c.8 0 1.1-.9.5-1.4L12 3z"/></svg>',
-  stairs: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20h5v-5h4v-5h4V5h5v3h-2v2h-3v5h-4v5H8v2H3z"/></svg>',
-  book: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4.5C4 3.7 4.7 3 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5v-14zM13 3h5.5c.8 0 1.5.7 1.5 1.5v14c0 .8-.7 1.5-1.5 1.5H13V3z"/></svg>',
-  trophy: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"/></svg>',
-  more: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg>',
+  home: `<svg viewBox="0 0 24 24"><defs>${G("ih1", "#ff8a7a", "#e84a5f")}${G("ih2", "#fff6e0", "#ffd9a0")}</defs><path fill="url(#ih2)" d="M5 10.5 12 5l7 5.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19z"/><path fill="url(#ih1)" d="M12 2.6 1.9 10.4c-.7.6-.3 1.6.6 1.6.3 0 .6-.1.8-.3L12 5l8.7 6.7c.2.2.5.3.8.3.9 0 1.3-1 .6-1.6z"/><rect x="10" y="14" width="4" height="6.5" rx="1.4" fill="#8b6cff"/><circle cx="16.3" cy="12.6" r="1.4" fill="#4cc9f0"/></svg>`,
+  stairs: `<svg viewBox="0 0 24 24"><defs>${G("is1", "#ffe08a", "#f5a524")}${G("is2", "#7cf0cf", "#22b38f")}</defs><path fill="url(#is1)" d="M2.5 20.5h5v-4.5h4v-4.5h4V7h4V3.5h2v17z"/><path fill="#c27e00" opacity=".35" d="M2.5 20.5h19v1.2h-19z"/><path fill="url(#is2)" d="M16.5 2.2v4.6M16.5 2.2l3.6 1.4-3.6 1.4" stroke="#22b38f" stroke-width="1.2"/></svg>`,
+  book: `<svg viewBox="0 0 24 24"><defs>${G("ib1", "#7db4ff", "#3d6fe0")}${G("ib2", "#c3a8ff", "#7a55ec")}</defs><path fill="url(#ib1)" d="M3 5.2C3 4 4 3 5.2 3.2c2.3.3 4.4 1 6.3 2.3V21c-1.9-1.3-4-2-6.3-2.3C4 18.6 3 17.6 3 16.4z"/><path fill="url(#ib2)" d="M21 5.2C21 4 20 3 18.8 3.2c-2.3.3-4.4 1-6.3 2.3V21c1.9-1.3 4-2 6.3-2.3 1.2-.1 2.2-1.1 2.2-2.3z"/><path d="M5.5 7.5c1.6.2 3 .7 4 1.3M5.5 10.5c1.6.2 3 .7 4 1.3M14.5 8.8c1-.6 2.4-1.1 4-1.3" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7" fill="none"/></svg>`,
+  trophy: `<svg viewBox="0 0 24 24"><defs>${G("it1", "#ffe27a", "#f39c12")}</defs><path fill="none" stroke="#f39c12" stroke-width="2" d="M7 6H4.5v1.5A3.5 3.5 0 0 0 8 11M17 6h2.5v1.5A3.5 3.5 0 0 1 16 11"/><path fill="url(#it1)" d="M6.5 3h11v5.5a5.5 5.5 0 0 1-11 0z"/><rect x="10.8" y="13.5" width="2.4" height="4" fill="#e08a00"/><rect x="7.5" y="17.5" width="9" height="3.5" rx="1.2" fill="#8b6cff"/><path fill="#fff" opacity=".6" d="M9 4.5h1.6v5.2c-.9-.6-1.6-1.6-1.6-2.8z"/></svg>`,
+  more: `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.6" fill="#ff6b9a"/><rect x="13" y="3" width="8" height="8" rx="2.6" fill="#ffc54d"/><rect x="3" y="13" width="8" height="8" rx="2.6" fill="#3ee0b6"/><circle cx="17" cy="17" r="4.2" fill="#8b6cff"/></svg>`,
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  flame: '<svg viewBox="0 0 24 24"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff5a2c"/></linearGradient></defs><path fill="url(#gf)" d="M12.6 2.2c.3 3-1.6 4.4-3 6.2C8.4 10 7.5 11.5 7.5 13.6a4.5 4.5 0 0 0 9 .3c.1-1.4-.4-2.6-1.2-3.6.1 1.3-.5 2.4-1.5 2.7.6-3-.6-6.4-1.2-10.8zM12 22a7 7 0 0 1-7-7c0-3.3 2-5.3 3.4-7 .6 1.7 1.6 2.4 1.6 2.4.2-3.3 2.5-6.4 4.8-8.2-.3 3.5 1.5 5.4 2.6 7A9 9 0 0 1 19 15a7 7 0 0 1-7 7z"/><ellipse cx="12" cy="16.3" rx="2.4" ry="3" fill="#fff3c4"/></svg>',
-  star: '<svg viewBox="0 0 24 24"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffa516"/></linearGradient></defs><path fill="url(#gs)" stroke="#e08a00" stroke-width=".8" d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>',
-  lock: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5c1 0 1.5.6 1.5 1.5v8c0 1-.6 1.5-1.5 1.5h-11C5.6 21 5 20.4 5 19.5v-8c0-1 .6-1.5 1.5-1.5H7zm2.3 0h5.4V7.5a2.7 2.7 0 0 0-5.4 0V10zM12 13.5a1.6 1.6 0 0 0-.8 3V18h1.6v-1.5a1.6 1.6 0 0 0-.8-3z"/></svg>',
+  flame: `<svg viewBox="0 0 24 24"><defs>${G("gf", "#ffd23f", "#ff5a2c")}</defs><path fill="url(#gf)" d="M12 22a7 7 0 0 1-7-7c0-3.3 2-5.3 3.4-7 .6 1.7 1.6 2.4 1.6 2.4.2-3.3 2.5-6.4 4.8-8.2-.3 3.5 1.5 5.4 2.6 7A9 9 0 0 1 19 15a7 7 0 0 1-7 7z"/><path fill="#ffe680" d="M12 21a3.6 3.6 0 0 1-3.6-3.6c0-2 1.6-3.2 2.4-4.6.3 1 .9 1.5.9 1.5.3-1.6 1.2-2.6 2.2-3.3-.1 1.9.9 3 1.4 4a4 4 0 0 1 .3 2.4A3.6 3.6 0 0 1 12 21z"/></svg>`,
+  star: `<svg viewBox="0 0 24 24"><defs>${G("gs", "#ffe27a", "#ffa516")}</defs><path fill="url(#gs)" stroke="#e08a00" stroke-width=".8" stroke-linejoin="round" d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/><path fill="#fff" opacity=".55" d="M10.2 8.9 12 5.2l.9 1.9z"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24"><defs>${G("il1", "#d7dcf5", "#8f96c2")}</defs><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" fill="none" stroke="#b9bfe3" stroke-width="2.4"/><rect x="4.5" y="10" width="15" height="11" rx="3" fill="url(#il1)"/><circle cx="12" cy="14.8" r="1.7" fill="#5a608c"/><rect x="11.2" y="15.5" width="1.6" height="3" rx=".8" fill="#5a608c"/></svg>`,
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8c.6-.4.6-1.2 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>',
   sound: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.2v5.6c0 .6.4 1 1 1h3l4.3 3.6c.6.5 1.7.1 1.7-.8V5.4c0-.9-1-1.3-1.7-.8L8 8.2H5c-.6 0-1 .4-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   mic: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-  chat: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V14H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 8h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-3.5-3H11a2 2 0 0 1-2-1.6" opacity=".55"/></svg>',
-  puzzle: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3a2 2 0 0 1 2 2v1h4a1 1 0 0 1 1 1v4h1a2 2 0 1 1 0 4h-1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H4a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H3V7a1 1 0 0 1 1-1h4V5a2 2 0 0 1 2-2z"/></svg>',
-  pencil: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 17.3V20h2.7L17.6 9.1l-2.7-2.7L4 17.3zM19.7 7a1 1 0 0 0 0-1.4l-1.3-1.3a1 1 0 0 0-1.4 0L16 5.3 18.7 8 19.7 7z"/></svg>',
-  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
-  cards: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="13" height="15" rx="2.5" opacity=".55"/><rect x="8" y="3" width="13" height="15" rx="2.5"/></svg>',
-  bell: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a6 6 0 0 0-6 6v3.6L4.3 15c-.4.7.1 1.5.9 1.5h13.6c.8 0 1.3-.8.9-1.5L18 12.1V8.5a6 6 0 0 0-6-6zM9.5 18a2.5 2.5 0 0 0 5 0z"/></svg>',
-  replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>'
+  chat: `<svg viewBox="0 0 24 24"><path fill="#4cc9f0" d="M4 3.5h10.5a2 2 0 0 1 2 2V11a2 2 0 0 1-2 2H9l-3.8 3.2V13H4a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/><path fill="#ff6b9a" d="M19 8h1a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2h-1v3l-3.5-3H11a2 2 0 0 1-2-2v-.5h5.5a4.5 4.5 0 0 0 4.5-4.5z"/><circle cx="6.5" cy="8.2" r="1.1" fill="#fff"/><circle cx="9.3" cy="8.2" r="1.1" fill="#fff"/><circle cx="12.1" cy="8.2" r="1.1" fill="#fff"/></svg>`,
+  puzzle: `<svg viewBox="0 0 24 24"><path fill="#8b6cff" d="M3 4a1 1 0 0 1 1-1h7v3.2a1.8 1.8 0 1 0 0 3.3V12H8.8a1.8 1.8 0 1 1-3.3 0H3z"/><path fill="#ffc54d" d="M21 4a1 1 0 0 0-1-1h-7v3.2a1.8 1.8 0 1 1 0 3.3V12h2.2a1.8 1.8 0 1 0 3.3 0H21z"/><path fill="#3ee0b6" d="M3 20a1 1 0 0 0 1 1h7v-3.2a1.8 1.8 0 1 1 0-3.3V12H3z"/><path fill="#ff6b9a" d="M21 20a1 1 0 0 1-1 1h-7v-9h8z"/></svg>`,
+  pencil: `<svg viewBox="0 0 24 24"><path fill="#ffc54d" d="M14.8 5.4l3.8 3.8-9.9 9.9-3.8-3.8z"/><path fill="#ff6b9a" d="M16.3 3.9a1.6 1.6 0 0 1 2.2 0l1.6 1.6a1.6 1.6 0 0 1 0 2.2l-1.5 1.5-3.8-3.8z"/><path fill="#f6d7b0" d="M4.9 15.3l3.8 3.8L3 21z"/><path fill="#3a3355" d="M3.9 19.2 3 21l1.8-.9z"/></svg>`,
+  target: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ff5a6a"/><circle cx="12" cy="12" r="6.8" fill="#fff"/><circle cx="12" cy="12" r="4.2" fill="#ff5a6a"/><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M12 12 20.5 3.5" stroke="#3a3355" stroke-width="1.6" stroke-linecap="round"/><path fill="#ffc54d" d="M18.6 2.6h2.8v2.8l-1.4 1.4-2.8-2.8z"/></svg>`,
+  cards: `<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="12" height="15" rx="2.5" fill="#4cc9f0" transform="rotate(-10 8.5 13.5)"/><rect x="9" y="3" width="12.5" height="15.5" rx="2.5" fill="#8b6cff"/><path d="M12.5 8h5.5M12.5 11h5.5M12.5 14h3.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  bell: `<svg viewBox="0 0 24 24"><defs>${G("ibl", "#ffe27a", "#f39c12")}</defs><path fill="url(#ibl)" d="M12 2.5a6 6 0 0 0-6 6v3.6L4.3 15c-.4.7.1 1.5.9 1.5h13.6c.8 0 1.3-.8.9-1.5L18 12.1V8.5a6 6 0 0 0-6-6z"/><path fill="#ff6b9a" d="M9.5 18a2.5 2.5 0 0 0 5 0z"/><path fill="#fff" opacity=".5" d="M8.3 8.5a3.7 3.7 0 0 1 2.4-3.4c-.6 1-1 2.2-1 3.6v3.8L8.3 14z"/></svg>`,
+  replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>',
+  video: `<svg viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="4.5" fill="#ff3d57"/><path fill="#fff" d="M10 8.8v6.4c0 .5.5.8.9.5l5-3.2a.6.6 0 0 0 0-1l-5-3.2c-.4-.3-.9 0-.9.5z"/></svg>`,
+  film: `<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="#3a3355"/><g fill="#ffc54d"><rect x="4" y="6" width="2" height="2" rx=".5"/><rect x="4" y="11" width="2" height="2" rx=".5"/><rect x="4" y="16" width="2" height="2" rx=".5"/><rect x="18" y="6" width="2" height="2" rx=".5"/><rect x="18" y="11" width="2" height="2" rx=".5"/><rect x="18" y="16" width="2" height="2" rx=".5"/></g><rect x="7.5" y="6" width="9" height="12" rx="1.5" fill="#8b6cff"/><path fill="#fff" d="M10.5 9.6v4.8l4-2.4z"/></svg>`,
+  camera: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 4.5 7.2 6.5H5a2.5 2.5 0 0 0-2.5 2.5v8A2.5 2.5 0 0 0 5 19.5h14a2.5 2.5 0 0 0 2.5-2.5V9A2.5 2.5 0 0 0 19 6.5h-2.2l-1.3-2zM12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>'
 };
 const ic = (n, cls = "") => `<i class="ic ${cls}">${ICON[n]}</i>`;
 function top(title, back = "#/home", right = "") {
@@ -153,7 +162,7 @@ function save(now = false) {
       LS.set("zp_state_cache_" + S.user.uid, st);
       await S.be.saveState(S.user.uid, st);
       await S.be.savePublic(S.user.uid, {
-        name: st.name, xp: st.xp, level: currentLevelId(), streak: liveStreak(),
+        name: st.name, xp: st.xp, level: currentLevelId(), streak: liveStreak(), photo: st.photo || "",
         weekKey: weekKey(), weekXp: sumXP(mondayOf(today), today),
         monthKey: today.slice(0, 7), monthXp: sumXP(today.slice(0, 7) + "-01", today), updated: Date.now()
       });
@@ -312,13 +321,14 @@ ROUTES.placement = () => session({
 
 // ======================= ASOSIY =======================
 ROUTES.home = () => {
+  ensureDaily();
   const st = S.st, d = S.st.daily && S.st.daily.date === dayKey() ? S.st.daily : null;
   const learned = d ? d.done.length : 0, due = dueWords().length, nx = nextNode(), lv = currentLevel();
   const ann = (S.settings.announcement || "").trim();
   const mon = mondayOf(), today = dayKey();
   const week = WEEKDAYS.map((w, i) => { const k = addDays(mon, i), a = st.activity[k]; return { w, on: a && (a.xp > 0), today: k === today }; });
   $app.innerHTML = `
-  <header class="top home-top">${avatar(st.name, S.user.uid)}<div class="grow hello"><small>${T("Salom")},</small><b>${esc(st.name)}</b></div>${pills()}</header>
+  <header class="top home-top"><span class="av-edit" data-go="#/profile">${avatar(st.name, S.user.uid)}</span><div class="grow hello"><small>${T("Salom")},</small><b>${esc(st.name)}</b></div>${pills()}</header>
   ${S.be.mode === "demo" ? `<div class="demo">${rich("Demo rejim — `Firebase` ulanmagan. Reyting va admin faqat shu qurilmada.")}</div>` : ""}
   ${ann ? `<div class="card ann">${ic("bell")} <div>${rich(ann)}</div></div>` : ""}
   ${nx ? `<button class="hero-card" style="--c:${nx.level.color}" data-go="${nodeHref(nx)}">
@@ -335,6 +345,7 @@ ROUTES.home = () => {
     ${img("cards", "dl-img")}
     <div class="grow"><h3>${T("Bugungi")} ${DAILY_WORDS} ${T("ta so'z")}</h3>
     <p class="muted small">${T(learned >= DAILY_WORDS ? "Maqsad bajarildi! Barakalla" : "Yangi so'zlarni yodlang")} · ${T("takrorlash")}: ${due}</p>
+    <div class="dwords">${todayWords().map(w => `<span class="dword ${w.done ? "done" : ""}"><span class="e">${esc(w.en)}</span><span class="u">${T(w.uz)}</span></span>`).join("")}</div>
     <div class="bar"><i style="width:${Math.min(100, learned / DAILY_WORDS * 100)}%"></i></div></div>
     ${ring(Math.round(learned / DAILY_WORDS * 100), "var(--teal)", 56, learned + "/" + DAILY_WORDS)}</button>
   <div class="grid2">
@@ -343,7 +354,8 @@ ROUTES.home = () => {
       ["#/drill/listen", "headphones", "Tinglash", "Quloqni charxlash mashqi", "blue"],
       ["#/drill/speak", "mic", "Talaffuz", "Gapiring — ilova baholaydi", "amber"],
       ["#/mistakes", "notebook", "Xatolar daftari", st.mistakes.length + " " + t("ta savol"), "pink"],
-      ["#/rating", "trophy", "Reyting", "Haftalik TOP", "orange"]].map(([h, im, n, s, c]) =>
+      ["#/rating", "trophy", "Reyting", "Haftalik TOP", "orange"],
+      ["#/media", "headphones", "Kino va podkast", "Darajangizga mos", "violet"], ["#/dict", "cards", "Lug'at", "3000 ta kerakli so'z", "teal"]].map(([h, im, n, s, c]) =>
       `<button class="tile t-${c}" data-go="${h}"><h3>${T(n)}</h3><p>${T(s)}</p>${img(im, "t-img")}</button>`).join("")}
   </div>
   ${nav("home")}`;
@@ -425,7 +437,7 @@ ROUTES.unit = (id, tab) => {
   } else if (tab === "grammar") {
     const g = u.grammar || {};
     const tb = g.table || [];
-    body = `<div class="card gram"><h3>${rich(g.title || "")}</h3><div class="gtext">${rich(g.text || "")}</div></div>
+    body = `${videoBlock(u)}<div class="card gram"><h3>${rich(g.title || "")}</h3><div class="gtext">${rich(g.text || "")}</div></div>
       ${tb.length ? `<div class="card tblwrap"><table class="gt"><thead><tr>${tb[0].map(c => `<th>${T(c)}</th>`).join("")}</tr></thead>
         <tbody>${tb.slice(1).map(row => `<tr>${row.map(c => `<td>${auto(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
       ${(g.examples || []).length ? `<h3 class="sec">${T("Misollar")}</h3><div class="ex-list">${g.examples.map(([en, uz]) => `<div class="exrow" data-act="say" data-t="${esc(en)}"><span class="mini">${ICON.sound}</span><div class="grow"><b class="en">${esc(en)}</b><div class="uz">${T(uz)}</div></div></div>`).join("")}</div>` : ""}
@@ -444,6 +456,75 @@ ROUTES.unit = (id, tab) => {
     <div class="ubody">${body}</div>
     <div class="ufoot">${next ? `<button class="btn" data-go="#/unit/${id}/${next[0]}">${T("Keyingi")}: ${T(next[1])} →</button>` : ""}</div>`;
 };
+// ---------- Video darslik ----------
+let VIDEOS = {};
+async function loadVideos() { try { const r = await fetch("js/videos.json", { cache: "no-cache" }); if (r.ok) VIDEOS = await r.json(); } catch (e) {} }
+const ytQ = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+function vidCard(v, label) {
+  if (!v || !v.id) return "";
+  const url = "https://www.youtube.com/watch?v=" + v.id;
+  return `<a class="vid" href="${url}" target="_blank" rel="noopener" data-id="${esc(v.id)}">
+    <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="pl">${ICON.video}</span>
+    <span class="vt"><small style="opacity:.8">${T(label)} · ${esc(v.c || "")}</small><br>${esc(v.t || "")}</span></a>`;
+}
+function videoBlock(u) {
+  const v = VIDEOS[u.id] || {}, custom = u.video && (u.video.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
+  const topic = String((u.grammar && u.grammar.title) || u.title).replace(/`/g, "");
+  return `<h3 class="sec">${ic("video")} ${T("Video darslik")}</h3>
+    ${custom ? vidCard({ id: custom, t: topic, c: "" }, "Ustoz tavsiyasi") : vidCard(v.en, "Ingliz tilida")}
+    ${vidCard(v.uz, "O'zbek tilida tushuntirish")}
+    <a class="linkrow" href="${ytQ(topic + " English lesson")}" target="_blank" rel="noopener">${ic("video")}<span class="grow">${T("YouTube'da boshqa videolar")}<small>${esc(topic)}</small></span>›</a>`;
+}
+ACT.vid = (el, e) => {
+  if (isNative()) return; // ilovada — YouTube ilovasida ochiladi
+  e.preventDefault();
+  el.outerHTML = `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+};
+// data-act ishlashi uchun havolalarni ham ushlaymiz
+document.addEventListener("click", e => { const a = e.target.closest("a.vid"); if (a && !isNative()) { e.preventDefault(); ACT.vid(a, e); } }, true);
+
+// ---------- Lug'at (3000 so'z) ----------
+ROUTES.dict = (lv = "all") => {
+  const q = S.tmp.dq || "";
+  $app.innerHTML = `${top("Lug'at", "#/vocab", `<span class="pill">${dictWords().length}</span>`)}
+    <div class="dict-search"><input class="input" id="dq" placeholder="${T("Qidirish: inglizcha yoki o'zbekcha…")}" value="${esc(q)}" autocomplete="off">
+    <div class="chips" style="margin-top:10px">${["all", "A1", "A2", "B1", "B2"].map(l => `<button class="chip ${lv === l ? "on" : ""}" data-go="#/dict/${l}">${l === "all" ? T("Hammasi") : l}</button>`).join("")}</div></div>
+    <div class="card" id="dl"></div>`;
+  const inp = document.getElementById("dq"), box = document.getElementById("dl");
+  const draw = () => {
+    const v = inp.value.trim().toLowerCase(); S.tmp.dq = inp.value;
+    let list = dictWords().filter(w => lv === "all" || w.lv === lv);
+    if (v) list = list.filter(w => w.key.includes(v) || w.uz.toLowerCase().includes(v) || t(w.uz).toLowerCase().includes(v));
+    const shown = list.slice(0, 200);
+    box.innerHTML = shown.map(w => `<div class="wordrow" data-act="say" data-t="${esc(w.en)}"><span class="badge">${w.lv}</span>
+      <div class="grow"><div class="e">${esc(w.en)}</div><div class="u">${T(w.uz)}</div></div>
+      <button class="mini" data-act="addWord" data-k="${esc(w.key)}">${S.st.words[w.key] ? ICON.check : "+"}</button></div>`).join("")
+      + (list.length > 200 ? `<p class="center muted small">${T("Yana")} ${list.length - 200} ${T("ta — qidiruvdan foydalaning")}</p>` : "")
+      || `<p class="center muted">${T("Topilmadi")}</p>`;
+  };
+  inp.oninput = draw; draw();
+};
+ACT.addWord = (el, e) => {
+  e.stopPropagation();
+  const k = el.dataset.k; if (S.st.words[k]) return;
+  S.st.words[k] = { box: 0, due: addDays(dayKey(), 1), learned: dayKey() }; act().words++; addXP(2); save();
+  el.innerHTML = ICON.check; toast("Takrorlash ro'yxatiga qo'shildi");
+};
+
+// ---------- Kino, serial, podkastlar ----------
+ROUTES.media = (lv) => {
+  const cur = lv || (currentLevel() || {}).code || "A1";
+  const lvls = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"];
+  const list = MEDIA.filter(m => m.lv === cur);
+  $app.innerHTML = `${top("Kino va podkastlar", "#/more")}
+    <div class="banner t-blue">${img("headphones", "b-img")}<div><h3>${T("Tinglab o'rganing")}</h3><p>${T("Darajangizga mos kino, serial, podkast va kanallar. Har kuni 15 daqiqa — tinglash tez rivojlanadi.")}</p></div></div>
+    <div class="chips">${lvls.map(l => `<button class="chip ${cur === l ? "on" : ""}" data-go="#/media/${l}">${l}</button>`).join("")}</div>
+    ${list.map(m => `<a class="card media-card" href="${esc(m.u)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+      <div class="mi">${m.e}</div><div class="grow"><h3>${esc(m.t)}</h3><p>${T(m.d)}</p><div class="tags"><span class="badge">${T(KINDS[m.k])}</span><span class="badge">${m.lv}</span></div></div></a>`).join("")
+      || `<div class="card center muted">${T("Bu daraja uchun tavsiyalar tez orada")}</div>`}
+    <div class="card tip">${img("mascot-think", "tip-img")}<div><h3>${T("Qanday ko'rish kerak?")}</h3>${TIPS.map(x => `<div class="small" style="margin:4px 0">• ${T(x)}</div>`).join("")}</div></div>`;
+};
+
 function stepper(id, tab) {
   const r = S.st.units[id] || {}, done = r.steps || {};
   return `<div class="stepper">${STEPS.map(([k, l, i], n) => `<button class="stp ${k === tab ? "on" : ""} ${done[k] || (k === "test" && r.passed) ? "done" : ""}" data-go="#/unit/${id}/${k}">
@@ -797,11 +878,18 @@ function ensureDaily() {
   const today = dayKey();
   if (S.st.daily && S.st.daily.date === today) return S.st.daily;
   const pool = allWords().filter(w => !S.st.words[w.key] && w.en.length > 1);
-  const pick = [...pool.filter(w => w.open), ...pool.filter(w => !w.open)].slice(0, DAILY_WORDS).map(w => w.key);
+  const lw = new Set(allWords().map(w => w.key));
+  const code = (currentLevel() || {}).code || "A1", tl = { A0: "A1", A1: "A1", A2: "A2", B1: "B1" }[code] || "B2";
+  const dictAll = dictWords().filter(w => !lw.has(w.key) && !S.st.words[w.key]);
+  const dict = [...shuffle(dictAll.filter(w => w.lv === tl)), ...dictAll.filter(w => w.lv !== tl)];
+  const pick = [...pool.filter(w => w.open), ...dict, ...pool.filter(w => !w.open)].slice(0, DAILY_WORDS).map(w => w.key);
   S.st.daily = { date: today, ids: pick, done: [] }; save();
   return S.st.daily;
 }
-function wordByKey(k) { return allWords().find(w => w.key === k) || { en: k, uz: "", ex: "", em: "🔤" }; }
+function todayWords() { const d = S.st.daily; if (!d) return []; return d.ids.map(k => ({ ...wordByKey(k), done: d.done.includes(k) })); }
+let DICTW = null;
+function dictWords() { return DICTW || (DICTW = dictionary().map(w => ({ ...w, key: w.en.toLowerCase(), em: "" }))); }
+function wordByKey(k) { return allWords().find(w => w.key === k) || dictWords().find(w => w.key === k) || { en: k, uz: "", ex: "", em: "🔤" }; }
 ROUTES.vocab = () => {
   const d = ensureDaily(), due = dueWords(), total = Object.keys(S.st.words).length;
   const mastered = Object.values(S.st.words).filter(w => w.box >= 4).length;
@@ -811,6 +899,7 @@ ROUTES.vocab = () => {
   $app.innerHTML = `${top("Mening lug'atim", null, pills())}
   <button class="banner t-violet" data-go="#/learn/new">${img("cards", "b-img")}<div class="grow"><small>${T("Bugungi yangi so'zlar")}</small><h2>${d.done.length} / ${d.ids.length || DAILY_WORDS}</h2>
     <p>${T(d.ids.length && d.done.length >= d.ids.length ? "Bugungi maqsad bajarildi ✓" : "Yodlashni boshlash")} →</p></div></button>
+  ${d.ids.length ? `<div class="todaygrid">${todayWords().map(w => `<div class="wcard" data-act="say" data-t="${esc(w.en)}">${w.em ? `<div class="em">${esc(w.em)}</div>` : `<div class="em lt">${esc(w.en[0].toUpperCase())}</div>`}<div class="e">${esc(w.en)}</div><div class="u">${T(w.uz)}</div>${w.done ? `<div class="x">✓ ${T("yodlandi")}</div>` : ""}</div>`).join("")}</div>` : ""}
   <button class="banner t-pink" data-go="#/learn/review">${img("calendar", "b-img")}<div class="grow"><small>${T("Takrorlash (1-3-7-14-30 kun tizimi)")}</small><h2>${due.length} ${T("ta so'z")}</h2>
     <p>${T(due.length ? "Bugun takrorlash kerak" : "Hozircha takrorlash yo'q")}</p></div></button>
   <div class="stats"><div class="stat"><b>${total}</b><span>${T("Barcha so'zlar")}</span></div><div class="stat"><b>${mastered}</b><span>${T("To'liq o'zlashtirilgan")}</span></div><div class="stat"><b>${allWords().length}</b><span>${T("Kursdagi so'zlar")}</span></div></div>
@@ -819,7 +908,7 @@ ROUTES.vocab = () => {
     <div class="chart-l">${WEEKDAYS.map(w => `<span>${T(w)}</span>`).join("")}</div></div>
   <div class="card row"><span class="ibox">${ICON.bell}</span><div class="grow"><h3>${T("Kunlik eslatma")}</h3><div class="muted small">${T(S.st.remindOn ? "Har kuni soat " + S.st.reminder + " da" : "O'chirilgan")}</div></div>
     <button class="btn sm ghost" data-go="#/settings">${T("Sozlash")}</button></div>
-  <button class="btn ghost" data-go="#/words">${T("Barcha so'zlar ro'yxati")}</button>
+  <div class="row"><button class="btn" data-go="#/dict">${ic("book")} ${T("Lug'at")} (${dictWords().length})</button><button class="btn ghost" data-go="#/words">${T("Mening so'zlarim")}</button></div>
   ${nav("vocab")}`;
 };
 ROUTES.words = () => {
@@ -842,7 +931,7 @@ ROUTES.learn = (mode) => {
   const draw = () => {
     const k = queue[0], w = wordByKey(k);
     $app.innerHTML = `${top(mode === "review" ? "Takrorlash" : "Yangi so'zlar", "#/vocab", `<span class="pill">${queue.length}</span>`)}
-      <div class="flash ${flipped ? "flipped" : ""}" id="fl"><div class="fem">${esc(w.em || "🔤")}</div><div class="w">${esc(w.en)}</div>
+      <div class="flash ${flipped ? "flipped" : ""}" id="fl"><div class="fem">${w.em ? esc(w.em) : `<span class="lt">${esc(w.en[0].toUpperCase())}</span>`}</div><div class="w">${esc(w.en)}</div>
       ${flipped ? `<div class="tr">${T(w.uz)}</div>${w.ex ? `<div class="ex">${esc(w.ex)}</div>` : ""}` : `<div class="muted small hint">${T("Tarjimasini eslang va kartani bosing")}</div>`}</div>
       <div class="row center-row">${sayBtn(w.en)}${canListen() ? `<button class="say" data-act="pron" data-t="${esc(w.en)}">${ICON.mic}</button>` : ""}</div>
       ${flipped ? `<div class="row"><button class="btn red" id="no">${T("Bilmadim")}</button><button class="btn" id="yes">${T("Bildim")}</button></div>`
@@ -900,9 +989,9 @@ ROUTES.rating = async (scope = "week", lvl = "all") => {
   $app.innerHTML = `${top("Reyting", null, scope === "week" ? `<span class="pill small">⏳ ${esc(nextReset)}</span>` : "")}
     <div class="seg">${[["week", "Haftalik"], ["month", "Oylik"], ["all", "Umumiy"]].map(([k, l]) => `<button class="${scope === k ? "on" : ""}" data-go="#/rating/${k}/${lvl}">${T(l)}</button>`).join("")}</div>
     <div class="chips">${[["all", "Hammasi"], ...S.content.levels.map(l => [l.id, l.code])].map(([id, n]) => `<button class="chip ${lvl === id ? "on" : ""}" data-go="#/rating/${scope}/${id}">${T(n)}</button>`).join("")}</div>
-    ${rows.length ? `<div class="podium">${pod.map((p, k) => p ? `<div class="pd p${[2, 1, 3][k]}">${avatar(p.name, p.uid, true)}<b>${esc(p.name)}</b><span>${ICON.star}${p.s}</span><div class="block">${[2, 1, 3][k]}</div></div>` : `<div class="pd empty"></div>`).join("")}</div>` : ""}
+    ${rows.length ? `<div class="podium">${pod.map((p, k) => p ? `<div class="pd p${[2, 1, 3][k]}">${avatar(p.name, p.uid, true, p.photo)}<b>${esc(p.name)}</b><span>${ICON.star}${p.s}</span><div class="block">${[2, 1, 3][k]}</div></div>` : `<div class="pd empty"></div>`).join("")}</div>` : ""}
     <div class="row rk-head"><h3 class="grow">TOP ${Math.min(rows.length, 50)}</h3><b class="me-pos">${T("Siz")}: ${myIdx >= 0 ? "#" + (myIdx + 1) : "—"}</b></div>
-    <div class="card">${rows.slice(0, 50).map((p, i) => `<div class="rk ${p.uid === S.user.uid ? "me" : ""}"><div class="p ${i < 3 ? "g" + (i + 1) : ""}">${i + 1}</div>${avatar(p.name, p.uid)}
+    <div class="card">${rows.slice(0, 50).map((p, i) => `<div class="rk ${p.uid === S.user.uid ? "me" : ""}"><div class="p ${i < 3 ? "g" + (i + 1) : ""}">${i + 1}</div>${avatar(p.name, p.uid, false, p.photo)}
       <div class="n">${esc(p.name)}${p.demo ? ' <span class="badge">demo</span>' : ""}<div class="small muted">${esc(lvName(p.level))} · 🔥 ${p.streak || 0}</div></div>
       <span class="xp">${ICON.star}${p.s}</span></div>`).join("") || `<div class="center muted">${T("Hozircha ishtirokchilar yo'q")}</div>`}</div>
     <p class="small muted center">${rich("Ball (`XP`): to'g'ri javob — 10, dars birinchi marta o'tilsa — 50, daraja — 200, yangi so'z — 5, takrorlash — 2.")}</p>
@@ -1000,7 +1089,8 @@ ACT.askAI = async el => {
   if (q.trim().length < 2) return toast("Savol yozing");
   const box = document.getElementById("ans");
   box.innerHTML = '<div class="spin"></div>';
-  const key = (S.settings.geminiKey || "").trim();
+  let key = (S.settings.geminiKey || "").trim();
+  if (!key) { try { S.settings = await S.be.loadSettings(); key = (S.settings.geminiKey || "").trim(); } catch (e) {} }
   if (!key) {
     const words = q.toLowerCase().split(/[^a-z']+/).filter(w => w.length > 1);
     let best = null, bs = 0;
@@ -1063,15 +1153,41 @@ ACT.cert = async el => {
 // ======================= KO'PROQ / SOZLAMALAR =======================
 ROUTES.more = () => {
   const items = [["#/certs", "diploma", "Sertifikatlar"], ["#/stats", "calendar", "Tahlil"], ["#/mistakes", "notebook", "Xatolar daftari"], ["#/ustoz", "board", "Ustoz"],
-    ["#/drill/listen", "headphones", "Tinglash mashqi"], ["#/drill/speak", "mic", "Talaffuz mashqi"], ["#/settings", "stairs", "Sozlamalar"],
+    ["#/drill/listen", "headphones", "Tinglash mashqi"], ["#/drill/speak", "mic", "Talaffuz mashqi"], ["#/media", "headphones", "Kino va podkastlar"], ["#/dict", "cards", "Lug'at (3000)"], ["#/settings", "stairs", "Sozlamalar"],
     ...(S.admin ? [["#/admin", "cards", "Admin panel"]] : [])];
   $app.innerHTML = `${top("Ko'proq", null)}
-    <div class="card row profile">${avatar(S.st.name, S.user.uid, true)}<div class="grow"><b>${esc(S.st.name)}</b><div class="small muted">${esc(S.user.email || "")}</div>
+    <div class="card row profile"><span class="av-edit" data-act="photo">${avatar(S.st.name, S.user.uid, true)}<span class="cam">${ICON.camera}</span></span><div class="grow"><b>${esc(S.st.name)}</b><div class="small muted">${esc(S.user.email || "")}</div>
       <div class="small">${esc(lvLabel(currentLevel()))}</div></div>${pills()}</div>
     <div class="grid3">${items.map(([h, i, l]) => `<button class="mtile" data-go="${h}">${img(i)}<span>${T(l)}</span></button>`).join("")}</div>
     <button class="listbtn" data-go="#/about"><span class="grow">${T("Biz haqimizda")}</span>›</button>
     <button class="listbtn" data-act="logout"><span class="grow">${T("Chiqish")}</span>›</button>
     ${nav("more")}`;
+};
+ACT.photo = () => {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    try {
+      const url = URL.createObjectURL(f), im = new Image(); im.src = url; await im.decode();
+      const N = 192, c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d");
+      const s = Math.min(im.naturalWidth, im.naturalHeight);
+      g.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, N, N);
+      URL.revokeObjectURL(url);
+      S.st.photo = c.toDataURL("image/jpeg", 0.82); save(true); toast("Rasm saqlandi ✓"); render();
+    } catch (e) { toast("Rasmni ochib bo'lmadi"); }
+  };
+  inp.click();
+};
+ACT.photoDel = () => { delete S.st.photo; S.st.photo = ""; save(true); render(); };
+ROUTES.profile = () => {
+  const st = S.st, lv = currentLevel();
+  $app.innerHTML = `${top("Profil", "#/home")}
+    <div class="hero"><span class="av-edit" data-act="photo" style="display:inline-block">${avatar(st.name, S.user.uid, 2)}<span class="cam">${ICON.camera}</span></span>
+    <h1 style="margin-top:12px">${esc(st.name)}</h1><p class="muted">${esc(lvLabel(lv))}</p></div>
+    <div class="row"><button class="btn" data-act="photo">${ic("camera")} ${T(st.photo ? "Rasmni almashtirish" : "Rasm tanlash")}</button>${st.photo ? `<button class="btn ghost" data-act="photoDel">${T("O'chirish")}</button>` : ""}</div><div class="gap"></div>
+    <div class="stats"><div class="stat"><b>${st.xp}</b><span>XP</span></div><div class="stat"><b class="fire">${liveStreak()}</b><span>${T("Kunlik olov")}</span></div>
+      <div class="stat"><b>${Object.keys(st.words).length}</b><span>${T("So'zlar")}</span></div><div class="stat"><b>${Object.values(st.units).filter(u => u.passed).length}</b><span>${T("O'tilgan darslar")}</span></div></div>
+    <button class="listbtn" data-go="#/settings"><span class="grow">${T("Sozlamalar")}</span>›</button>`;
 };
 ACT.logout = async () => { if (!confirm(t("Akkauntdan chiqasizmi?"))) return; await save(true); S.st = null; await S.be.logout(); go("#/welcome"); };
 ROUTES.about = () => {
@@ -1157,6 +1273,8 @@ ROUTES.admin = async (tab = "lessons", a1, a2) => {
     return;
   }
   if (tab === "settings") {
+    $app.innerHTML = head + '<div class="spin"></div>';
+    try { S.settings = await S.be.loadSettings(); } catch (e) {}
     const s = S.settings;
     $app.innerHTML = head + `<div class="card"><h3>Ustoz — Gemini AI</h3>
       <p class="small muted">${rich("Kalitni `aistudio.google.com → Get API key` bo'limidan bepul oling. Model eskirsa, ilova avtomatik yangi modelga o'tadi.")}</p>
@@ -1261,7 +1379,10 @@ async function persistContent(silent) {
   } catch (e) { if (!silent) toast("Saqlanmadi: " + fbErr(e)); }
 }
 ACT.admSaveSettings = async () => {
-  S.settings = { ...S.settings, geminiKey: val("gk").trim(), geminiModel: val("gm").trim() || GEMINI_MODELS[0], announcement: val("an") };
+  let fresh = {}; try { fresh = await S.be.loadSettings(); } catch (e) {}
+  const key = val("gk").trim();
+  if (!key && fresh.geminiKey && !confirm(t("Gemini kaliti o'chiriladi. Davom etasizmi?"))) return;
+  S.settings = { ...fresh, ...S.settings, geminiKey: key, geminiModel: val("gm").trim() || GEMINI_MODELS[0], announcement: val("an") };
   LS.set("zp_gem_ok", "");
   try { await S.be.saveSettings(S.settings); toast("Saqlandi ✓"); } catch (e) { toast("Saqlanmadi: " + fbErr(e)); }
 };
@@ -1287,7 +1408,7 @@ function setContent(c) {
 }
 async function boot() {
   $app.innerHTML = '<div class="splash">' + img("mascot-wave", "float") + '<h1 class="brand">Zinapoya</h1><div class="spin"></div></div>';
-  loadAudio();
+  loadAudio(); loadVideos();
   S.be = await createBackend();
   setContent(LS.get("zp_content_cache", null));
   let remoteOld = false;
